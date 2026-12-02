@@ -1520,6 +1520,41 @@ h3{letter-spacing:-.02em;line-height:1.15}
 }
 </style>
 
+<style id="stelix-chain-fix">
+/* Chain-diagram mobile fix (2 Dec 2026): the old rule
+   .gap-arrow{transform:rotate(90deg)} inside @media(max-width:820px)
+   rotated a FULL-WIDTH white bar 90 degrees, so it became a tall
+   vertical column centred on the page, overlapping the middle of
+   every card's text on phones. Never rotate the arrow element.
+   Instead the arrow becomes a normal horizontal row between the
+   stacked cards, showing a down arrow via ::after. */
+@media(max-width:820px){
+  .gap-flow{grid-template-columns:1fr !important}
+  .gap-arrow{
+    transform:none !important;
+    rotate:0deg;
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    width:100% !important;
+    min-height:48px;
+    padding:10px 0 !important;
+    background:var(--paper) !important;
+    border:0 !important;
+    font-size:0 !important;
+    line-height:1;
+    overflow:hidden;
+  }
+  .gap-arrow::after{
+    content:"\2193";
+    font-size:1.9rem;
+    font-weight:900;
+    color:var(--ink);
+    line-height:1;
+  }
+}
+</style>
+
 </head>
 <body>
 
