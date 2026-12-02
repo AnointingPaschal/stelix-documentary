@@ -1,0 +1,27 @@
+name: Deploy to Cloudflare Pages
+
+# Deploys this repo to the SAME existing Cloudflare Pages project
+# (inec-election-documentary, custom domain stelix.com.ng) on every push to
+# main, using the direct-upload API — no new Pages project is created.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN  — API token with Account > Cloudflare Pages > Edit
+#   CLOUDFLARE_ACCOUNT_ID — the Cloudflare account id
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install blake3
+      - run: python3 deploy.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
