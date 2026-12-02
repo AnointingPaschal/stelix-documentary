@@ -1,0 +1,56 @@
+# Stelix Documentary — The Scrutiny Dossier
+
+**Nigeria's Elections. The Evidence. The Truth.**
+
+An investigative documentary on Nigeria's electoral process: the controversies of
+the 2023 presidential election and the challenges facing the 2027 general
+elections. Live at **https://stelix.com.ng/** (also
+https://inec-election-documentary.pages.dev/).
+
+## What's in this repo
+
+- `index.html` — the documentary site (Stelix Documentary / The Scrutiny
+  Dossier). Chapters cover the 2023 election, BVAS and IReV, the rigging record,
+  Tinubu's promises vs delivery, the voter register, governors, violence, the
+  Playbook, decentralisation, the forensic annexes and the tribunal judgments.
+  Every chapter ends with a "Sources & proof" list. Proven, alleged and
+  unverified claims are kept strictly separate.
+- `reader.html` — the Election Result Reader, served at `/reader`. Photograph a
+  Form EC8A, check the figures against the photo, and add the polling unit to
+  the live tally. Manual entry is primary; an AI image scan (via the backend
+  vision model) is optional and always labelled AI-read. A polling unit cannot
+  be entered twice.
+- `worker/` — reference copy of the backend Cloudflare Worker
+  (`scrutiny-api`) and its `wrangler.toml`. The Worker serves the site
+  settings, the hidden admin, the free-model list, AI analysis, the vision
+  scan and the shared tally, backed by a Cloudflare D1 database.
+
+## Hosting
+
+The site is hosted on Cloudflare Pages (project `inec-election-documentary`,
+custom domain `stelix.com.ng`). The Pages project is connected to this GitHub
+repo: **every push to `main` auto-deploys** to the live site.
+
+## Backend — no secrets in this repo
+
+The backend is the `scrutiny-api` Cloudflare Worker plus a D1 database
+(`scrutiny-db`). The OpenRouter API key lives **only as a Worker secret**
+(`OPENROUTER_API_KEY`) set server-side in Cloudflare — it is never in this
+repo, never in the frontend code, and never sent to a browser. The frontend
+calls the Worker; the Worker calls OpenRouter.
+
+To deploy the Worker yourself:
+
+```bash
+cd worker
+npx wrangler deploy
+# then set the secret (never commit it):
+npx wrangler secret put OPENROUTER_API_KEY
+```
+
+## Admin
+
+The admin portal is hidden: it is not linked anywhere on the public site. It
+opens only at `/#admin` on the live site, with a password set by the owner on
+first setup. It manages site settings, the OpenRouter model choices, AI
+analysis, content sections, security, and a realtime visitors page.
