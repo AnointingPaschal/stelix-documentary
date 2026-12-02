@@ -1,0 +1,8 @@
+name = "scrutiny-api"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scrutiny-db"
+database_id = "8b485a6a-ea14-4be9-948d-3d3810579825"
