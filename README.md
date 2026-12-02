@@ -27,9 +27,27 @@ https://inec-election-documentary.pages.dev/).
 
 ## Hosting
 
-The site is hosted on Cloudflare Pages (project `inec-election-documentary`,
-custom domain `stelix.com.ng`). The Pages project is connected to this GitHub
-repo: **every push to `main` auto-deploys** to the live site.
+The Pages project is connected to this GitHub repo: **every push to `main` auto-deploys** to the live site.
+
+> How auto-deploy works here: Cloudflare does not allow a Direct Upload
+> Pages project to be converted to a Git-connected project in place, so this
+> repo deploys the *same* project via GitHub Actions instead. `deploy.py`
+> (in this repo) runs the proven direct-upload flow against the existing
+> project `inec-election-documentary` — no new Pages project is created and
+> the custom domain `stelix.com.ng` is untouched.
+>
+> One-time setup (2 steps, in the GitHub web UI):
+> 1. Move `workflows/deploy.yml` to `.github/workflows/deploy.yml`
+>    (the API used to upload files cannot write into `.github/workflows`
+>    directly, so the file is stored at `workflows/deploy.yml` — move it
+>    once and it will run on every push).
+> 2. Add two repository secrets (Settings > Secrets and variables >
+>    Actions): `CLOUDFLARE_API_TOKEN` (an API token with Account >
+>    Cloudflare Pages > Edit — create it at
+>    https://dash.cloudflare.com/profile/api-tokens) and
+>    `CLOUDFLARE_ACCOUNT_ID` (your Cloudflare account id).
+>
+> After that, every push to `main` deploys automatically.
 
 ## Backend — no secrets in this repo
 
