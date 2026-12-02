@@ -1518,6 +1518,11 @@ h3{letter-spacing:-.02em;line-height:1.15}
 @media print{
   .fx-ticker,.fx-sticker,#tocFab,.topbar{display:none !important}
 }
+
+/* FIX: PUBLIC label contrast in the vote chain -- the chain sets --a (and
+   therefore --gold) to ink black, so .tag.ok rendered black-on-black.
+   Keep the black pill; make the text sun gold. */
+.gap-flow .tag.ok{background:var(--ink);color:var(--sun)}
 </style>
 
 <style id="stelix-chain-fix">
