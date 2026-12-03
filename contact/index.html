@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Stelix Documentary</title>
+<meta name="description" content="Contact the Stelix Documentary team: corrections, evidence, findings, press and technical problems. Email premierhost2@gmail.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F1E6;--paper2:#ECE4D1;--white:#FFFDF8;--ink:#16130F;--ink2:#3B4038;
+--muted:#5F665C;--green:#0B6B3A;--gold:#F0B429;--gold-d:#A07D24;--red:#C23A22;
+--line:rgba(22,19,15,.18);--shadow:4px 4px 0 var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topbar-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.wordmark{font-weight:900;letter-spacing:.14em;text-decoration:none;color:var(--ink);font-size:1rem;white-space:nowrap}
+.wordmark small{display:block;font-family:"Roboto Mono",monospace;font-weight:500;font-size:.55rem;letter-spacing:.3em;color:var(--gold-d);margin-top:2px}
+.topbar nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.topbar nav a{font-size:.88rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:8px 11px}
+.topbar nav a:hover{color:var(--gold-d)}
+.topbar nav a.on{font-weight:700;color:var(--green);border-bottom:2px solid var(--green)}
+.kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
+h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;line-height:1.08;margin:0 0 12px}
+h2{font-size:1.45rem;font-weight:900;margin:38px 0 10px;padding-top:22px;border-top:2px solid var(--ink)}
+h2 .no{color:var(--gold-d);font-family:"Roboto Mono",monospace;font-size:1rem;margin-right:8px}
+h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
+.lede{font-size:1.08rem;max-width:760px}
+.eyebrow{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
+.meta{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin:14px 0 0}
+.meta b{color:var(--ink)}
+.panel{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;margin:18px 0}
+.panel.gold{background:var(--gold)}
+.panel.green{background:var(--green);color:#FFFDF8}
+.panel.green a{color:var(--gold)}
+.panel.green .muted{color:rgba(255,253,248,.75)}
+.muted{color:var(--muted);font-size:.92rem}
+a{color:var(--green)}
+.btn{display:inline-block;background:var(--ink);color:var(--white);text-decoration:none;font-weight:800;letter-spacing:.06em;padding:12px 18px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--gold);margin:6px 8px 6px 0}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--gold)}
+.toc{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;margin:22px 0}
+.toc h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:5px 0}
+.toc a{color:var(--ink);text-decoration:none;font-weight:500}
+.toc a:hover{color:var(--green);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--white);border:2px solid var(--ink);padding:16px 18px;box-shadow:3px 3px 0 var(--ink)}
+.card .tag{font-family:"Roboto Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.card .nm{font-weight:800;margin:6px 0 4px}
+.card p{margin:0;font-size:.94rem}
+.mail-big{font-size:clamp(1.15rem,4vw,1.7rem);font-weight:900;word-break:break-all;margin:6px 0 10px}
+.mail-big a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:4px}
+ol.steps,ul.clean{margin:10px 0;padding-left:22px}
+ol.steps li,ul.clean li{margin:7px 0}
+.callout{border-left:6px solid var(--gold);background:var(--paper2);padding:12px 16px;margin:16px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.src{border-top:2px solid var(--ink);margin-top:36px;padding-top:14px;font-size:.88rem;color:var(--muted)}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
+footer .legal{margin:14px 0 0;font-weight:700}
+footer .legal a{margin-right:14px}
+@media(max-width:640px){.topbar nav{justify-content:flex-start}}
+</style></head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="wordmark" href="/">STELIX DOCUMENTARY<small>THE SCRUTINY DOSSIER</small></a>
+<nav><a href="/">The Investigation</a><a href="/#hub2027">2027 Outlook</a><a href="/elections/">Elections 2027</a><a href="/contact/" class="on">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="kicker">Stelix Documentary · The Scrutiny Dossier</p>
+<h1>Contact</h1>
+<p class="lede">Corrections, evidence, findings, press enquiries and problems with the site all reach the same desk. Write to us — every message is read, and anything that changes the documentary is checked against a primary source first.</p>
+<p class="meta">CONTACT EMAIL · <b>premierhost2@gmail.com</b> &nbsp;·&nbsp; LAST UPDATED · <b>3 December 2026</b></p>
+
+<div class="panel gold">
+<h3 style="margin-top:0">Email the documentary</h3>
+<p class="mail-big"><a href="mailto:premierhost2@gmail.com">premierhost2@gmail.com</a></p>
+<p style="margin:0">Tap the address to open your mail app. Put a clear subject line on your message — for example <strong>“Correction — Chapter 4”</strong>, <strong>“Evidence — Rivers EC8A”</strong> or <strong>“Press — interview request”</strong> — so it reaches the right check first.</p>
+<p style="margin:12px 0 0"><a class="btn" href="mailto:premierhost2@gmail.com?subject=Stelix%20Documentary%20—%20enquiry">Write an email →</a></p>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<h3>On this page</h3>
+<ol>
+<li><a href="#what-to-write">What to write about</a></li>
+<li><a href="#correction">How to send a correction</a></li>
+<li><a href="#findings">Findings and claims — use the form on the site</a></li>
+<li><a href="#after">What happens after you write</a></li>
+<li><a href="#evidence-guide">Sending evidence: what helps, what does not</a></li>
+<li><a href="#press">Press, interviews and republication</a></li>
+<li><a href="#cannot">What we cannot do by email</a></li>
+<li><a href="#privacy">Your privacy when you write to us</a></li>
+</ol>
+</nav>
+
+<h2 id="what-to-write"><span class="no">01</span>What to write about</h2>
+<div class="grid">
+<div class="card"><span class="tag">Corrections</span><div class="nm">A figure, date or quote is wrong</div><p>Tell us the chapter and section, what the page says, what it should say, and the source that proves it. Corrections that check out are made in the open, in the chapter they affect.</p></div>
+<div class="card"><span class="tag">Evidence</span><div class="nm">A document, sheet or recording</div><p>Form EC8A sheets, INEC publications, court filings, observer reports, photographs and video. Send the document itself or a link to where it is published — not a summary of it.</p></div>
+<div class="card"><span class="tag">Findings &amp; claims</span><div class="nm">Something you saw or documented</div><p>Findings about a polling unit, a collation centre or the register. Short claims belong in the site's “Document a finding” form (see §3); longer evidence comes by email.</p></div>
+<div class="card"><span class="tag">Press</span><div class="nm">Interviews and media</div><p>Interview requests, requests to quote the documentary, and questions about method and sources. Say who you are, your outlet, and your deadline.</p></div>
+<div class="card"><span class="tag">Technical</span><div class="nm">Something on the site is broken</div><p>A page that will not load, a reader that will not scan, a countdown that is wrong. Tell us your device and browser and what you tapped — a screenshot helps.</p></div>
+<div class="card"><span class="tag">General</span><div class="nm">Anything else</div><p>Questions about the documentary, the labels we use, or the 2027 election. We read everything, even when we cannot answer in detail.</p></div>
+</div>
+
+<h2 id="correction"><span class="no">02</span>How to send a correction</h2>
+<p>A correction is most useful when it arrives complete. Include all four of these:</p>
+<ol class="steps">
+<li><strong>Where it is.</strong> The chapter or section name and, if you can, the exact sentence or figure.</li>
+<li><strong>What is wrong.</strong> What the page currently says, in your words.</li>
+<li><strong>What it should say.</strong> The corrected figure, date or wording.</li>
+<li><strong>The proof.</strong> The primary source — an INEC publication, a court judgment, an observer report, a dated news report from a named outlet — attached or linked. A claim without a source is treated as a claim, not a correction.</li>
+</ol>
+<div class="callout"><strong>Corrections are made in the open.</strong> When a correction is accepted, the chapter is changed and the change is visible on the page it affects. We do not quietly rewrite history, and we do not remove a claim because somebody dislikes it — only because the evidence says it is wrong.</div>
+
+<h2 id="findings"><span class="no">03</span>Findings and claims — use the form on the site</h2>
+<p>If you have a finding or a claim about a particular part of the documentary — a polling unit, a collation, a register entry, an incident — the fastest route is the <strong>“Document a finding”</strong> form on the documentary itself. Every section of the site carries a link to it at its foot, and the form lets you choose the section, write the finding, add a source link, and attach up to three photos or videos.</p>
+<p>Findings sent through the form are <strong>not published automatically</strong>. They are reviewed first, and only approved findings appear on the site, labelled <strong>“Community submission · approved”</strong> at the end of their section. Email is the right route instead when your evidence is long, is a document that does not fit the form, or needs a private conversation first.</p>
+<p><a class="btn gold" href="/">Open the documentary →</a> <a class="btn" href="mailto:premierhost2@gmail.com?subject=Finding%20—%20Stelix%20Documentary">Email a finding instead →</a></p>
+
+<h2 id="after"><span class="no">04</span>What happens after you write</h2>
+<ol class="steps">
+<li><strong>We read it.</strong> Every message to premierhost2@gmail.com is read by the documentary team.</li>
+<li><strong>We check it.</strong> Corrections and evidence are checked against primary sources — INEC's own publications and portal, court judgments, named observer missions — before anything on the page changes.</li>
+<li><strong>We act on it.</strong> Accepted corrections are published in the chapter they affect. Approved findings appear under their section, labelled as community submissions. Evidence that checks out may be added to the Evidence Archive with its source.</li>
+<li><strong>We reply when a reply is needed.</strong> If your message needs an answer — a question, a press request, a correction that needs discussion — we reply to the address you wrote from. Routine findings submitted through the site form are handled in the review queue and are not always answered individually.</li>
+</ol>
+<p class="muted">We do not promise a reply time. The documentary is a small independent project; messages are worked through in the order they arrive, and election-period volume can be heavy.</p>
+
+<h2 id="evidence-guide"><span class="no">05</span>Sending evidence: what helps, what does not</h2>
+<ul class="clean">
+<li><strong>Helps:</strong> the original document or a clear photograph of it; the polling-unit name and code; the date, place and source of the document; a link to the official publication where it appears.</li>
+<li><strong>Helps:</strong> Form EC8A photographs taken straight on, in good light, with the whole sheet visible — the same standard the Result Reader asks for.</li>
+<li><strong>Does not help:</strong> screenshots of social-media posts with no link to the original; claims attributed to “a source” with no name, document or verifiable detail; forwarded messages with the sender stripped out.</li>
+<li><strong>Never send:</strong> another person's private information — home addresses, phone numbers, identity-card numbers — or material you do not have the right to share. Evidence about a public election must not come at the cost of a private citizen's safety.</li>
+</ul>
+<div class="callout red"><strong>A note on safety.</strong> If you are sending evidence of intimidation or violence, do not put yourself at risk to obtain it. Send what you already have, from where you are safe. If you fear retaliation, say so in your message and we will treat your identity with care.</div>
+
+<h2 id="press"><span class="no">06</span>Press, interviews and republication</h2>
+<p>Journalists and researchers are welcome to quote the documentary. Please:</p>
+<ul class="clean">
+<li>Credit it as <strong>Stelix Documentary — The Scrutiny Dossier</strong>, with a link to the page you are quoting.</li>
+<li>Keep the labels attached to the claim — <strong>Proven</strong>, <strong>Alleged</strong> or <strong>Unverified</strong>. A labelled allegation quoted as a proven fact misrepresents the work and the people named in it.</li>
+<li>For interviews, write to premierhost2@gmail.com with your name, outlet, the subject you want to discuss, and your deadline. We will confirm or decline plainly.</li>
+<li>Republication of substantial parts of the documentary — whole chapters, the full candidate data, the tally — needs permission first. Short quotation with credit and a link does not.</li>
+</ul>
+
+<h2 id="cannot"><span class="no">07</span>What we cannot do by email</h2>
+<ul class="clean">
+<li><strong>We cannot verify a claim by email alone.</strong> A message saying something happened is a claim. It becomes evidence only when a document, a named source or a checkable record supports it.</li>
+<li><strong>We cannot give legal advice</strong> — about election petitions, evidence in court, or any individual case. The documentary is public information, not legal counsel. See the <a href="/disclaimer/">Disclaimer</a>.</li>
+<li><strong>We cannot change INEC's records</strong> or intervene in an election dispute. If your polling-unit result is wrong on IReV, the route is INEC and, where the law allows, the election tribunal.</li>
+<li><strong>We cannot pay for evidence</strong> or for findings. Nothing on this site is bought, and nothing submitted is bought.</li>
+</ul>
+
+<h2 id="privacy"><span class="no">08</span>Your privacy when you write to us</h2>
+<p>When you email us, we receive your email address and whatever you choose to include in the message. That information is used only to read your message, check it, and reply to you. It is not published, not added to any mailing list, not sold, and not shared with any third party. If you send a finding that is approved for publication, only the finding itself appears on the site — your name and email do not, unless you explicitly ask to be credited. Full details are in the <a href="/privacy/">Privacy Policy</a>.</p>
+<p>If you want a previous message deleted, write to the same address with the subject <strong>“Delete my message”</strong> and enough detail to identify it, and we will delete it.</p>
+
+<div class="panel green">
+<h3 style="color:#FFFDF8">Still not sure where your message belongs?</h3>
+<p class="muted" style="margin:0 0 12px">Send it to the email anyway. A short message with a clear subject line is better than a perfect one that never arrives.</p>
+<p style="margin:0"><a class="btn gold" href="mailto:premierhost2@gmail.com">premierhost2@gmail.com →</a> <a class="btn" href="/" style="box-shadow:3px 3px 0 var(--gold)">Back to the documentary →</a></p>
+</div>
+
+<div class="src"><b>Stelix Documentary — The Scrutiny Dossier.</b> Independent research on Nigeria's elections, 2023–2027. Contact: <a href="mailto:premierhost2@gmail.com">premierhost2@gmail.com</a>.</div>
+</main>
+<footer><div class="wrap">Stelix Documentary — The Scrutiny Dossier. <a href="/">Back to the documentary</a> · <a href="/elections/">All 2027 elections</a>
+<p class="legal"><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a><a href="/disclaimer/">Disclaimer</a></p>
+<p style="margin:10px 0 0">© 2026 Stelix Documentary · Independent research · Nigeria · 2023–2027.</p></div></footer>
+<script>
+/* One anonymous visit ping per page load: page path and referrer only. No cookies are set and nothing is fingerprinted. */
+(function(){try{var body=JSON.stringify({path:location.pathname+location.search,page:location.pathname+location.search,referrer:document.referrer||''});var url='https://scrutiny-api.ozoemenapaschal09.workers.dev/api/visit';if(window.fetch){fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(url,new Blob([body],{type:'application/json'}));}}catch(e){}})();
+</script>
+</body></html>
