@@ -103,7 +103,52 @@ function rankModels(models) {
       vision: isVision(m),
       size: sizeOf(m.id),
     }))
-    .sort((a, b) => (b.size - a.size) || (b.context_length - a.context_length) || a.id.localeCompare(b.id));
+    .sort((a, b) => {
+      // For image reading, reasoning models take minutes per scan and hit
+      // the reader's timeout; rank fast vision models first so any client
+      // picking the first vision model gets one that finishes in under a
+      // minute (e.g. Nemotron 3.5 Super VL ahead of the Nano Omni
+      // reasoning model).
+      if (a.vision && b.vision) {
+        const ar = /reasoning/i.test(a.id) ? 1 : 0;
+        const br = /reasoning/i.test(b.id) ? 1 : 0;
+        if (ar !== br) return ar - br;
+      }
+      return (b.size - a.size) || (b.context_length - a.context_length) || a.id.localeCompare(b.id);
+    });
+}
+
+const PUB_ANALYSIS_LAST = new Map();
+
+const SUBMISSION_SECTIONS = ["investigation","featured","candidates2023","chain","rigged2023","candidates2027","strategies2027","promises","impartiality","governors","register","polling-units","violence","claims","threats","evidence","timeline","law","gaps","playbook","decentralisation","forensic2023","fear2027","tribunal","mundx","elections-hub","hub2027","evidence-archive"];
+
+function publicSubmission(r) {
+  let media = [];
+  try { media = JSON.parse(r.media_json || "[]"); } catch { media = []; }
+  return {
+    id: r.id, section: r.section, title: r.title, name: r.name,
+    finding: r.finding, evidence: r.evidence, source_url: r.source_url,
+    media: media.map((m) => ({ name: m.name, type: m.type, url: m.url || null, data: m.data || null, github: !!m.github })),
+    status: r.status, created_at: r.created_at,
+  };
+}
+
+async function githubUploadMedia(env, path, base64) {
+  try {
+    const res = await fetch("https://api.github.com/repos/AnointingPaschal/stelix-documentary-submissions/contents/" + path, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + env.GITHUB_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({ message: "Submission media: " + path, content: base64 }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.content && data.content.download_url;
+  } catch { return null; }
 }
 
 function corsHeaders(req) {
@@ -194,7 +239,15 @@ export default {
       if (path === "/api/settings" && req.method === "POST") {
         if (!(await requireAdmin(req, env))) return json(req, 401, { error: "unauthorized" });
         const body = await req.json().catch(() => null);
-        const settings = body && body.settings;
+        // Accept {settings:{...}} (canonical) or a flat settings object.
+        // Older admin builds sent the object bare, which the strict check
+        // rejected with "settings object required" on SAVE SETTINGS.
+        let settings = body && body.settings;
+        if ((!settings || typeof settings !== "object") && body && typeof body === "object" && !Array.isArray(body)) {
+          const flat = { ...body };
+          delete flat.settings;
+          if (Object.keys(flat).length > 0) settings = flat;
+        }
         if (!settings || typeof settings !== "object") return json(req, 400, { error: "settings object required" });
         const now = new Date().toISOString();
         const stmts = Object.entries(settings).map(([k, v]) =>
@@ -324,6 +377,125 @@ export default {
         const data = await res.json();
         const analysis = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
         return json(req, 200, { analysis: analysis || "", model });
+      }
+
+      // ---------- public AI analysis (no sign-in; uses the published model) ----------
+      // Best-effort per-IP throttle (per-isolate memory only).
+      if (path === "/api/public-analysis" && req.method === "POST") {
+        const body = await req.json().catch(() => null);
+        const text = body && body.text;
+        if (!text || typeof text !== "string" || text.trim().length < 10) return json(req, 400, { error: "text required" });
+        const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+        const last = PUB_ANALYSIS_LAST.get(ip) || 0;
+        if (Date.now() - last < 60000) return json(req, 429, { error: "too many requests", message: "Please wait a minute before running another analysis." });
+        PUB_ANALYSIS_LAST.set(ip, Date.now());
+        let model = "";
+        try {
+          const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'analysisModel'").first();
+          if (row) model = JSON.parse(row.value);
+        } catch { /* no published model yet — fall through to default */ }
+        const known = (await freeModelList(env)).map((m) => m.id);
+        if (!known.includes(model)) {
+          model = known.find((id) => !/vl|vision|maverick|scout|gemini|mistral-small-3\.1/i.test(id)) || known[0] || "";
+        }
+        if (!model) return json(req, 503, { error: "no free model available right now" });
+        const res = await openrouter(env, "/api/v1/chat/completions", {
+          model,
+          messages: [
+            { role: "system", content: "You are an analyst for The Scrutiny Dossier, an investigative publication on Nigeria's elections. Analyse only the evidence given. Distinguish documented facts from allegations and unverified claims. Never invent figures or sources." },
+            { role: "user", content: "Analyse this evidence and give a concise, clearly labelled analysis (facts, allegations, what is still unverified):\n\n" + String(text).slice(0, 12000) },
+          ],
+          temperature: 0.3,
+        });
+        if (!res.ok) return json(req, 502, { error: "openrouter error", status: res.status });
+        const data = await res.json();
+        const analysis = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        return json(req, 200, { analysis: analysis || "", model });
+      }
+
+      // ---------- community submissions ----------
+      // Visitors document findings/claims against any section. Nothing is
+      // public until an admin approves it. Media goes to GitHub
+      // (AnointingPaschal/stelix-documentary-submissions) when a
+      // GITHUB_TOKEN Worker secret is set; otherwise the file is stored
+      // inline in D1 (capped) and marked github_mirrored:false.
+      if (path === "/api/submissions" && req.method === "POST") {
+        const body = await req.json().catch(() => null);
+        const section = body && body.section;
+        const title = body && typeof body.title === "string" ? body.title.trim() : "";
+        const finding = body && typeof body.finding === "string" ? body.finding.trim() : "";
+        const evidence = body && typeof body.evidence === "string" ? body.evidence.trim() : "";
+        const name = body && typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
+        const sourceUrl = body && typeof body.source_url === "string" ? body.source_url.trim().slice(0, 1000) : "";
+        const mediaIn = Array.isArray(body && body.media) ? body.media : [];
+        if (!SUBMISSION_SECTIONS.includes(section)) return json(req, 400, { error: "unknown section" });
+        if (title.length < 3 || title.length > 200) return json(req, 400, { error: "title must be 3-200 characters" });
+        if (finding.length < 10 || finding.length > 5000) return json(req, 400, { error: "finding must be 10-5000 characters" });
+        if (evidence.length > 5000) return json(req, 400, { error: "evidence must be under 5000 characters" });
+        if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) return json(req, 400, { error: "source link must start with http:// or https://" });
+        if (mediaIn.length > 3) return json(req, 400, { error: "at most 3 files" });
+        const id = crypto.randomUUID();
+        const media = [];
+        for (let i = 0; i < mediaIn.length; i++) {
+          const f = mediaIn[i] || {};
+          const dataUrl = typeof f.data === "string" ? f.data : "";
+          const m = dataUrl.match(/^data:(image|video)\/([a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/);
+          if (!m) return json(req, 400, { error: "media must be an image or video file" });
+          const b64 = m[3];
+          if (b64.length > 2700000) return json(req, 400, { error: "each file must be under 2 MB — compress it and try again" });
+          const ext = m[2].replace(/[^a-z0-9]/g, "") || "bin";
+          const fname = "file" + (i + 1) + "." + ext;
+          let url = null;
+          if (env.GITHUB_TOKEN) {
+            url = await githubUploadMedia(env, "submissions/" + id + "/" + fname, b64);
+          }
+          media.push(url ? { name: fname, type: m[1] + "/" + m[2], url, github: true }
+                         : { name: fname, type: m[1] + "/" + m[2], data: dataUrl, github: false });
+        }
+        const now = new Date().toISOString();
+        await env.DB.prepare(
+          "INSERT INTO submissions (id, section, title, name, finding, evidence, source_url, media_json, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)"
+        ).bind(id, section, title, name || "Anonymous", finding, evidence, sourceUrl, JSON.stringify(media), now).run();
+        return json(req, 201, { ok: true, id, status: "pending" });
+      }
+
+      // Public read: approved submissions only.
+      if (path === "/api/submissions" && req.method === "GET") {
+        const section = url.searchParams.get("section");
+        const q = section
+          ? env.DB.prepare("SELECT * FROM submissions WHERE status = 'approved' AND section = ? ORDER BY created_at DESC LIMIT 200").bind(section)
+          : env.DB.prepare("SELECT * FROM submissions WHERE status = 'approved' ORDER BY created_at DESC LIMIT 200");
+        const { results } = await q.all();
+        return json(req, 200, { entries: (results || []).map(publicSubmission), count: (results || []).length });
+      }
+
+      // Admin read: everything.
+      if (path === "/api/submissions/all" && req.method === "GET") {
+        if (!(await requireAdmin(req, env))) return json(req, 401, { error: "unauthorized" });
+        const { results } = await env.DB.prepare("SELECT * FROM submissions ORDER BY created_at DESC LIMIT 500").all();
+        return json(req, 200, { entries: (results || []).map(publicSubmission), count: (results || []).length });
+      }
+
+      // Admin review: approve or reject.
+      if (path === "/api/submissions/review" && req.method === "POST") {
+        if (!(await requireAdmin(req, env))) return json(req, 401, { error: "unauthorized" });
+        const body = await req.json().catch(() => null);
+        const id = body && body.id;
+        const status = body && body.status;
+        if (!id || (status !== "approved" && status !== "rejected")) return json(req, 400, { error: "id and status (approved/rejected) required" });
+        const res = await env.DB.prepare("UPDATE submissions SET status = ?, reviewed_at = ? WHERE id = ?")
+          .bind(status, new Date().toISOString(), id).run();
+        if (!res.meta || res.meta.changes === 0) return json(req, 404, { error: "submission not found" });
+        return json(req, 200, { ok: true, id, status });
+      }
+
+      // Admin delete (cleanup).
+      if (path === "/api/submissions/delete" && req.method === "POST") {
+        if (!(await requireAdmin(req, env))) return json(req, 401, { error: "unauthorized" });
+        const body = await req.json().catch(() => null);
+        if (!body || !body.id) return json(req, 400, { error: "id required" });
+        await env.DB.prepare("DELETE FROM submissions WHERE id = ?").bind(body.id).run();
+        return json(req, 200, { ok: true });
       }
 
       // ---------- vision scan (public; model must be a free vision model) ----------
