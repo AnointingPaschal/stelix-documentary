@@ -1011,7 +1011,7 @@ input,select,textarea{border-radius:2px !important}
 
 /* ============ FEATURED — a red page, one big story ============ */
 #featured{--a:#fff;--t:#C23A22;padding-top:clamp(70px,9vw,116px) !important;color:#fff}
-#featured .sec-head .eyebrow{color:#fff}#featured .sec-head .eyebrow::before{background:#fff}
+#featured .sec-head .eyebrow{color:#C23A22}#featured .sec-head .eyebrow::before{background:#C23A22}
 .feature{display:grid;grid-template-columns:1.1fr .9fr;border:2px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--ink);overflow:hidden;background:var(--white)}
 .feature figure{min-height:clamp(340px,52vw,520px) !important;max-height:none !important;border-right:2px solid var(--ink);position:relative;background:var(--ink)}
 .feature figure img{filter:grayscale(1) contrast(1.15);transition:filter .6s,transform 1.6s var(--ease)}
@@ -1020,7 +1020,7 @@ input,select,textarea{border-radius:2px !important}
 .feature .eyebrow{color:#C23A22}.feature .eyebrow::before{background:#C23A22}
 .feature h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink);text-transform:uppercase}
 .feature p{color:var(--ink2)}
-#featured .src-note{color:#fff;border-top-color:#fff}#featured .src-note b,#featured .src-note a{color:var(--sun)}
+#featured .src-note{color:var(--ink2);border-top-color:var(--ink)}#featured .src-note b{color:var(--sun)}#featured .src-note a{color:var(--green);text-decoration:underline}
 .read-link{padding:14px 22px;font-size:.78rem}
 #featured .read-link{background:#C23A22 !important;color:#fff !important}
 #featured .read-link:hover{background:var(--sun) !important;color:var(--ink) !important}
@@ -1449,8 +1449,8 @@ h3{letter-spacing:-.02em;line-height:1.15}
 .hero-logo{margin-bottom:20px}
 
 /* ---------- Coloured pages: fix dark-on-colour contrast ---------- */
-#featured .sec-head p{color:#FFE9E4}
-#featured .sec-head h2{color:#fff}
+#featured .sec-head p{color:var(--ink2)}
+#featured .sec-head h2{color:var(--ink)}
 #featured .kicker{color:var(--sun)}
 #reader .sec-head p{color:#E3F1E7}
 #reader .sec-head h2{color:#fff}
@@ -1606,11 +1606,11 @@ h3{letter-spacing:-.02em;line-height:1.15}
 <style id="stelix-nav-ux">
 /* Hero countdown + intro grid + nav UX (3 Dec 2026) */
 .hero-cd{margin-top:28px}
-.hero-cd-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#F0B429;margin:0 0 10px}
+.hero-cd-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#8A5A00;margin:0 0 10px}
 .hero-cd .cd-strip{margin:0}
 .hero-cd .cd-box{background:#FFFDF8}
-.hero-cd .cd-note{margin:10px 0 0;font-size:.85rem;line-height:1.6;color:rgba(255,253,248,.85)}
-.hero-cd .cd-note a{color:#F0B429}
+.hero-cd .cd-note{margin:10px 0 0;font-size:.85rem;line-height:1.6;color:var(--ink2)}
+.hero-cd .cd-note a{color:var(--green);text-decoration:underline}
 #backTopBtn,#returnBtn{position:fixed;left:16px;z-index:150;display:none;align-items:center;gap:8px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--sans);font-weight:800;cursor:pointer}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
