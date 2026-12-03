@@ -591,6 +591,18 @@
                 for (var i = 0; i < names.length && !chosen; i++){ var v = store.getItem(names[i]); if (v && String(v).trim()) chosen = String(v).trim(); }
               } catch (e) {}
             }
+            // Reasoning vision models take minutes per scan and hit the
+            // reader's 3-minute timeout, so the scan fails even though the
+            // model would eventually answer. Prefer a fast vision model
+            // (e.g. Nemotron 3.5 Super VL, ~40s) whenever one is
+            // available, even over a saved reasoning choice.
+            var fastVision = vision.filter(function(m){ return !/reasoning/i.test(m.id); });
+            var fast = fastVision.length ? fastVision[0].id : "";
+            if (fast) {
+              if (chosen && /reasoning/i.test(chosen)) { chosenVisionModel = fast; return fast; }
+              if (chosen && vision.some(function(m){ return m.id === chosen; })) { chosenVisionModel = chosen; return chosen; }
+              chosenVisionModel = fast; return fast;
+            }
             if (chosen && vision.some(function(m){ return m.id === chosen; })) { chosenVisionModel = chosen; return chosen; }
             if (chosen && !vision.length) { chosenVisionModel = chosen; return chosen; }
             chosenVisionModel = vision.length ? vision[0].id : (chosen || "");
@@ -1253,11 +1265,13 @@
             var dataUrl = await blobToDataURL(currentEnhancedBlob || currentFile);
             fill.style.width = "70%";
             status.textContent = "Reading the figures on the sheet…";
+            var slowTimer = setTimeout(function(){ if (scanning) status.textContent = "Still reading — this usually takes under a minute…"; }, 60000);
             var resp = await fetchJSON(API_BASE + "/api/vision-scan", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ image: dataUrl, model: model })
             }, 180000);
+            clearTimeout(slowTimer);
             if (!resp.ok) throw new Error("scan failed");
             var data = await resp.json();
             var parsed = normalizeScanResponse(data);
@@ -1269,7 +1283,12 @@
               note("bad", "The scan could not read the figures on this photo. Your photo is still loaded — you can type the figures in by hand in step 2, and nothing is blocked.");
             }
           } catch (err) {
-            note("bad", "The scan could not be completed just now. Your photo is still loaded — you can type the figures in by hand in step 2, and everything else works as normal.");
+            try { clearTimeout(slowTimer); } catch (e) {}
+            if (err && err.name === "AbortError") {
+              note("bad", "The scan took too long and was stopped after 3 minutes — the reading model was too slow. Please try again: it now uses a faster reading model that usually finishes in under a minute. Your photo is still loaded, and you can also type the figures in by hand in step 2.");
+            } else {
+              note("bad", "The scan could not be completed just now. Your photo is still loaded — you can type the figures in by hand in step 2, and everything else works as normal.");
+            }
           }
           bar.classList.remove("show");
           $("scanBtn").disabled = false;
