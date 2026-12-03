@@ -1660,83 +1660,39 @@ section.flip-in{animation:flipIn .6s ease both;transform-origin:left center}
 #returnBtn .ret-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.float-btns{padding-bottom:140px}
 </style>
-<style id="stelix-contents-book-css">
-/* ---- "In this dossier" contents flipbook (3 Dec 2026) ----
-   Only the bookplate is restyled. Chapters, the old leaf sweep and every
-   other rule are untouched. Paper #F6F1E6, ink #16130F, green #0B6B3A,
-   sun gold #F0B429, red #C23A22, Roboto only, 2px ink borders, hard
-   offset shadows, border-radius 0. */
-.bookplate.bk-mini{background:linear-gradient(180deg,#F6F1E6,#EFE7D2);border:2px solid #16130F;box-shadow:6px 6px 0 #16130F}
-.bk-mini-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;perspective:1800px;outline:none}
-.bk-mini-spread:focus-visible{outline:3px solid #0B6B3A;outline-offset:3px}
-.bk-mini-page{position:relative;display:flex;flex-direction:column;overflow:hidden;min-height:340px;padding:20px 22px 14px;color:#16130F;font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;background-color:#F6F1E6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.075 0 0 0 0 0.06 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(105deg,#FFFDF8 0%,#F6F1E6 62%,#EFE7D2 100%);background-size:180px 180px,cover;border:1px solid rgba(22,19,15,.28)}
-.bk-mini-left{border-right:1px solid rgba(22,19,15,.35);box-shadow:inset -24px 0 28px -24px rgba(22,19,15,.5)}
-.bk-mini-right{box-shadow:inset 24px 0 28px -24px rgba(22,19,15,.5)}
-.bk-mini-hidden{display:none !important}
-.bk-mini-measuring .bk-mini-page{display:flex !important}
-.bk-mini-run{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid rgba(22,19,15,.28);font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(22,19,15,.62)}
-.bk-mini-group{margin:2px 0 6px;padding-bottom:8px;border-bottom:2px solid #16130F;font-size:.8rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#0B6B3A}
-.bk-mini-page .contents{display:grid !important;grid-template-columns:1fr !important;gap:0;padding:4px 0 2px}
-.bk-mini-page .contents a{padding:9px 2px}
-.bk-mini-page .contents .cgroup{grid-column:auto}
-.bk-mini-foot{margin:auto 0 0;padding-top:10px;border-top:1px solid rgba(22,19,15,.28);display:flex;justify-content:space-between;gap:8px;font-size:.68rem;letter-spacing:.08em;color:rgba(22,19,15,.6)}
-.bk-mini-foot .bk-mini-pgnum{font-weight:900;color:#16130F}
-.bk-mini-page .bookplate-foot{margin:16px 0 0;padding:12px 0 0}
-.bk-mini-cover{justify-content:center;text-align:center}
-.bk-mini-cover .bookplate-head{border-bottom:0;padding:6px 0 0}
-.bk-mini-cover .bp-kicker{color:#0B6B3A}
-.bk-mini-cover .bp-title{font-size:2.5rem;line-height:1.05}
-.bk-mini-cover .bp-sub{font-size:.95rem}
-.bk-mini-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 14px}
-.bk-mini-orn-line{height:2px;width:64px;background:#16130F}
-.bk-mini-orn-dia{width:12px;height:12px;background:#F0B429;border:2px solid #16130F;transform:rotate(45deg)}
-.bk-mini-hint{margin:0;font-size:.86rem;line-height:1.6;color:rgba(22,19,15,.72)}
-.bk-mini-blank{justify-content:center;align-items:center;text-align:center}
-.bk-mini-blank .bk-mini-orn{margin:0 0 12px}
-.bk-mini-blank p{margin:0;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(22,19,15,.6)}
-.bk-mini-corner{position:absolute;bottom:0;width:46px;height:46px;padding:0;border:0;cursor:pointer;display:none;z-index:6;background:transparent}
-.bk-mini-corner::after{content:"\203A";position:absolute;bottom:2px;right:8px;font-size:1.3rem;font-weight:900;line-height:1;color:#0B6B3A}
-.bk-mini-corner-prev::after{content:"\2039";right:auto;left:8px}
-.bk-mini-corner-next{right:0;background:linear-gradient(to top left,transparent 49.5%,rgba(22,19,15,.16) 50%,#EFE7D2 58%,#DCD2B8 100%)}
-.bk-mini-corner-prev{left:0;background:linear-gradient(to top right,transparent 49.5%,rgba(22,19,15,.16) 50%,#EFE7D2 58%,#DCD2B8 100%)}
-.bk-mini-corner:hover{filter:brightness(.96)}
-.bk-mini-corner:focus-visible{outline:3px solid #0B6B3A;outline-offset:-3px}
-.bk-mini-left .bk-mini-corner-prev{display:block}
-.bk-mini-right .bk-mini-corner-next{display:block}
-.bk-mini-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:2px solid #16130F}
-.bk-mini-btn{flex:none;border:2px solid #16130F;background:#FFFDF8;color:#16130F;font-family:"Roboto",system-ui,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:9px 14px;cursor:pointer;box-shadow:3px 3px 0 #16130F}
-.bk-mini-btn:hover:not(:disabled){background:#F0B429}
-.bk-mini-btn:disabled{opacity:.38;cursor:default;box-shadow:2px 2px 0 #16130F}
-.bk-mini-btn:focus-visible,.bk-mini-dot:focus-visible{outline:3px solid #0B6B3A;outline-offset:2px}
-.bk-mini-mid{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
-.bk-mini-dots{display:flex;gap:7px}
-.bk-mini-dot{width:11px;height:11px;padding:0;border-radius:50%;border:2px solid #16130F;background:transparent;cursor:pointer}
-.bk-mini-dot.on{background:#0B6B3A;border-color:#0B6B3A}
-.bk-mini-label{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(22,19,15,.7);white-space:nowrap}
-.bk-mini-leaf{position:absolute;z-index:40;pointer-events:none;transform-style:preserve-3d}
-.bk-mini-leaf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#F6F1E6}
-.bk-mini-leaf-face .bk-mini-page{width:100%;height:100%;min-height:0;box-sizing:border-box}
-.bk-mini-leaf-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,19,15,0) 52%,rgba(22,19,15,.22) 88%,rgba(22,19,15,.34) 100%)}
-.bk-mini-leaf-back{transform:rotateY(180deg)}
-.bk-mini-leaf-back::after{background:linear-gradient(270deg,rgba(22,19,15,0) 52%,rgba(22,19,15,.22) 88%,rgba(22,19,15,.34) 100%)}
-.bk-mini-turn-next{transform-origin:left center;animation:bkMiniFlipNext .55s cubic-bezier(.55,0,.35,1) forwards;box-shadow:-14px 18px 34px rgba(22,19,15,.35)}
-.bk-mini-turn-prev{transform-origin:right center;animation:bkMiniFlipPrev .55s cubic-bezier(.55,0,.35,1) forwards;box-shadow:14px 18px 34px rgba(22,19,15,.35)}
-@keyframes bkMiniFlipNext{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
-@keyframes bkMiniFlipPrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
-@media (max-width:899px){
-  .bk-mini-spread{grid-template-columns:1fr}
-  .bk-mini-left,.bk-mini-right{box-shadow:none;border-right:1px solid rgba(22,19,15,.28)}
-  .bk-mini-page{min-height:300px;padding:18px 18px 12px}
-  .bk-mini-page .bk-mini-corner{display:block}
-  .bk-mini-cover .bp-title{font-size:2.1rem}
-  .bk-mini-btn{padding:9px 10px;font-size:.8rem}
-}
-@media (prefers-reduced-motion:reduce){
-  .bk-mini-leaf{display:none}
-  .bk-mini-turn-next,.bk-mini-turn-prev{animation:none}
-}
 
+<style id="stelix-summary">
+/* ---- Documentary summary (3 Dec 2026): static, no page-turning ----
+   Paper #F6F1E6, ink #16130F, green #0B6B3A, sun gold #F0B429,
+   red #C23A22, Roboto only, 2px ink borders, hard offset shadows. */
+.doc-summary{margin-top:22px;background:var(--card);border:2px solid var(--ink);border-top:6px solid var(--gold);box-shadow:6px 6px 0 var(--ink)}
+.doc-summary-head{padding:18px 20px 0;text-align:center}
+.doc-summary-head .ds-kicker{margin:0;font-family:var(--mono);font-size:.7rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--green)}
+.doc-summary-head h3{margin:8px 0 0;font-size:1.45rem;font-weight:900;line-height:1.2;letter-spacing:.01em}
+.doc-summary-head .ds-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;max-width:220px}
+.doc-summary-head .ds-rule i{display:block;height:2px;flex:1;background:var(--ink)}
+.doc-summary-head .ds-rule b{width:11px;height:11px;background:var(--gold);border:2px solid var(--ink);transform:rotate(45deg)}
+.doc-summary-lede{margin:0;padding:16px 22px 2px;font-size:1.02rem;line-height:1.75;color:var(--ink2)}
+.doc-summary-lede strong{color:var(--ink)}
+.doc-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 18px 4px}
+.sum-block{border:2px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink);padding:14px 16px 12px}
+.sum-block .sum-kick{margin:0;font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--green)}
+.sum-block h4{margin:6px 0 8px;font-size:1.05rem;font-weight:900;line-height:1.25}
+.sum-block p{margin:0;font-size:.92rem;line-height:1.65;color:var(--ink2)}
+.sum-block p strong{color:var(--ink)}
+.sum-block .sum-stat{display:block;margin:2px 0 6px;font-size:1.18rem;font-weight:900;line-height:1.3;color:var(--ink)}
+.sum-block .sum-stat em{font-style:normal;color:var(--green)}
+.sum-link{display:inline-block;margin-top:10px;font-weight:800;color:var(--green);text-decoration:none;font-size:.88rem;letter-spacing:.02em}
+.sum-link:hover{text-decoration:underline}
+.doc-summary-legend{margin:12px 18px 16px;padding:12px 6px 0;border-top:2px solid var(--ink);text-align:center;font-size:.85rem;line-height:1.9;color:var(--muted)}
+.doc-summary-legend .lg{display:inline-block;font-weight:900;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:2px solid var(--ink);padding:2px 8px;margin:0 3px;background:var(--white);box-shadow:2px 2px 0 var(--ink)}
+.doc-summary-legend .lg-p{border-top:5px solid var(--green)}
+.doc-summary-legend .lg-a{border-top:5px solid var(--gold)}
+.doc-summary-legend .lg-u{border-top:5px solid var(--red)}
+@media(max-width:720px){.doc-summary-grid{grid-template-columns:1fr;padding:14px 14px 2px}.doc-summary-lede{padding:14px 16px 2px}.doc-summary-legend{margin:10px 14px 14px}}
 </style>
+
+
 </head>
 <body>
 
@@ -1820,6 +1776,47 @@ body.float-btns{padding-bottom:140px}
     <span class="kicker"><i></i> Abuja • Wednesday 2 December 2026 • A documentary investigation, 2023 → 2027</span>
     <h2 style="font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:800;line-height:1.12;margin:18px 0 16px;max-width:840px">Nigeria Decides: the 2023 verdict, and the <em style="color:var(--gold)">battle for 2027 already under way.</em></h2>
         <p class="lede">A complete documentary in one page — twenty chapters, one question: can the 2027 election be trusted? Start anywhere below.</p>
+
+    <section class="doc-summary" aria-label="Summary of the documentary">
+      <div class="doc-summary-head">
+        <p class="ds-kicker">The story in brief</p>
+        <h3>The documentary, in brief</h3>
+        <div class="ds-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+      <p class="doc-summary-lede">On <strong>25 February 2023</strong>, <strong>93,469,008 Nigerians</strong> were registered to vote. Only <strong>26.71%</strong> turned out &mdash; and the result INEC declared in the early hours of 1 March has been argued over ever since. This dossier tests that verdict against the record, then follows the fight into <strong>2027</strong>: eighteen tickets, a new electoral law, a register under suspicion, and a presidency defending its promises. Every claim is labelled, so you can see what the evidence actually carries.</p>
+      <div class="doc-summary-grid">
+        <article class="sum-block">
+          <p class="sum-kick">2023 &middot; The verdict</p>
+          <h4>Four men, one declaration</h4>
+          <span class="sum-stat">Tinubu <em>8,794,726 &middot; 36.61%</em></span>
+          <p>Atiku 6,984,520 (29.07%) &middot; Obi 6,101,533 (25.40%) &middot; Kwankwaso 1,496,687 (6.23%). Declared president-elect on 1 March 2023 and affirmed by the Supreme Court on 26 October 2023.</p>
+          <a class="sum-link" href="#candidates2023">Read Chapter 1 &rarr;</a>
+        </article>
+        <article class="sum-block">
+          <p class="sum-kick">2023 &middot; What went wrong</p>
+          <h4>The count that stalled</h4>
+          <span class="sum-stat"><em>0%</em> of presidential results on IReV at 20:00</span>
+          <p>On election night, presidential sheets from the same BVAS devices lagged hours behind National Assembly results &mdash; and 9,403 polling units never uploaded a presidential sheet at all. The rigging methods and the collation loopholes are tested one by one. No court or independent audit has proven a BVAS hack or a hacked INEC server.</p>
+          <a class="sum-link" href="#rigged2023">Read Chapter 3 &rarr;</a>
+        </article>
+        <article class="sum-block">
+          <p class="sum-kick">2027 &middot; The fight ahead</p>
+          <h4>Eighteen tickets, one machine</h4>
+          <span class="sum-stat"><em>18</em> presidential tickets &middot; final list 12 Sep 2026</span>
+          <p>Tinubu&rsquo;s 2027 machine, the governors&rsquo; defections, Wike and Rivers &mdash; and a register scandal: 453 phantom polling units and 83,938 extra voters, labelled alleged &middot; unverified. His promises, including electricity, are scored against his own words.</p>
+          <a class="sum-link" href="#candidates2027">Read Chapter 4 &rarr;</a>
+        </article>
+        <article class="sum-block">
+          <p class="sum-kick">The way out</p>
+          <h4>Can 2027 be trusted?</h4>
+          <span class="sum-stat"><em>177,299</em> polling units &middot; counted there, decided in one</span>
+          <p>The 2026 Act closes some doors and leaves six gaps open. The Playbook sets out how Obi and the NDC win the count, and the final chapters argue for proof counted in 177,299 places &mdash; then close with what the tribunal judgments never tested.</p>
+          <a class="sum-link" href="#playbook">Read Chapter 9 &rarr;</a>
+        </article>
+      </div>
+      <p class="doc-summary-legend">How to read it &mdash; <span class="lg lg-p">Proven</span> shown by the record &nbsp;<span class="lg lg-a">Alleged</span> claimed, not established &nbsp;<span class="lg lg-u">Unverified</span> still untested.<br>Sources &amp; proof sit at the foot of every chapter.</p>
+    </section>
+
     <nav class="bookplate" aria-label="Contents — in this dossier">
       <div class="bookplate-head">
         <p class="bp-kicker">In this dossier</p>
@@ -4870,223 +4867,6 @@ if(h0 && FLIP[h0]){
 }
 })();
 </script>
-<script id="stelix-contents-book-js">
-(function(){
-"use strict";
-/* Contents flipbook: the "In this dossier" plate turns like a small book.
-   (3 Dec 2026) Only the bookplate is touched. The chapters, the old leaf
-   sweep, the prev/next bars and every other script are left exactly as
-   they are. If anything here fails, the original contents list stays in
-   place: pages are built detached and swapped in only when ready. */
-var nav=document.querySelector('nav.bookplate');
-var list=nav?nav.querySelector('ol.contents'):null;
-if(!nav||!list) return;
-var head=nav.querySelector('.bookplate-head');
-var foot=nav.querySelector('.bookplate-foot');
-var items=Array.prototype.slice.call(list.children);
-if(items.length<4||!head) return;
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
-function stripIds(root){var all=root.querySelectorAll('[id]');for(var i=0;i<all.length;i++){all[i].removeAttribute('id');}}
-var reduced=false;
-try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-var wideMQ=null;
-try{wideMQ=window.matchMedia('(min-width: 900px)');}catch(e){}
-function perView(){return (wideMQ&&wideMQ.matches)?2:1;}
-/* Group the <li>s: a .cgroup header starts a group; entries follow it. */
-var groups=[],cur=null;
-items.forEach(function(li){
-  if(li.classList&&li.classList.contains('cgroup')){cur={title:li.textContent.replace(/\s+/g,' ').trim(),entries:[]};groups.push(cur);}
-  else if(cur){cur.entries.push(li);}
-  else{cur={title:'',entries:[li]};groups.push(cur);}
-});
-groups=groups.filter(function(g){return g.entries.length>0;});
-if(!groups.length) return;
-try{
-/* ---------- build pages (detached; clones, so the live list is safe) ---------- */
-var pages=[];
-var cover=el('div','bk-mini-page bk-mini-cover');
-var coverHead=head.cloneNode(true); stripIds(coverHead);
-cover.appendChild(coverHead);
-var orn=el('div','bk-mini-orn');
-orn.innerHTML='<span class="bk-mini-orn-line"></span><span class="bk-mini-orn-dia" aria-hidden="true"></span><span class="bk-mini-orn-line"></span>';
-cover.appendChild(orn);
-cover.appendChild(el('p','bk-mini-hint','Tap a corner, swipe, or use the arrows to turn the page.'));
-var cFoot=el('p','bk-mini-foot');
-cFoot.innerHTML='<span>Stelix Documentary</span><span class="bk-mini-pgnum">1</span><span>Contents</span>';
-cover.appendChild(cFoot);
-pages.push(cover);
-groups.forEach(function(g,gi){
-  var pg=el('div','bk-mini-page');
-  pg.appendChild(el('p','bk-mini-run','<span>Stelix Documentary</span><span>Contents</span>'));
-  pg.appendChild(el('p','bk-mini-group',esc(g.title)));
-  var ol=el('ol','contents bk-mini-list');
-  g.entries.forEach(function(li){ol.appendChild(li.cloneNode(true));});
-  pg.appendChild(ol);
-  if(gi===groups.length-1&&foot){
-    var f=foot.cloneNode(true); stripIds(f);
-    pg.appendChild(f);
-  }
-  var ft=el('p','bk-mini-foot');
-  ft.innerHTML='<span>Stelix Documentary</span><span class="bk-mini-pgnum">'+(gi+2)+'</span><span>Contents</span>';
-  pg.appendChild(ft);
-  pages.push(pg);
-});
-var total=pages.length;
-/* corner turn buttons on every page (CSS shows only the outer ones) */
-pages.forEach(function(pg,i){
-  if(i<total-1){var n=el('button','bk-mini-corner bk-mini-corner-next');n.type='button';n.setAttribute('aria-label','Next page');n.title='Next page';pg.appendChild(n);}
-  if(i>0){var p=el('button','bk-mini-corner bk-mini-corner-prev');p.type='button';p.setAttribute('aria-label','Previous page');p.title='Previous page';pg.appendChild(p);}
-});
-/* blank filler page: fills the right side when the last spread has one page */
-var filler=el('div','bk-mini-page bk-mini-blank bk-mini-hidden');
-filler.setAttribute('aria-hidden','true');
-filler.innerHTML='<div class="bk-mini-orn"><span class="bk-mini-orn-line"></span><span class="bk-mini-orn-dia" aria-hidden="true"></span><span class="bk-mini-orn-line"></span></div><p>Stelix Documentary</p>';
-/* spread + control bar */
-var spread=el('div','bk-mini-spread');
-spread.setAttribute('tabindex','0');
-spread.setAttribute('role','region');
-spread.setAttribute('aria-label','Contents — flip through the chapters');
-pages.forEach(function(pg){spread.appendChild(pg);});
-spread.appendChild(filler);
-var bar=el('div','bk-mini-bar');
-var prevBtn=el('button','bk-mini-btn','\u2039 Prev');
-prevBtn.type='button'; prevBtn.setAttribute('aria-label','Previous page');
-var nextBtn=el('button','bk-mini-btn','Next \u203A');
-nextBtn.type='button'; nextBtn.setAttribute('aria-label','Next page');
-var mid=el('div','bk-mini-mid');
-var dotsWrap=el('div','bk-mini-dots');
-var dots=[];
-pages.forEach(function(pg,i){
-  var d=el('button','bk-mini-dot'); d.type='button';
-  d.setAttribute('aria-label','Go to page '+(i+1));
-  dotsWrap.appendChild(d); dots.push(d);
-});
-var label=el('p','bk-mini-label','');
-label.setAttribute('aria-live','polite');
-mid.appendChild(dotsWrap); mid.appendChild(label);
-bar.appendChild(prevBtn); bar.appendChild(mid); bar.appendChild(nextBtn);
-/* ---------- swap in (only now does the live bookplate change) ---------- */
-nav.innerHTML='';
-nav.classList.add('bk-mini');
-nav.appendChild(spread);
-nav.appendChild(bar);
-/* ---------- state + display ---------- */
-var index=0, turning=false;
-function lastStart(){var pv=perView();if(pv===1)return total-1;return (total%2===0)?total-2:total-1;}
-function align(i){var pv=perView();var s=Math.floor(i/pv)*pv;if(s<0)s=0;var ls=lastStart();if(s>ls)s=ls;return s;}
-function syncHeight(){
-  spread.classList.add('bk-mini-measuring');
-  var max=0;
-  pages.forEach(function(pg){var h=pg.offsetHeight||0;if(h>max)max=h;});
-  var fh=filler.offsetHeight||0; if(fh>max)max=fh;
-  spread.classList.remove('bk-mini-measuring');
-  if(max>0){spread.style.minHeight=max+'px';}
-}
-function show(start){
-  index=align(start);
-  var pv=perView(), end=Math.min(index+pv,total);
-  pages.forEach(function(pg,i){
-    var on=(i>=index&&i<end);
-    pg.classList.toggle('bk-mini-hidden',!on);
-    pg.setAttribute('aria-hidden',on?'false':'true');
-    pg.classList.toggle('bk-mini-left',on&&i===index);
-    pg.classList.toggle('bk-mini-right',on&&i===index+1);
-  });
-  var fillOn=(pv===2&&end-index===1);
-  filler.classList.toggle('bk-mini-hidden',!fillOn);
-  filler.setAttribute('aria-hidden',fillOn?'false':'true');
-  filler.classList.toggle('bk-mini-right',fillOn);
-  prevBtn.disabled=(index<=0);
-  nextBtn.disabled=(end>=total);
-  label.textContent=(pv===2&&end-index===2)?('Pages '+(index+1)+'\u2013'+end+' of '+total):('Page '+(index+1)+' of '+total);
-  dots.forEach(function(d,i){d.classList.toggle('on',i>=index&&i<end);});
-}
-function targetStart(dir){var t=index+dir*perView();if(t<0)t=0;var ls=lastStart();if(t>ls)t=ls;return (t===index)?-1:t;}
-function turn(dir){
-  if(turning) return;
-  var t=targetStart(dir);
-  if(t<0) return;
-  var from=index, pv=perView();
-  var turningEl=(pv===2)?(dir>0?pages[from+1]:pages[from]):pages[from];
-  var backPage=(dir>0)?pages[t]:(pv===2?pages[t+1]:pages[t]);
-  var r=null;
-  try{r=turningEl.getBoundingClientRect();}catch(e){r=null;}
-  if(reduced||!r||!r.width||!r.height){show(t);return;}
-  var sr=spread.getBoundingClientRect();
-  turning=true;
-  var leaf=el('div','bk-mini-leaf');
-  var front=el('div','bk-mini-leaf-face bk-mini-leaf-front');
-  var fc=turningEl.cloneNode(true); stripIds(fc);
-  front.appendChild(fc);
-  var back=el('div','bk-mini-leaf-face bk-mini-leaf-back');
-  var bc=backPage.cloneNode(true); stripIds(bc);
-  back.appendChild(bc);
-  leaf.appendChild(front); leaf.appendChild(back);
-  leaf.style.left=(r.left-sr.left)+'px';
-  leaf.style.top=(r.top-sr.top)+'px';
-  leaf.style.width=r.width+'px';
-  leaf.style.height=r.height+'px';
-  leaf.classList.add(dir>0?'bk-mini-turn-next':'bk-mini-turn-prev');
-  leaf.setAttribute('aria-hidden','true');
-  spread.appendChild(leaf);
-  setTimeout(function(){show(t);},270);
-  var done=false;
-  function finish(){
-    if(done) return; done=true; turning=false;
-    if(leaf.parentNode) leaf.parentNode.removeChild(leaf);
-  }
-  leaf.addEventListener('animationend',finish);
-  setTimeout(finish,750);
-}
-function goToPage(i){var t=align(i);if(t!==index&&!turning){show(t);}}
-/* ---------- events (chapter links are left alone: the site's own
-   flip handler still opens the chapter when one is tapped) ---------- */
-prevBtn.addEventListener('click',function(){turn(-1);});
-nextBtn.addEventListener('click',function(){turn(1);});
-dots.forEach(function(d,i){d.addEventListener('click',function(){goToPage(i);});});
-spread.addEventListener('click',function(e){
-  var c=e.target&&e.target.closest?e.target.closest('.bk-mini-corner'):null;
-  if(!c) return;
-  e.preventDefault();
-  turn(c.classList.contains('bk-mini-corner-next')?1:-1);
-});
-spread.addEventListener('keydown',function(e){
-  var k=e.key||'';
-  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();turn(1);}
-  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();turn(-1);}
-  else if(k==='Home'){e.preventDefault();show(0);}
-  else if(k==='End'){e.preventDefault();show(total-1);}
-});
-var tx=0,ty=0,tracking=false;
-spread.addEventListener('touchstart',function(e){
-  if(!e.touches||e.touches.length!==1) return;
-  tx=e.touches[0].clientX; ty=e.touches[0].clientY; tracking=true;
-},{passive:true});
-spread.addEventListener('touchend',function(e){
-  if(!tracking||!e.changedTouches||!e.changedTouches.length) return;
-  tracking=false;
-  var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
-  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4){turn(dx<0?1:-1);}
-},{passive:true});
-/* ---------- measure + show ---------- */
-syncHeight();
-show(0);
-var rsT=null;
-window.addEventListener('resize',function(){
-  if(rsT) clearTimeout(rsT);
-  rsT=setTimeout(function(){syncHeight();show(index);},200);
-});
-window.addEventListener('load',function(){syncHeight();show(index);});
-if(document.fonts&&document.fonts.ready){
-  document.fonts.ready.then(function(){syncHeight();show(index);}).catch(function(){});
-}
-}catch(err){
-  /* Leave the original contents list exactly as it was. */
-  if(window.console&&console.warn){console.warn('Contents flipbook unavailable:',err&&err.message?err.message:err);}
-}
-})();
 
-</script>
 </body>
 </html>
