@@ -1587,6 +1587,22 @@ h3{letter-spacing:-.02em;line-height:1.15}
 .tally-big{font-size:1.6rem;font-weight:900}
 @media(max-width:640px){.cd-strip,.live-grid{grid-template-columns:1fr}.cd-num{font-size:1.5rem}}
 </style>
+<style id="stelix-community">
+.ai-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;font-weight:700;color:#C23A22;margin:0 0 10px}
+.ai-model{font-size:.82rem;color:var(--muted);margin-top:14px}
+.ai-out h3{font-size:1.15rem;margin:18px 0 6px}
+.ai-out h4{font-size:1.02rem;margin:16px 0 6px}
+.ai-out ul,.ai-out ol{margin:6px 0 12px 22px}
+.ai-out li{margin:4px 0}
+.ai-out blockquote{border-left:3px solid #F0B429;padding:6px 12px;margin:10px 0;color:var(--ink2)}
+.ai-out p{margin:8px 0}
+.community-subs{margin-top:28px}
+.community-sub{border:2px solid var(--ink);background:var(--card);box-shadow:4px 4px 0 var(--ink);padding:18px;margin:14px 0}
+.community-sub h3{margin:6px 0}
+.sub-meta{font-size:.85rem;color:var(--muted)}
+.sub-media img,.sub-media video{display:block;max-width:100%;margin:10px 0;border:1px solid var(--line)}
+.sub-card h4{margin:6px 0}
+</style>
 </head>
 <body>
 
@@ -2922,8 +2938,8 @@ h3{letter-spacing:-.02em;line-height:1.15}
   </section>
 
   <!-- AI ANALYSIS (shown when an AI model is configured and the admin is signed in) -->
-  <section id="ai-analysis" class="hidden">
-    <div class="sec-head"><div class="eyebrow">AI Analysis</div><h2>An AI reading of the evidence</h2><p>Ask for an AI-generated summary and analysis of any investigation on this page. The output is <strong>AI-generated analysis — it is not a source, not evidence, and never a substitute for the labelled record above it</strong>.</p></div>
+  <section id="ai-analysis">
+    <div class="sec-head"><div class="eyebrow">AI Analysis</div><h2>An AI reading of the evidence</h2><p>Anyone can ask for an AI-generated summary and analysis of any investigation on this page — no sign-in needed. The output is <strong>AI-generated analysis — it is not a source, not evidence, and never a substitute for the labelled record above it</strong>.</p></div>
     <div class="panel">
       <div class="two" style="gap:14px;align-items:end">
         <div class="field" style="margin-bottom:0"><label for="aiTarget">Investigation to analyse</label>
@@ -2943,6 +2959,56 @@ h3{letter-spacing:-.02em;line-height:1.15}
       </div>
       <p class="status-msg" id="aiMsg" role="status"></p>
       <div class="ai-out" id="aiOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY SUBMISSIONS — visitors document findings; nothing shows until the admin approves it -->
+  <section id="submissions">
+    <div class="sec-head"><div class="eyebrow">Community Evidence</div><h2>Document a finding</h2><p>Seen something the dossier should record — a result sheet, a register entry, an incident, a claim with proof? Send it here, attached to the section it belongs to. <strong>Your submission appears on the site only after the admin reviews and approves it.</strong></p></div>
+    <div class="panel">
+      <form id="subForm">
+        <div class="field"><label for="subSection">Section this finding belongs to</label>
+          <select id="subSection">
+          <option value="investigation">The Investigation</option>
+          <option value="featured">Featured investigation</option>
+          <option value="candidates2023">Chapter 1 — The Four Men of 2023</option>
+          <option value="chain">How a Vote Becomes a Result</option>
+          <option value="rigged2023">Chapter 3 — Was 2023 Rigged?</option>
+          <option value="candidates2027">Chapter 4 — The 2027 Field: 18 Tickets</option>
+          <option value="strategies2027">Chapter 5 — Tinubu's Strategy & the Collusion Question</option>
+          <option value="promises">Promises vs Delivery</option>
+          <option value="impartiality">Is INEC Working for APC?</option>
+          <option value="governors">The Governors' Ledger</option>
+          <option value="register">The Register Scandal</option>
+          <option value="polling-units">Polling-Unit Changes</option>
+          <option value="violence">Thugs: The Violence Record</option>
+          <option value="claims">The Claims War</option>
+          <option value="threats">Threat Register</option>
+          <option value="evidence">The Numbers</option>
+          <option value="timeline">Timeline: 2023 → 2027</option>
+          <option value="law">Electoral Act 2026</option>
+          <option value="gaps">The Gaps That Remain</option>
+          <option value="playbook">The Playbook (NDC / Obi)</option>
+          <option value="decentralisation">Decentralisation</option>
+          <option value="forensic2023">Annex A — Forensic File 2023</option>
+          <option value="fear2027">Annex B — The Fear of 2027</option>
+          <option value="tribunal">Annex C — Tribunal Judgments</option>
+          <option value="mundx">Mundx Analytics</option>
+          <option value="elections-hub">2027 Elections Hub</option>
+          <option value="hub2027">2027 Election Intelligence Hub</option>
+          <option value="evidence-archive">Evidence Archive</option>
+          </select>
+        </div>
+        <div class="field"><label for="subTitle">Title</label><input id="subTitle" type="text" maxlength="200" placeholder="e.g. Polling unit 32/15/01/031 — figures differ from IReV" required></div>
+        <div class="field"><label for="subName">Your name (optional — leave blank to stay anonymous)</label><input id="subName" type="text" maxlength="80" placeholder="Anonymous"></div>
+        <div class="field"><label for="subFinding">Your finding / claim</label><textarea id="subFinding" rows="4" maxlength="5000" placeholder="What did you find? Say plainly what happened and where." required></textarea></div>
+        <div class="field"><label for="subEvidence">Evidence (what proves it?)</label><textarea id="subEvidence" rows="3" maxlength="5000" placeholder="Describe the proof: who saw it, when, where, what document or recording shows it."></textarea></div>
+        <div class="field"><label for="subSource">Source link (optional)</label><input id="subSource" type="url" maxlength="1000" placeholder="https://…"></div>
+        <div class="field"><label for="subFiles">Photos / video (optional — up to 3 files, 2 MB each)</label><input id="subFiles" type="file" accept="image/*,video/*" multiple></div>
+        <button class="btn-gold" type="submit" style="font-family:var(--sans);letter-spacing:0;font-size:.98rem">SUBMIT FOR REVIEW</button>
+      </form>
+      <p class="status-msg" id="subMsg" role="status"></p>
+      <p class="hint">Photos and video are stored with your submission and shown only if it is approved. Submissions are labelled as community submissions, never as the documentary's own findings.</p>
     </div>
   </section>
 
@@ -3137,6 +3203,7 @@ bars('bvasChart',[
         <a href="#admin/analysis" data-nav="analysis">AI Analysis</a>
         <a href="#admin/content" data-nav="content">Content Sections</a>
         <a href="#admin/security" data-nav="security">Security</a>
+        <a href="#admin/submissions" data-nav="submissions">Submissions</a>
       </nav>
 
       <!-- PAGE: Dashboard -->
@@ -3158,6 +3225,7 @@ bars('bvasChart',[
             <a href="#admin/analysis">AI Analysis →</a>
             <a href="#admin/content">Content Sections →</a>
             <a href="#admin/security">Security →</a>
+            <a href="#admin/submissions">Submissions →</a>
           </div>
           <div class="adm-savebar">
             <button class="btn-gold adm-save-btn" type="button">SAVE SETTINGS</button>
@@ -3310,6 +3378,21 @@ bars('bvasChart',[
           <button class="btn-gold adm-save-btn" type="button">SAVE SETTINGS</button>
           <p class="status-msg save-status" role="status"></p>
         </div>
+      </section>
+
+      <!-- PAGE: Community submissions -->
+      <section class="adm-page hidden" data-page="submissions">
+        <a class="adm-back" href="#admin/dashboard">← Back to admin home</a>
+        <div class="adm-panel">
+          <h3>Community submissions</h3>
+          <p class="sub">Findings sent in by visitors. Nothing here is on the public site until you approve it. Approve to publish it under its section, labelled as a community submission; reject to keep it hidden.</p>
+          <div class="btn-row"><button class="btn-gold btn-sm" id="subReloadBtn" type="button" style="font-family:var(--sans);letter-spacing:0;font-size:.95rem">REFRESH LIST</button></div>
+          <p class="status-msg" id="subAdminMsg" role="status"></p>
+          <div id="subAdminList"></div>
+          <div class="adm-savebar">
+            <button class="btn-gold adm-save-btn" type="button">SAVE SETTINGS</button>
+            <p class="status-msg save-status" role="status"></p>
+          </div>
         </div>
       </section>
     </div>
@@ -3581,7 +3664,7 @@ function openAdmin(){adminOv.classList.add('open');document.body.style.overflow=
 function closeAdmin(){stopVisitors();adminOv.classList.remove('open');if(!drawer.classList.contains('open'))document.body.style.overflow='';}
 $('adminClose').addEventListener('click',closeAdmin);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSearch();setDrawer(false);closeAdmin();}});
-var ADMIN_PAGES=['dashboard','visitors','settings','openrouter','analysis','content','security'];
+var ADMIN_PAGES=['dashboard','visitors','settings','openrouter','analysis','content','security','submissions'];
 function adminPageFromHash(){
   var h=location.hash;
   if(h==='#admin')return 'dashboard';
@@ -3593,10 +3676,53 @@ function showAdminPage(name){
   document.querySelectorAll('.adm-nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===name);});
   adminOv.scrollTop=0;
   if(name==='visitors'){startVisitors();}else{stopVisitors();}
+  if(name==='submissions'){loadSubmissions();}
 }
 function routeAdmin(){var p=adminPageFromHash();if(p){openAdmin();showAdminPage(p);}}
 window.addEventListener('hashchange',routeAdmin);
 if(adminPageFromHash()){openAdmin();showAdminPage(adminPageFromHash());}
+
+/* ---------- Admin: Community submissions ---------- */
+function loadSubmissions(){
+  var list=$('subAdminList'),msg=$('subAdminMsg');
+  if(!list||!adminUnlocked)return;
+  msg.className='status-msg';msg.textContent='Loading submissions\u2026';
+  apiCall('/api/submissions/all',{auth:true}).then(function(d){
+    var entries=d.entries||[];
+    if(!entries.length){list.innerHTML='<p class="sub">No submissions yet.</p>';msg.textContent='';return;}
+    msg.textContent='';
+    list.innerHTML='';
+    entries.forEach(function(s){
+      var card=document.createElement('div');card.className='adm-panel sub-card';
+      var media=(s.media||[]).map(subMediaHtml).join('');
+      card.innerHTML='<p class="eyebrow">Status: '+esc(s.status)+' \u00b7 '+esc(subSectionTitle(s.section))+'</p><h4>'+esc(s.title)+'</h4>'
+        +'<p class="sub-meta">By '+esc(s.name||'Anonymous')+' \u00b7 '+esc(s.created_at||'')+'</p>'
+        +'<p>'+esc(s.finding).replace(/\n/g,'<br>')+'</p>'
+        +(s.evidence?'<p><strong>Evidence:</strong> '+esc(s.evidence).replace(/\n/g,'<br>')+'</p>':'')
+        +(s.source_url?'<p><strong>Source:</strong> <a href="'+esc(s.source_url)+'" target="_blank" rel="noopener">'+esc(s.source_url)+'</a></p>':'')
+        +(media?'<div class="sub-media">'+media+'</div>':'')
+        +'<div class="btn-row">'
+        +(s.status==='pending'?'<button class="btn-gold btn-sm" data-act="approved" data-id="'+esc(s.id)+'" type="button" style="font-family:var(--sans);letter-spacing:0;font-size:.95rem">APPROVE</button><button class="btn-outline btn-sm" data-act="rejected" data-id="'+esc(s.id)+'" type="button">REJECT</button>':'')
+        +'<button class="btn-outline btn-sm" data-act="delete" data-id="'+esc(s.id)+'" type="button">DELETE</button></div>';
+      list.appendChild(card);
+    });
+    list.querySelectorAll('button[data-act]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var act=b.getAttribute('data-act'),id=b.getAttribute('data-id');
+        if(act==='delete'){
+          if(!confirm('Delete this submission permanently?'))return;
+          apiCall('/api/submissions/delete',{method:'POST',auth:true,body:{id:id}}).then(loadSubmissions).catch(function(e){msg.className='status-msg err';msg.textContent=plainErr(e,'Could not delete.');});
+          return;
+        }
+        apiCall('/api/submissions/review',{method:'POST',auth:true,body:{id:id,status:act}}).then(loadSubmissions).catch(function(e){msg.className='status-msg err';msg.textContent=plainErr(e,'Could not update.');});
+      });
+    });
+  }).catch(function(err){
+    if(err.status===401){expireSession('Your session has expired \u2014 sign in again.');return;}
+    msg.className='status-msg err';msg.textContent=plainErr(err,'Could not load submissions.');
+  });
+}
+$('subReloadBtn').addEventListener('click',loadSubmissions);
 
 /* ---------- Admin: Visitors — live visit statistics ---------- */
 var visTimer=null,visLoading=false;
@@ -3766,7 +3892,7 @@ function saveAllSettings(){
   payload.analysisModel=modelPicks.analysis;
   payload.visionModel=modelPicks.vision;
   savingAll=true;setSaveStatus('Saving…','');
-  apiCall('/api/settings',{method:'POST',auth:true,body:payload}).then(function(d){
+  apiCall('/api/settings',{method:'POST',auth:true,body:{settings:payload}}).then(function(d){
     savingAll=false;
     var rs=extractSettings(d);
     remoteSettings=(rs&&(rs.title||rs.heroHeadline||rs.analysisModel||rs.visionModel))?rs:payload;
@@ -3890,14 +4016,14 @@ $('orAnalysisModel').addEventListener('change',function(){modelPicks.analysis=$(
 $('orVisionModel').addEventListener('change',function(){modelPicks.vision=$('orVisionModel').value;renderDashboard();refreshAiAvailability();});
 
 /* ---------- AI availability on the public page ---------- */
-/* AI Analysis runs through an admin-only endpoint, so its panel appears
-   only while the admin is signed in on this tab and a model is chosen in
-   the published settings. Photo scanning is open to every visitor once a
-   vision model is chosen in the published settings. */
-function aiConfigured(){return !!(adminToken()&&modelPicks.analysis);}
+/* AI Analysis is open to every visitor: it runs through the public
+   endpoint, which uses the model published in the site settings (the
+   admin picks it under OpenRouter & Models). Photo scanning is open to
+   every visitor once a vision model is chosen in the published settings. */
+function aiConfigured(){return true;}
 function visionConfigured(){return !!modelPicks.vision;}
 function refreshAiAvailability(){
-  $('ai-analysis').classList.toggle('hidden',!aiConfigured());
+  $('ai-analysis').classList.remove('hidden');
   $('aiReadBtn').classList.toggle('hidden',!visionConfigured());
 }
 /* Restore on every page load: the fallback model list fills the admin
@@ -3907,24 +4033,130 @@ refreshOrState();
 refreshAiAvailability();
 if(adminUnlocked)fillAdmin();
 
+/* ---------- Markdown \u2192 HTML (for AI Analysis output) ---------- */
+/* Small, safe renderer: escapes HTML first, then renders headings, bold,
+   italic, links, code, blockquotes and bullet/numbered lists. */
+function mdToHtml(md){
+  var lines=String(md||'').replace(/\r\n?/g,'\n').split('\n');
+  var html='',i=0,para=[];
+  function inlineMd(s){
+    s=esc(s);
+    s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    s=s.replace(/(^|[^*])\*([^\*\n]+)\*/g,'$1<em>$2</em>');
+    s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+    return s;
+  }
+  function flushPara(){if(para.length){html+='<p>'+inlineMd(para.join(' '))+'</p>';para=[];}}
+  while(i<lines.length){
+    var ln=lines[i];
+    var h=ln.match(/^(#{1,3})\s+(.*)$/);
+    if(h){flushPara();var lvl=h[1].length;html+='<h'+(lvl+2)+'>'+inlineMd(h[2])+'</h'+(lvl+2)+'>';i++;continue;}
+    if(/^>\s?/.test(ln)){flushPara();var q=[];while(i<lines.length&&/^>\s?/.test(lines[i])){q.push(lines[i].replace(/^>\s?/,''));i++;}html+='<blockquote>'+inlineMd(q.join(' '))+'</blockquote>';continue;}
+    if(/^\s*[-*\u2022]\s+/.test(ln)){flushPara();var ul=[];while(i<lines.length&&/^\s*[-*\u2022]\s+/.test(lines[i])){ul.push(lines[i].replace(/^\s*[-*\u2022]\s+/,' '));i++;}html+='<ul>'+ul.map(function(x){return '<li>'+inlineMd(x)+'</li>';}).join('')+'</ul>';continue;}
+    if(/^\s*\d+[.)]\s+/.test(ln)){flushPara();var ol=[];while(i<lines.length&&/^\s*\d+[.)]\s+/.test(lines[i])){ol.push(lines[i].replace(/^\s*\d+[.)]\s+/,' '));i++;}html+='<ol>'+ol.map(function(x){return '<li>'+inlineMd(x)+'</li>';}).join('')+'</ol>';continue;}
+    if(/^\s*$/.test(ln)){flushPara();i++;continue;}
+    para.push(ln.trim());i++;
+  }
+  flushPara();
+  return html||'<p>No analysis returned.</p>';
+}
+
 /* ---------- AI Analysis ---------- */
-function runAiAnalysis(targetId,msg,out){
-  if(!adminToken()){msg.className='status-msg err';msg.textContent='AI Analysis runs on an admin sign-in — open the admin portal and sign in to use it.';return;}
-  if(!modelPicks.analysis){msg.className='status-msg err';msg.textContent='No AI Analysis model is chosen yet. Pick one in the admin under AI Analysis and press SAVE SETTINGS.';return;}
+/* Public by default: any visitor can run an analysis through the public
+   endpoint, which uses the model published in the site settings. The
+   admin page passes adminOnly=true to run through the admin endpoint
+   with the model chosen on that page. Output is rendered as formatted
+   HTML, never raw markdown. */
+var lastPublicAi=0;
+function runAiAnalysis(targetId,msg,out,adminOnly){
   var sec=$(targetId);if(!sec)return;
   var text=sec.textContent.replace(/\s+/g,' ').slice(0,12000);
-  msg.className='status-msg';msg.textContent='Analysing…';out.textContent='';
-  apiCall('/api/ai-analysis',{method:'POST',auth:true,body:{model:modelPicks.analysis,text:text}}).then(function(d){
+  if(adminOnly){
+    if(!adminToken()){msg.className='status-msg err';msg.textContent='AI Analysis runs on an admin sign-in — open the admin portal and sign in to use it.';return;}
+    if(!modelPicks.analysis){msg.className='status-msg err';msg.textContent='No AI Analysis model is chosen yet. Pick one in the admin under AI Analysis and press SAVE SETTINGS.';return;}
+  }else{
+    var now=Date.now();
+    if(now-lastPublicAi<30000){msg.className='status-msg err';msg.textContent='Please wait a few seconds before running another analysis.';return;}
+    lastPublicAi=now;
+  }
+  msg.className='status-msg';msg.textContent='Analysing\u2026';out.innerHTML='';
+  var call=adminOnly
+    ? apiCall('/api/ai-analysis',{method:'POST',auth:true,body:{model:modelPicks.analysis,text:text}})
+    : apiCall('/api/public-analysis',{method:'POST',body:{text:text,target:targetId}});
+  call.then(function(d){
     var c=d.analysis||d.result||d.output||d.text||d.content||(d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:'')||'';
     if(!c)throw new Error('empty');
-    out.textContent='AI-GENERATED ANALYSIS — NOT A SOURCE\n\n'+c;msg.textContent='';
+    out.innerHTML='<p class="ai-label">AI-GENERATED ANALYSIS \u2014 NOT A SOURCE</p>'+mdToHtml(c)+(d.model?'<p class="ai-model">Model: '+esc(d.model)+'</p>':'');
+    msg.textContent='';
   }).catch(function(err){
-    if(err.status===401){expireSession('Your session has expired — sign in again.');msg.className='status-msg err';msg.textContent='Your admin session has expired — sign in again to run AI Analysis.';return;}
+    if(err.status===401){expireSession('Your session has expired \u2014 sign in again.');msg.className='status-msg err';msg.textContent='Your admin session has expired \u2014 sign in again to run AI Analysis.';return;}
+    if(err.status===429){msg.className='status-msg err';msg.textContent='Please wait a minute before running another analysis.';return;}
     msg.className='status-msg err';msg.textContent=plainErr(err,'The analysis could not be completed. Please try again.');
   });
 }
-$('aiRunBtn').addEventListener('click',function(){runAiAnalysis($('aiTarget').value,$('aiMsg'),$('aiOut'));});
-$('admAiRunBtn').addEventListener('click',function(){runAiAnalysis($('admAiTarget').value,$('admAiMsg'),$('admAiOut'));});
+$('aiRunBtn').addEventListener('click',function(){runAiAnalysis($('aiTarget').value,$('aiMsg'),$('aiOut'),false);});
+$('admAiRunBtn').addEventListener('click',function(){runAiAnalysis($('admAiTarget').value,$('admAiMsg'),$('admAiOut'),true);});
+
+/* ---------- Community submissions ---------- */
+var SUBMISSION_SECTIONS=[["investigation","The Investigation"],["featured","Featured investigation"],["candidates2023","Chapter 1 \u2014 The Four Men of 2023"],["chain","How a Vote Becomes a Result"],["rigged2023","Chapter 3 \u2014 Was 2023 Rigged?"],["candidates2027","Chapter 4 \u2014 The 2027 Field: 18 Tickets"],["strategies2027","Chapter 5 \u2014 Tinubu's Strategy & the Collusion Question"],["promises","Promises vs Delivery"],["impartiality","Is INEC Working for APC?"],["governors","The Governors' Ledger"],["register","The Register Scandal"],["polling-units","Polling-Unit Changes"],["violence","Thugs: The Violence Record"],["claims","The Claims War"],["threats","Threat Register"],["evidence","The Numbers"],["timeline","Timeline: 2023 \u2192 2027"],["law","Electoral Act 2026"],["gaps","The Gaps That Remain"],["playbook","The Playbook (NDC / Obi)"],["decentralisation","Decentralisation"],["forensic2023","Annex A \u2014 Forensic File 2023"],["fear2027","Annex B \u2014 The Fear of 2027"],["tribunal","Annex C \u2014 Tribunal Judgments"],["mundx","Mundx Analytics"],["elections-hub","2027 Elections Hub"],["hub2027","2027 Election Intelligence Hub"],["evidence-archive","Evidence Archive"]];
+function subSectionTitle(id){for(var i=0;i<SUBMISSION_SECTIONS.length;i++)if(SUBMISSION_SECTIONS[i][0]===id)return SUBMISSION_SECTIONS[i][1];return id;}
+function subMediaHtml(m){
+  if(!m)return '';
+  if(m.url){
+    if(/^video\//.test(m.type||''))return '<video controls preload="metadata" src="'+esc(m.url)+'" style="max-width:100%"></video>';
+    return '<img src="'+esc(m.url)+'" alt="Submitted evidence photo" loading="lazy" style="max-width:100%">';
+  }
+  if(m.data){
+    if(/^video\//.test(m.type||''))return '<video controls preload="metadata" src="'+esc(m.data)+'" style="max-width:100%"></video>';
+    return '<img src="'+esc(m.data)+'" alt="Submitted evidence photo" loading="lazy" style="max-width:100%">';
+  }
+  return '';
+}
+function renderApprovedSubmissions(list){
+  list.forEach(function(s){
+    var sec=$(s.section);if(!sec)return;
+    var box=sec.querySelector('.community-subs');
+    if(!box){box=document.createElement('div');box.className='community-subs';sec.appendChild(box);}
+    var d=document.createElement('article');d.className='community-sub';
+    var media=(s.media||[]).map(subMediaHtml).join('');
+    var when='';try{when=new Date(s.created_at).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});}catch(e){}
+    d.innerHTML='<p class="eyebrow">Community submission \u00b7 approved</p><h3>'+esc(s.title)+'</h3>'
+      +'<p class="sub-meta">Submitted by '+esc(s.name||'Anonymous')+(when?' \u00b7 '+esc(when):'')+' \u00b7 '+esc(subSectionTitle(s.section))+'</p>'
+      +'<p>'+esc(s.finding).replace(/\n/g,'<br>')+'</p>'
+      +(s.evidence?'<p><strong>Evidence:</strong> '+esc(s.evidence).replace(/\n/g,'<br>')+'</p>':'')
+      +(s.source_url?'<p><strong>Source:</strong> <a href="'+esc(s.source_url)+'" target="_blank" rel="noopener">'+esc(s.source_url)+'</a></p>':'')
+      +(media?'<div class="sub-media">'+media+'</div>':'');
+    box.appendChild(d);
+  });
+}
+apiCall('/api/submissions').then(function(d){if(d&&d.entries)renderApprovedSubmissions(d.entries);}).catch(function(){/* no approved submissions yet, or backend down */});
+$('subForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var msg=$('subMsg');
+  var files=$('subFiles').files;
+  if(files.length>3){msg.className='status-msg err';msg.textContent='Maximum 3 files.';return;}
+  var media=[];
+  function readFile(f){
+    return new Promise(function(resolve,reject){
+      if(f.size>2*1024*1024)return reject(new Error('Each file must be under 2 MB — compress "'+f.name+'" and try again.'));
+      if(!/^(image|video)\//.test(f.type||''))return reject(new Error('"'+f.name+'" is not an image or video.'));
+      var r=new FileReader();
+      r.onload=function(){resolve({name:f.name,type:f.type,data:r.result});};
+      r.onerror=function(){reject(new Error('Could not read "'+f.name+'".'));};
+      r.readAsDataURL(f);
+    });
+  }
+  msg.className='status-msg';msg.textContent='Sending\u2026';
+  Promise.all(Array.prototype.map.call(files,readFile)).then(function(done){
+    return apiCall('/api/submissions',{method:'POST',body:{section:$('subSection').value,title:$('subTitle').value,name:$('subName').value,finding:$('subFinding').value,evidence:$('subEvidence').value,source_url:$('subSource').value,media:done}});
+  }).then(function(){
+    msg.className='status-msg ok';msg.textContent='Thank you \u2014 your finding was received and is awaiting admin review. It will appear on the site only if approved.';
+    $('subForm').reset();
+  }).catch(function(err){
+    msg.className='status-msg err';msg.textContent=err&&err.message?err.message:plainErr(err,'Could not send your submission \u2014 please try again.');
+  });
+});
 
 /* ---------- Result Reader ---------- */
 var PARTIES=['AA','AAC','ADC','ADP','APC','APM','APP','BP','DLA','LP','NDC','NDP','NRM','PDP','PRP','SDP','YPP','ZLP'];
