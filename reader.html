@@ -386,7 +386,7 @@
             <button type="button" class="btn plain" id="replaceBtn">Use a different photo</button>
           </div>
           <div class="scan-opt">
-            <p><strong>Automatic scan — optional.</strong> It reads the figures off the photo and fills in the boxes in step 2 for you. Anything it fills in is AI-read, so check every figure against the sheet and correct it before adding the result. Typing the figures in by hand always works too.</p>
+            <p><strong>Automatic scan — optional.</strong> It reads the figures off the photo and fills in the boxes in step 2 for you. Anything it fills in can be wrong, so check every figure against the sheet and correct it before adding the result. Typing the figures in by hand always works too.</p>
             <button type="button" class="btn plain small" id="scanBtn">Try the automatic scan</button>
           </div>
         </div>
@@ -401,7 +401,7 @@
       <!-- STEP 2 : MANUAL ENTRY -->
       <section class="card" aria-labelledby="h-confirm">
         <h2 id="h-confirm">2 · Enter the figures by hand</h2>
-        <p class="lede">Type the figures from the sheet into the boxes below, reading them off the photo in step 1. The arithmetic checks run as you type, so a figure that does not add up is flagged straight away. If you used the automatic scan, every number it filled in is AI-read — check each one against the sheet and correct anything wrong.</p>
+        <p class="lede">Type the figures from the sheet into the boxes below, reading them off the photo in step 1. The arithmetic checks run as you type, so a figure that does not add up is flagged straight away. If you used the automatic scan, every number it filled in can be wrong — check each one against the sheet and correct anything wrong.</p>
 
         <div class="test-banner" id="testBanner" role="status"></div>
 
@@ -1140,9 +1140,9 @@
         });
 
         /* ================================================================
-           AUTOMATIC SCAN — sends the photo to the AI image reader set up
+           AUTOMATIC SCAN — sends the photo to the image reader set up
            for this site and fills the form with what it reads. Every
-           figure it fills in is AI-read and must be checked by hand
+           figure it fills in can be wrong and must be checked by hand
            against the sheet. If the scan cannot run, or cannot read the
            photo, manual entry is untouched — it never depends on the scan.
            ================================================================ */
@@ -1278,7 +1278,7 @@
             var count = parsed ? applyParsed(parsed, {}) : 0;
             fill.style.width = "100%";
             if (count > 0) {
-              note("ok", "AI-read: " + count + " figure" + (count === 1 ? "" : "s") + " were read from your photo and filled in below. These figures are AI-read and can be wrong — check every single one against the sheet and correct it before adding the result.");
+              note("ok", count + " figure" + (count === 1 ? "" : "s") + " were read from your photo and filled in below. These figures can be wrong — check every single one against the sheet and correct it before adding the result.");
             } else {
               note("bad", "The scan could not read the figures on this photo. Your photo is still loaded — you can type the figures in by hand in step 2, and nothing is blocked.");
             }
