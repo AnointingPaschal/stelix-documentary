@@ -136,13 +136,13 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
     document.title=p.title+' — Discoveries · Stelix Documentary';
     var d=p.created_at?new Date(p.created_at):null;
     var ds=d?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
-    var srcs=(p.sources||[]).map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label||s.url)+'</a></li>';}).join('');
+    var srcs=(p.sources||[]).map(function(s){return '<li>'+esc(s.label||s.url)+'</li>';}).join('');
     var shareUrl=encodeURIComponent(location.href);var shareTitle=encodeURIComponent(p.title);var share='<div class="share"><span>Share this story:</span>'+'<a href="https://wa.me/?text='+shareTitle+'%20'+shareUrl+'" target="_blank" rel="noopener">WhatsApp</a>'+'<a href="https://www.facebook.com/sharer/sharer.php?u='+shareUrl+'" target="_blank" rel="noopener">Facebook</a>'+'<a href="https://twitter.com/intent/tweet?text='+shareTitle+'&url='+shareUrl+'" target="_blank" rel="noopener">X</a>'+'<a href="https://t.me/share/url?url='+shareUrl+'&text='+shareTitle+'" target="_blank" rel="noopener">Telegram</a>'+'<button type="button" onclick="nxCopyLink(this,location.href)">Copy link</button></div>';
     box.innerHTML='<p class="kicker">Discoveries · '+esc(p.category)+'</p><h1>'+esc(p.title)+'</h1>'
       +'<p class="meta">'+esc(ds)+' · By the Stelix Documentary research desk · <a href="/discover/">All discoveries</a></p>'
       +share
       +'<div class="post-body">'+p.body
-      +'<div class="src"><b>Sources &amp; proof.</b>'+(srcs?'<ul>'+srcs+'</ul>':'<p class="muted">No external sources listed for this discovery.</p>')+'</div></div>';
+      +'<div class="src"><b>Sources &amp; proof.</b>'+(srcs?'<ul>'+srcs+'</ul>':'<p class="muted">No sources listed for this discovery.</p>')+'</div></div>';
   }).catch(function(){box.innerHTML='<p class="kicker">Discoveries</p><h1>Discovery not found</h1><p class="lede">That discovery is not published, or it could not be loaded right now.</p>';});
 })();
 </script>
