@@ -44,12 +44,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system
 .nx-searchrow{border-top:1px solid var(--line);background:var(--white);padding:10px 0}
 .nx-searchrow input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
 .kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
-h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;line-height:1.08;margin:0 0 12px}
-h2{font-size:1.45rem;font-weight:900;margin:34px 0 10px}
+h1{font-size:clamp(2.15rem,7vw,3.4rem);font-weight:900;line-height:1.08;margin:0 0 12px}
+h2{font-size:1.7rem;font-weight:900;margin:34px 0 10px}
 h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
-.lede{font-size:1.08rem;max-width:760px}
+.lede{font-size:1.25rem;max-width:760px;line-height:1.7}
 .eyebrow{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
-.muted{color:var(--muted);font-size:.92rem}
+.muted{color:var(--muted);font-size:1rem}
 a{color:var(--green)}
 .btn{display:inline-block;background:var(--ink);color:var(--white);text-decoration:none;font-weight:800;letter-spacing:.06em;padding:12px 18px;border:2px solid var(--ink);box-shadow:var(--shadow)}
 .btn.gold{background:var(--gold);color:var(--ink)}
@@ -65,22 +65,19 @@ a{color:var(--green)}
 .card h3{margin:6px 0 8px;font-size:1.15rem;line-height:1.25}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--green)}
-.card p{margin:0 0 12px;flex:1}
+.card p{margin:0 0 12px;flex:1;font-size:1.02rem;line-height:1.6}
 .cat{font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700}
-.meta{font-size:.85rem;color:var(--muted)}
+.meta{font-size:.95rem;color:var(--muted)}
 .pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border:2px solid var(--ink);margin-right:4px}
 .pill.proven{background:var(--green);color:#fff;border-color:var(--green)}
 .pill.alleged{background:var(--gold);color:var(--ink)}
 .pill.unverified{background:var(--white);color:var(--red);border-color:var(--red)}
-.ad-slot{border:2px dashed var(--muted);background:var(--paper2);padding:14px 18px;margin:22px 0;text-align:center}
-.ad-slot span{display:block;font-family:"Roboto Mono",monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.ad-slot p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
 .post-body{max-width:760px}
-.post-body p{margin:0 0 16px;font-size:1.06rem}
-.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
+.post-body p{margin:0 0 22px;font-size:1.3rem;line-height:1.8}
+.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.25rem;line-height:1.7}
 .post-body .callout.green{border-left-color:var(--green)}
-.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.12rem}
-.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:.92rem}
+.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.35rem;line-height:1.7}
+.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:1.02rem}
 .src b{display:block;margin-bottom:6px}
 .prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0}
 footer{border-top:2px solid var(--ink);margin-top:44px;padding:22px 0 34px;font-size:.92rem;color:var(--ink2)}
@@ -89,9 +86,16 @@ footer a{margin-right:10px}
 
 .hero{margin:18px 0 6px}
 .hero img{width:100%;height:auto;display:block;border:2px solid var(--ink);box-shadow:var(--shadow)}
-.hero figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
-.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
-.apply b{display:block;font-size:1.05rem;margin-bottom:6px}
+.hero figcaption{font-size:.95rem;color:var(--muted);margin-top:8px}
+.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.2rem;line-height:1.7}
+.apply b{display:block;font-size:1.2rem;margin-bottom:6px}
+
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 24px}
+.share span{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:2px}
+.share a,.share button{border:2px solid var(--ink);background:var(--white);color:var(--ink);font-weight:800;font-size:.88rem;text-decoration:none;padding:8px 13px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font-family:inherit}
+.share a:active,.share button:active{transform:translate(2px,2px);box-shadow:none}
+.post-body li{font-size:1.3rem;line-height:1.8;margin-bottom:8px}
+@media(min-width:641px){.post-body p,.post-body li{font-size:1.38rem}}
 </style>
 </head><body>
 <header class="nx-top">
@@ -110,6 +114,8 @@ footer a{margin-right:10px}
 <script>
 function nxToggleMenu(b){var m=document.getElementById('nxMenu');var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
 function nxToggleSearch(){var r=document.getElementById('nxSearchRow');r.hidden=!r.hidden;if(!r.hidden){var q=document.getElementById('nxQ');q.focus();}}
+function nxCopyLink(b,u){var done=function(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1800);};function fb(){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fb();});}else{fb();}}
+
 (function(){var q=document.getElementById('nxQ');if(!q)return;
 q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var list=document.getElementById('postList');if(!list)return;list.querySelectorAll('article.card,article.mini').forEach(function(c){var txt=(c.textContent||'').toLowerCase();c.style.display=(!t||txt.indexOf(t)>-1)?'':'none';});var lead=document.getElementById('leadBlock');if(lead){lead.style.display=(!t||(lead.textContent||'').toLowerCase().indexOf(t)>-1)?'':'none';}});
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
@@ -122,13 +128,13 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 <p class="kicker">News · Schools</p>
 <h1>WAEC opens 2027 WASSCE registration, confirms hybrid computer-based format</h1>
 <p class="meta">17 November 2026 · By the Stelix news desk · <a href="/discover/">All news</a></p>
+<div class="share"><span>Share this story:</span><a href="https://wa.me/?text=WAEC%20opens%202027%20WASSCE%20registration%2C%20confirms%20hybrid%20computer-based%20format%20https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fwaec-2027-wassce-registration-hybrid-format%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fwaec-2027-wassce-registration-hybrid-format%2F" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text=WAEC%20opens%202027%20WASSCE%20registration%2C%20confirms%20hybrid%20computer-based%20format&amp;url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fwaec-2027-wassce-registration-hybrid-format%2F" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fwaec-2027-wassce-registration-hybrid-format%2F&amp;text=WAEC%20opens%202027%20WASSCE%20registration%2C%20confirms%20hybrid%20computer-based%20format" target="_blank" rel="noopener">Telegram</a><button type="button" onclick="nxCopyLink(this,'https://stelix.com.ng/discover/waec-2027-wassce-registration-hybrid-format/')">Copy link</button></div>
 <figure class="hero"><img src="/assets/news/waec-2027-wassce-registration-hybrid-format.jpg" alt="Students writing an examination"><figcaption>Photo: Addjimedu / Wikimedia Commons</figcaption></figure>
 <div class="post-body">
 <p>The West African Examinations Council (WAEC) has opened registration for the 2027 West African Senior School Certificate Examination (WASSCE) for school candidates, confirming that the examination will be conducted in hybrid mode: multiple-choice objective papers on screen, while essay and practical papers remain pen-and-paper.</p>
 <p>The announcement was made via WAEC’s official X account on Tuesday, 17 November 2026. Registration runs in three overlapping phases handled through schools: upload of Continuous Assessment Scores (CASS 1 and 2) from 20 October to 17 December 2026; offline registration from 2 November to 22 December 2026; and online registration from 23 November 2026 to Friday, 22 January 2027.</p>
 <p>School candidates do not register themselves; their schools submit entries, so each school’s internal deadline may be earlier than WAEC’s. The normal entry fee stated in WAEC’s circular to principals dated 16 October 2026 is ₦30,000 per candidate, and every candidate must have a valid National Identification Number (NIN). The proposed ₦50,000 uniform WAEC/NECO fee approved in mid-2026 was suspended in July 2026 after public outcry and does not apply to this cycle.</p>
 <p>Under the Federal Government’s proposed harmonised 2027 exam calendar, the WASSCE is provisionally scheduled for 11 May to 18 June 2027, but WAEC has not yet published the final subject-by-subject timetable. The 2027 diet will be the first school-candidate WASSCE conducted under the hybrid model nationwide.</p>
-<div class="ad-slot"><span>Advertisement</span><p>Ad space — advertisements will appear here once Google AdSense is approved for this site.</p></div>
 <div class="src"><b>Sources &amp; proof.</b><ul><li><a href="https://gnatv.org/article/waec-opens-2027-wassce-registration-introduces-hybrid-format" target="_blank" rel="noopener">GNA TV, 17 Nov 2026 — WAEC opens 2027 WASSCE registration, introduces hybrid format</a></li></ul><p class="muted">Claims on this page carry the site's labels: <span class="pill proven">Proven</span> documented fact, <span class="pill alleged">Alleged</span> a claim, not established, <span class="pill unverified">Unverified</span> not yet confirmed. Where sources conflict, the conflict is printed, not merged.</p></div>
 </div>
 <div class="prevnext"><a href="/discover/asuu-14-day-ultimatum-fg-fresh-strike/">← ASUU gives Federal Government 14-day ultimatum, threatens fresh nationwide strike</a><a href="/discover/fg-mandatory-waec-neco-exams-2027/">FG makes WAEC, NECO or other national exams compulsory for secondary school leavers from 2027 →</a></div>
