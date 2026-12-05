@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /reader
+Disallow: /discover/post.html
+Sitemap: https://stelix.com.ng/sitemap.xml
