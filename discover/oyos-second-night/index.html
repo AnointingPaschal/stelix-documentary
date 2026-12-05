@@ -44,12 +44,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system
 .nx-searchrow{border-top:1px solid var(--line);background:var(--white);padding:10px 0}
 .nx-searchrow input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
 .kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
-h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;line-height:1.08;margin:0 0 12px}
-h2{font-size:1.45rem;font-weight:900;margin:34px 0 10px}
+h1{font-size:clamp(2.15rem,7vw,3.4rem);font-weight:900;line-height:1.08;margin:0 0 12px}
+h2{font-size:1.7rem;font-weight:900;margin:34px 0 10px}
 h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
-.lede{font-size:1.08rem;max-width:760px}
+.lede{font-size:1.25rem;max-width:760px;line-height:1.7}
 .eyebrow{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
-.muted{color:var(--muted);font-size:.92rem}
+.muted{color:var(--muted);font-size:1rem}
 a{color:var(--green)}
 .btn{display:inline-block;background:var(--ink);color:var(--white);text-decoration:none;font-weight:800;letter-spacing:.06em;padding:12px 18px;border:2px solid var(--ink);box-shadow:var(--shadow)}
 .btn.gold{background:var(--gold);color:var(--ink)}
@@ -65,22 +65,19 @@ a{color:var(--green)}
 .card h3{margin:6px 0 8px;font-size:1.15rem;line-height:1.25}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--green)}
-.card p{margin:0 0 12px;flex:1}
+.card p{margin:0 0 12px;flex:1;font-size:1.02rem;line-height:1.6}
 .cat{font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700}
-.meta{font-size:.85rem;color:var(--muted)}
+.meta{font-size:.95rem;color:var(--muted)}
 .pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border:2px solid var(--ink);margin-right:4px}
 .pill.proven{background:var(--green);color:#fff;border-color:var(--green)}
 .pill.alleged{background:var(--gold);color:var(--ink)}
 .pill.unverified{background:var(--white);color:var(--red);border-color:var(--red)}
-.ad-slot{border:2px dashed var(--muted);background:var(--paper2);padding:14px 18px;margin:22px 0;text-align:center}
-.ad-slot span{display:block;font-family:"Roboto Mono",monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.ad-slot p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
 .post-body{max-width:760px}
-.post-body p{margin:0 0 16px;font-size:1.06rem}
-.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
+.post-body p{margin:0 0 22px;font-size:1.3rem;line-height:1.8}
+.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.25rem;line-height:1.7}
 .post-body .callout.green{border-left-color:var(--green)}
-.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.12rem}
-.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:.92rem}
+.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.35rem;line-height:1.7}
+.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:1.02rem}
 .src b{display:block;margin-bottom:6px}
 .prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0}
 footer{border-top:2px solid var(--ink);margin-top:44px;padding:22px 0 34px;font-size:.92rem;color:var(--ink2)}
@@ -89,9 +86,16 @@ footer a{margin-right:10px}
 
 .hero{margin:18px 0 6px}
 .hero img{width:100%;height:auto;display:block;border:2px solid var(--ink);box-shadow:var(--shadow)}
-.hero figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
-.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
-.apply b{display:block;font-size:1.05rem;margin-bottom:6px}
+.hero figcaption{font-size:.95rem;color:var(--muted);margin-top:8px}
+.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.2rem;line-height:1.7}
+.apply b{display:block;font-size:1.2rem;margin-bottom:6px}
+
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 24px}
+.share span{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:2px}
+.share a,.share button{border:2px solid var(--ink);background:var(--white);color:var(--ink);font-weight:800;font-size:.88rem;text-decoration:none;padding:8px 13px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font-family:inherit}
+.share a:active,.share button:active{transform:translate(2px,2px);box-shadow:none}
+.post-body li{font-size:1.3rem;line-height:1.8;margin-bottom:8px}
+@media(min-width:641px){.post-body p,.post-body li{font-size:1.38rem}}
 </style>
 </head><body>
 <header class="nx-top">
@@ -110,6 +114,8 @@ footer a{margin-right:10px}
 <script>
 function nxToggleMenu(b){var m=document.getElementById('nxMenu');var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
 function nxToggleSearch(){var r=document.getElementById('nxSearchRow');r.hidden=!r.hidden;if(!r.hidden){var q=document.getElementById('nxQ');q.focus();}}
+function nxCopyLink(b,u){var done=function(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1800);};function fb(){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fb();});}else{fb();}}
+
 (function(){var q=document.getElementById('nxQ');if(!q)return;
 q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var list=document.getElementById('postList');if(!list)return;list.querySelectorAll('article.card,article.mini').forEach(function(c){var txt=(c.textContent||'').toLowerCase();c.style.display=(!t||txt.indexOf(t)>-1)?'':'none';});var lead=document.getElementById('leadBlock');if(lead){lead.style.display=(!t||(lead.textContent||'').toLowerCase().indexOf(t)>-1)?'':'none';}});
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
@@ -121,21 +127,20 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 <main class="wrap">
 <p class="kicker">News · Investigations</p>
 <h1>Oyo&#x27;s second night: four shot at the APM zonal office — and what the police actually confirmed</h1>
-<p class="meta">5 December 2026 · By the Stelix Documentary research desk · By the Stelix news desk · <a href="/discover/">All news</a></p>
+<p class="meta">5 December 2026 · By the Stelix news desk · <a href="/discover/">All news</a></p>
+<div class="share"><span>Share this story:</span><a href="https://wa.me/?text=Oyo%27s%20second%20night%3A%20four%20shot%20at%20the%20APM%20zonal%20office%20%E2%80%94%20and%20what%20the%20police%20actually%20confirmed%20https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Foyos-second-night%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Foyos-second-night%2F" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text=Oyo%27s%20second%20night%3A%20four%20shot%20at%20the%20APM%20zonal%20office%20%E2%80%94%20and%20what%20the%20police%20actually%20confirmed&amp;url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Foyos-second-night%2F" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Foyos-second-night%2F&amp;text=Oyo%27s%20second%20night%3A%20four%20shot%20at%20the%20APM%20zonal%20office%20%E2%80%94%20and%20what%20the%20police%20actually%20confirmed" target="_blank" rel="noopener">Telegram</a><button type="button" onclick="nxCopyLink(this,'https://stelix.com.ng/discover/oyos-second-night/')">Copy link</button></div>
 <figure class="hero"><img src="/assets/news/oyos-second-night.jpg" alt="Ibadan, Oyo State"><figcaption>Photo: Michael Sean Gallagher from London, United Kingdom / Wikimedia Commons</figcaption></figure>
 <div class="post-body">
 
-<p>In an open letter published on <strong>Friday 4 December 2026</strong>, former President <strong>Olusegun Obasanjo</strong> endorsed the NDC presidential ticket of <strong>Peter Obi</strong> and <strong>Rabiu Kwankwaso</strong>, urging Nigerians to judge them “on merit rather than identity” and arguing that the political class must deliberately give a South-East candidate the chance to lead, to put the civil war behind the country.</p>
-<p>He went further than an endorsement. He urged President <strong>Bola Tinubu</strong> to leave after one term — “You have done your bit in the first term and the second term can only be worse” — saying Nigerians are “worse off” than in 2023. And he urged <strong>Atiku Abubakar</strong> to drop his “obsession” with the presidency and mentor younger leaders instead. He put Nigeria's external debt at <strong>$147 billion</strong>.</p>
-<div class="callout"><strong>Context that matters:</strong> Obasanjo backed Obi in 2023 and Atiku in 2019 — both lost. An endorsement from him has never, on its own, decided a presidential election.</div>
-<p><strong>The responses, 4 December:</strong> the APC Presidential Campaign Council (spokesman Dele Alake) dismissed the endorsement — “General Obasanjo is never an electoral asset to anyone; hence, his endorsement of Peter Obi and Kwankwaso has no merit” — citing 2019 (the Atiku–Obi PDP ticket lost to Buhari) and 2023 (Obi lost to Tinubu). It rejected his assessment of the economy, pointing to inflation down to 14.06% in October 2026 (from 18.97% in October 2025) and foreign reserves of $54.02 billion (17 November). It also accused Obasanjo of failing on insecurity during his eight years in office and of using the police to manipulate the 2003 and 2007 elections — <span class="pill alleged">Alleged — the APC's claim, not established</span> — and said Tinubu is “clearing the mess” he left.</p>
-<p>The APC national leadership (chairman Nentawe Yilwatda, via media aide Abimbola Tooki) was more measured: it respects Obasanjo's right to endorse any candidate, but “Nigeria's democracy is bigger than the endorsements or preferences of an individual” and the decision rests with voters.</p>
-<p>FCT Minister <strong>Nyesom Wike</strong> said Obasanjo “has one single vote”, noted he endorsed Obi in 2023 and “Nigerians rejected it”, predicted the same in 2027, and pointed out that other elder statesmen (Abdulsalami Abubakar, Ibrahim Babangida) had commended Tinubu. The NDC welcomed the endorsement (campaign spokeswoman Constance Ikokwu), saying it reinforced the case for generational change. No direct response from Atiku had been published by the morning of 5 December.</p>
-<div class="ad-slot"><span>Advertisement</span><p>Ad space — advertisements will appear here once Google AdSense is approved for this site.</p></div>
+<p><strong>2 December, around midnight:</strong> suspected thugs attacked APC campaign offices in Yemetu, Ibadan — the <strong>governorship campaign secretariat at Dandaru Mine</strong> and the <strong>Renewed Hope Building</strong> — destroying giant billboards. Police found marks on the secretariat walls suspected to be from discharged firearm cartridges. No casualties. The Oyo State Police Command (DSP Olayinka Ayanlade) is investigating. The Senator Sharafadeen Alli Campaign Organisation alleged APM members were responsible and accused Governor Seyi Makinde and APM governorship candidate Bimbo Adekanmbi of sponsoring the attacks — <span class="pill alleged">Alleged — unsubstantiated, rejected by the APM as fabricated</span>. The Alli organisation also said the office of Minister of Power Joseph Tegbe was targeted, which the police statement does not clarify.</p>
+<p><strong>3 December, about 1:30 a.m.:</strong> about <strong>60 masked hoodlums in 15 unmarked vehicles</strong> invaded the <strong>APM secretariat in Oke-Ado</strong>, smashing glass doors and windows, destroying banners, furniture and party materials, severely damaging a Toyota Corolla and a tricycle, and leaving apparent gunshot impact marks. Pump-action cartridge shells were recovered for forensic examination. No deaths or injuries. The police confirmed this attack and transferred the case to the State Criminal Investigation Department. Governor Makinde (via Information Commissioner Dotun Oyelade) told APM supporters <strong>“Don't destroy in my name”</strong> — redirecting their enthusiasm to “voting massively on January 16 and February 6” — and warned anyone engaging in violence would “face the wrath of the law”.</p>
+<p><strong>3 December, about 1:20 a.m.:</strong> more than <strong>50 armed men</strong> invaded the Makinde–Daura Presidential Campaign Organisation's <strong>South-West zonal office (Soji Adagunodo House, Old Ife Road)</strong>, opened fire on security guards and forced entry, destroying sensitive documents and equipment, including communication gadgets in the mobilisation and call centre. <strong>Four security operatives sustained gunshot injuries</strong>, according to the MDPCO, and are in hospital. Channels reported three injured across the two APM office attacks — the exact count is unverified.</p>
+<p>Sponsorship is <span class="pill alleged">Alleged both ways, no finding</span>: the MDPCO (Director-General Felix Hyat, press conference 4 December) alleged the zonal-office attackers were working for the APC-led administration and part of a plot to derail the 2027 elections and retain power unconstitutionally — alleged, no evidence offered. Hyat warned the attack could trigger unrest “reminiscent of the Wild Wild West” of the 1960s. Makinde's statement in turn accused the APC of initiating “the orgy of destruction” in Oyo. <strong>No arrests or charges had been reported as of 5 December.</strong></p>
+<div class="callout"><strong>Correction:</strong> early reporting said three APC campaign offices were attacked on 2 December. The police statement names two locations. This page now follows the police record.</div>
+<p>Also on 3 December, in <strong>Anambra</strong>: youths in Ifite, Awka blocked an APC campaign truck, tore down posters and ordered the driver to leave. No injuries were reported. Who they were is unverified (one social-media user alleged Obi supporters — no evidence offered).</p>
 <div class="src"><b>Sources &amp; proof.</b><ul>
-<li><a href="https://www.premiumtimesng.com/news/headlines/930032-2027-obasanjo-endorses-obi-kwankwaso-ticket-asks-tinubu-atiku-to-quit.html" target="_blank" rel="noopener">Premium Times, 4 Dec 2026 — Obasanjo endorses Obi–Kwankwaso</a></li><li><a href="https://www.channelstv.com/2026/12/05/obasanjos-intervention-and-the-oppositions-gathering-storm/" target="_blank" rel="noopener">Channels TV, 5 Dec 2026 — the responses</a></li><li><a href="https://punchng.com/2027-obasanjos-obi-endorsement-wont-stop-tinubus-re-election-apc-chair/" target="_blank" rel="noopener">Punch, 4 Dec 2026 — APC chair responds</a></li><li><a href="https://www.thecable.ng/wike-nigerians-will-reject-obi-despite-obasanjos-endorsement/" target="_blank" rel="noopener">TheCable — Wike: Nigerians will reject Obi</a></li>
+<li><a href="https://www.thecable.ng/property-damaged-as-about-60-masked-hoodlums-attack-apm-secretariat-in-ibadan/" target="_blank" rel="noopener">TheCable — 60 masked hoodlums attack APM secretariat</a></li><li><a href="https://www.vanguardngr.com/2026/12/apm-campaign-office-attacked-in-ibadan-four-security-operatives-injured/" target="_blank" rel="noopener">Vanguard — APM campaign office attacked, four injured</a></li><li><a href="https://www.vanguardngr.com/2026/12/oyo-police-probe-attacks-on-apc-offices-in-ibadan/" target="_blank" rel="noopener">Vanguard — Oyo police probe attacks on APC offices</a></li><li><a href="https://businessday.ng/politics/article/political-clashes-dont-destroy-in-my-name-makinde-warns/?amp" target="_blank" rel="noopener">BusinessDay — Makinde: don&#x27;t destroy in my name</a></li><li><a href="https://punchng.com/makinde-camp-warns-of-unrest-over-campaign-office-attack/" target="_blank" rel="noopener">Punch, 4 Dec 2026 — Makinde camp warns of unrest</a></li>
 </ul><p class="muted">Claims on this page carry the documentary's labels: <span class="pill proven">Proven</span> documented fact, <span class="pill alleged">Alleged</span> a claim, not established, <span class="pill unverified">Unverified</span> not yet confirmed. Where sources conflict, the conflict is printed, not merged.</p></div>
-<div class="ad-slot"><span>Advertisement</span><p>Ad space — advertisements will appear here once Google AdSense is approved for this site.</p></div>
 </div>
 <div class="prevnext"><a href="/discover/ballot-papers-nine-states/">← Ballot papers are moving: INEC deploys sensitive materials to nine states</a><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">INEC to replace 820 stolen PVCs in Bauchi with downloadable cards →</a></div>
 <p><a class="btn gold" href="/discover/">← All news</a> <a class="btn" href="/documentary/inec-2027/">The documentary</a></p>
