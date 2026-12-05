@@ -46,7 +46,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system
 .kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
 h2{font-size:1.45rem;font-weight:900;margin:34px 0 10px}
 h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
-.lede{font-size:1.08rem;max-width:760px}
+.lede{font-size:1.15rem;max-width:760px;line-height:1.7}
 .eyebrow{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
 .muted{color:var(--muted);font-size:.92rem}
 a{color:var(--green)}
@@ -60,16 +60,16 @@ a{color:var(--green)}
 .lead{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin:22px 0 6px}
 .lead-story{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:22px 24px}
 .lead-story .flag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;margin-bottom:12px}
-.lead-story h2{font-size:clamp(1.5rem,3.6vw,2.1rem);line-height:1.15;margin:0 0 10px}
+.lead-story h2{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:0 0 10px}
 .lead-story h2 a{color:var(--ink);text-decoration:none}
 .lead-story h2 a:hover{color:var(--green)}
-.lead-story p{margin:0 0 14px}
+.lead-story p{margin:0 0 14px;font-size:1.05rem;line-height:1.65}
 .lead-side{display:flex;flex-direction:column;gap:16px}
 .mini{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:16px 18px;flex:1}
-.mini h3{font-size:1.02rem;line-height:1.3}
+.mini h3{font-size:1.1rem;line-height:1.3}
 .mini h3 a{color:var(--ink);text-decoration:none}
 .mini h3 a:hover{color:var(--green)}
-.mini p{margin:6px 0 0;font-size:.94rem}
+.mini p{margin:6px 0 0;font-size:1.02rem;line-height:1.6}
 .cat{font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700}
 .meta{font-size:.85rem;color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
@@ -77,10 +77,10 @@ a{color:var(--green)}
 .chip:hover{background:var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:20px 0}
 .card{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column}
-.card h3{margin:6px 0 8px;font-size:1.15rem;line-height:1.25}
+.card h3{margin:6px 0 8px;font-size:1.2rem;line-height:1.25}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--green)}
-.card p{margin:0 0 12px;flex:1}
+.card p{margin:0 0 12px;flex:1;font-size:1.02rem;line-height:1.6}
 .pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border:2px solid var(--ink);margin-right:4px}
 .pill.proven{background:var(--green);color:#fff;border-color:var(--green)}
 .pill.alleged{background:var(--gold);color:var(--ink)}
@@ -107,9 +107,6 @@ a{color:var(--green)}
 .doc-soon .soon-flag{display:inline-block;font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;background:var(--ink);color:var(--gold);padding:4px 10px;margin-bottom:10px}
 .doc-soon h3{margin:0 0 6px}
 .doc-soon p{margin:0;font-size:.94rem;color:var(--ink2)}
-.ad-slot{border:2px dashed var(--muted);background:var(--paper2);padding:14px 18px;margin:22px 0;text-align:center}
-.ad-slot span{display:block;font-family:"Roboto Mono",monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.ad-slot p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:40px}
 .section-head h2{margin:0}
 .section-head a{font-size:.9rem;font-weight:700;white-space:nowrap}
@@ -185,8 +182,6 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 <article class="card" data-cat="Politics"><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/"><img class="thumb" src="/assets/news/thumbs/no-hungry-man-will-vote-apc-2027-edo-adc.jpg" alt="Benin City, Edo State" loading="lazy"></a><span class="cat">Politics · 4 December 2026</span><h3><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">“No hungry man will vote APC in 2027” — Edo ADC</a></h3><p>The Edo State chapter of the ADC has dismissed Governor Monday Okpebholo’s pledge to deliver 2.5 million votes for President Bola Tinubu in the 2027 election.</p><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">Read →</a></article>
 </div>
 <p><a class="btn" href="/discover/">All news →</a></p>
-
-<div class="ad-slot"><span>Advertisement</span><p>Ad space — advertisements will appear here once Google AdSense is approved for this site.</p></div>
 
 <div class="section-head"><h2><span class="eyebrow">Documentaries</span><br>Full-length investigations</h2><a href="/documentary/inec-2027/">The INEC documentary →</a></div>
 <article class="doc-feature">
