@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Presidential Election — Stelix Documentary</title>
-  <link rel="canonical" href="https://stelix.com.ng/elections/presidential">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://stelix.com.ng/elections/presidential">
   <meta property="og:type" content="website">
   <meta property="og:title" content="2027 Presidential Election — Stelix Documentary">
   <meta property="og:description" content="The 2027 Nigerian presidential election: all 18 tickets, candidates, running mates and party logos, with the countdown to 16 January 2027.">
@@ -24,14 +25,23 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
-.topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
-.topbar-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.wordmark{font-weight:900;letter-spacing:.14em;text-decoration:none;color:var(--ink);font-size:1rem;white-space:nowrap}
-.wordmark small{display:block;font-family:"Roboto Mono",monospace;font-weight:500;font-size:.55rem;letter-spacing:.3em;color:var(--gold-d);margin-top:2px}
-.topbar nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
-.topbar nav a{font-size:.88rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:8px 11px}
-.topbar nav a:hover{color:var(--gold-d)}
-.topbar nav a.on{font-weight:700;color:var(--green);border-bottom:2px solid var(--green)}
+.nx-top{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+.nx-bar{display:flex;align-items:center;gap:10px;height:54px}
+.nx-burger{border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink);width:40px;height:40px;padding:0;flex:0 0 auto}
+.nx-logo{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
+.nx-logo img{height:30px;width:auto;display:block}
+.nx-spacer{flex:1}
+.nx-search-btn{border:2px solid var(--ink);background:var(--white);width:38px;height:38px;font-size:1.15rem;line-height:1;cursor:pointer;box-shadow:2px 2px 0 var(--ink);flex:0 0 auto}
+.nx-cats{border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:var(--paper)}
+.nx-cats::-webkit-scrollbar{display:none}
+.nx-cats-in{display:flex;gap:2px;white-space:nowrap}
+.nx-cats a{font-family:"Roboto Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:10px 12px}
+.nx-cats a.on{color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+.nx-menu{border-top:2px solid var(--ink);background:var(--white);padding:6px 0}
+.nx-menu a{display:block;font-weight:700;text-decoration:none;color:var(--ink);padding:11px 4px;border-bottom:1px solid var(--line)}
+.nx-menu a:last-child{border-bottom:0}
+.nx-searchrow{border-top:1px solid var(--line);background:var(--white);padding:10px 0}
+.nx-searchrow input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
 .kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
 h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;line-height:1.08;margin:0 0 12px}
 h2{font-size:1.45rem;font-weight:900;margin:34px 0 10px}
@@ -92,10 +102,30 @@ details.state .inner{padding:0 16px 12px}
 h4.cons{margin:18px 0 4px;font-size:1rem}
 </style></head>
 <body>
-<header class="topbar"><div class="wrap topbar-in">
-<a class="wordmark" href="/">STELIX DOCUMENTARY<small>THE SCRUTINY DOSSIER</small></a>
-<nav><a href="/documentary/inec-2027/">The Investigation</a><a href="/documentary/inec-2027/#hub2027">2027 Outlook</a><a href="/elections/" class="on">Elections 2027</a></nav>
-</div></header>
+<header class="nx-top">
+  <div class="wrap nx-bar">
+    <button class="nx-burger" type="button" aria-label="Open menu" aria-expanded="false" onclick="nxToggleMenu(this)">&#9776;</button>
+    <a class="nx-logo" href="/" aria-label="Stelix — home"><img src="/assets/logo.svg" alt="STELIX" height="30"></a>
+    <span class="nx-spacer"></span>
+    <button class="nx-search-btn" type="button" aria-label="Search" onclick="nxToggleSearch()">&#8981;</button>
+  </div>
+  <nav class="nx-cats" aria-label="Sections"><div class="wrap nx-cats-in"><a href="/" data-cat="All">Home</a><a href="/discover/?cat=Nigeria" data-cat="Nigeria">News</a><a href="/discover/?cat=Politics" data-cat="Politics">Politics</a><a href="/discover/?cat=Elections" class="on" data-cat="Elections">Elections 2027</a><a href="/discover/?cat=World" data-cat="World">World</a><a href="/discover/?cat=Business" data-cat="Business">Business</a><a href="/discover/?cat=Schools" data-cat="Schools">Schools</a><a href="/discover/?cat=Scholarships" data-cat="Scholarships">Scholarships</a><a href="/discover/" data-cat="All">Discoveries</a><a href="/documentary/inec-2027/">Documentary</a></div></nav>
+  <div class="nx-menu" id="nxMenu" hidden><div class="wrap">
+    <a href="/">Home</a><a href="/discover/">All news &amp; discoveries</a><a href="/documentary/inec-2027/">The INEC Documentary</a><a href="/elections/">Elections 2027</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a>
+  </div></div>
+  <div class="nx-searchrow" id="nxSearchRow" hidden><div class="wrap"><input id="nxQ" type="search" placeholder="Search Stelix — try &quot;INEC&quot; or &quot;scholarship&quot;…" aria-label="Search Stelix"></div></div>
+</header>
+<script>
+function nxToggleMenu(b){var m=document.getElementById('nxMenu');var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
+function nxToggleSearch(){var r=document.getElementById('nxSearchRow');r.hidden=!r.hidden;if(!r.hidden){var q=document.getElementById('nxQ');q.focus();}}
+(function(){var q=document.getElementById('nxQ');if(!q)return;
+q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var list=document.getElementById('postList');if(!list)return;list.querySelectorAll('article.card,article.mini').forEach(function(c){var txt=(c.textContent||'').toLowerCase();c.style.display=(!t||txt.indexOf(t)>-1)?'':'none';});var lead=document.getElementById('leadBlock');if(lead){lead.style.display=(!t||(lead.textContent||'').toLowerCase().indexOf(t)>-1)?'':'none';}});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
+})();
+(function(){ /* category strip filters the feed on pages that have one */
+document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){var list=document.getElementById('postList');if(!list)return;e.preventDefault();var cat=a.getAttribute('data-cat');var show=function(el){var c=el.getAttribute('data-cat');el.style.display=(cat==='All'||!c||c===cat)?'':'none';};list.querySelectorAll('article.card').forEach(show);document.querySelectorAll('#leadBlock,article.mini').forEach(show);document.querySelectorAll('.nx-cats a').forEach(function(x){x.classList.toggle('on',x===a);});var chips=document.getElementById('chips');if(chips){chips.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',ch.getAttribute('data-f')===cat);});}});});
+})();
+</script>
 <main class="wrap">
 <p class="kicker">2027 General Election · 1 race</p>
 <h1>Presidential election</h1>
@@ -104,7 +134,7 @@ h4.cons{margin:18px 0 4px;font-size:1rem}
 <h2>The 18 tickets</h2><p>Every confirmed presidential ticket for Saturday 16 January 2027, with its party logo. The same field is shown in <a href="/documentary/inec-2027/#candidates2027">Chapter 4 of the documentary</a>.</p><div class="cand-grid"><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/AA.png" alt="Action Alliance logo" loading="lazy"><div class="pty">Action Alliance &middot; AA</div></div><div class="nm">Rufai Adekunle Omo-Aje</div><div class="rm">Running mate: <b>Shehu Hussaini</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/AAC.png" alt="African Action Congress logo" loading="lazy"><div class="pty">African Action Congress &middot; AAC</div></div><div class="nm">Omoyele Sowore</div><div class="rm">Running mate: <b>Haruna Garba Magashi</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/ADC.png" alt="African Democratic Congress logo" loading="lazy"><div class="pty">African Democratic Congress &middot; ADC</div></div><div class="nm">Atiku Abubakar</div><div class="rm">Running mate: <b>Chibuike Rotimi Amaechi</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/ADP.png" alt="Action Democratic Party logo" loading="lazy"><div class="pty">Action Democratic Party &middot; ADP</div></div><div class="nm">Aliyu Abbas-Bin</div><div class="rm">Running mate: <b>Chinazam Ike</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/APC.png" alt="All Progressives Congress logo" loading="lazy"><div class="pty">All Progressives Congress &middot; APC</div></div><div class="nm">Bola Ahmed Tinubu</div><div class="rm">Running mate: <b>Kashim Shettima</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/APM.png" alt="Allied Peoples Movement logo" loading="lazy"><div class="pty">Allied Peoples Movement &middot; APM</div></div><div class="nm">Oluseyi Abiodun Makinde</div><div class="rm">Running mate: <b>Musa Lawal Daura</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/APP.png" alt="Action Peoples Party logo" loading="lazy"><div class="pty">Action Peoples Party &middot; APP</div></div><div class="nm">Kabiru Yusuf</div><div class="rm">Running mate: <b>Peace Egobia Ofordile</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/BP.png" alt="Boot Party logo" loading="lazy"><div class="pty">Boot Party &middot; BP</div></div><div class="nm">Sunday Adenuga</div><div class="rm">Running mate: <b>Usman Turaki Mustapha</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/DLA.png" alt="Democratic Leadership Alliance logo" loading="lazy"><div class="pty">Democratic Leadership Alliance &middot; DLA</div></div><div class="nm">Moses Olusoji Adebisi</div><div class="rm">Running mate: <b>Nafisat Usaku Abubakar</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/LP.png" alt="Labour Party logo" loading="lazy"><div class="pty">Labour Party &middot; LP</div></div><div class="nm">Sunday Chibuzo Okereke</div><div class="rm">Running mate: <b>Hajja Bintu Konto</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/NDC.png" alt="Nigeria Democratic Congress logo" loading="lazy"><div class="pty">Nigeria Democratic Congress &middot; NDC</div></div><div class="nm">Peter Gregory Obi</div><div class="rm">Running mate: <b>Rabiu Musa Kwankwaso</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/NDP.png" alt="National Democratic Party logo" loading="lazy"><div class="pty">National Democratic Party &middot; NDP</div></div><div class="nm">Ada Elizabeth Fredrick Okwori</div><div class="rm">Running mate: <b>Uchenna Anthony Chukwuemeka</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/NRM.png" alt="National Rescue Movement logo" loading="lazy"><div class="pty">National Rescue Movement &middot; NRM</div></div><div class="nm">Nkem Esther Okereke</div><div class="rm">Running mate: <b>Nasir Muhammed Sulaiman</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/PDP.png" alt="Peoples Democratic Party logo" loading="lazy"><div class="pty">Peoples Democratic Party &middot; PDP</div></div><div class="nm">Sandy Ojang Onor</div><div class="rm">Running mate: <b>Umaru Babangida</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/PRP.png" alt="Peoples Redemption Party logo" loading="lazy"><div class="pty">Peoples Redemption Party &middot; PRP</div></div><div class="nm">Donald Duke</div><div class="rm">Running mate: <b>Kabiru Rabiu</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/SDP.png" alt="Social Democratic Party logo" loading="lazy"><div class="pty">Social Democratic Party &middot; SDP</div></div><div class="nm">Adewole Ebenezer Adebayo</div><div class="rm">Running mate: <b>Usman Muhammed Bugaje</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/YPP.png" alt="Young Progressives Party logo" loading="lazy"><div class="pty">Young Progressives Party &middot; YPP</div></div><div class="nm">Peter Ada Agada</div><div class="rm">Running mate: <b>Patience Ndidi Key</b></div></div><div class="cand"><div class="ph"><img class="plogo" src="../assets/logos/ZLP.png" alt="Zenith Labour Party logo" loading="lazy"><div class="pty">Zenith Labour Party &middot; ZLP</div></div><div class="nm">Daniel Daberechukwu Nwanyanwu</div><div class="rm">Running mate: <b>Hassan Khalid</b></div></div></div>
 <div class="src"><b>Sources &amp; proof.</b> Election dates — presidential and National Assembly, Saturday 16 January 2027; governorship and State Assembly, Saturday 6 February 2027 — per INEC&rsquo;s revised timetable (26 February 2026). Seat totals — 1 presidential, 28 governorship, 109 Senate, 360 House — per the 1999 Constitution and INEC&rsquo;s election calendar. Candidates — the 18 presidential tickets as published by INEC in its final list of presidential candidates, 12 September 2026 (see also Chapter 4 of the documentary). Party logos are the parties' own logos. Results will be added only from signed Form EC8A sheets and official sources, with sources cited beside them.</div>
 </main>
-<footer><div class="wrap">Stelix Documentary — The Scrutiny Dossier. <a href="/documentary/inec-2027/">Back to the documentary</a> · <a href="/elections/">All 2027 elections</a></div></footer>
+<footer><div class="wrap"><img src="/assets/logo.svg" alt="STELIX" style="height:26px;width:auto;vertical-align:-6px;margin-right:8px"><a href="/documentary/inec-2027/">Back to the documentary</a> · <a href="/elections/">All 2027 elections</a></div></footer>
 
 <script>
 (function(){
