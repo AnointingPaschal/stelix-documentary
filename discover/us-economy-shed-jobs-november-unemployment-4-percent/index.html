@@ -44,12 +44,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,system
 .nx-searchrow{border-top:1px solid var(--line);background:var(--white);padding:10px 0}
 .nx-searchrow input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
 .kicker{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin:34px 0 10px}
-h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;line-height:1.08;margin:0 0 12px}
-h2{font-size:1.45rem;font-weight:900;margin:34px 0 10px}
+h1{font-size:clamp(2.15rem,7vw,3.4rem);font-weight:900;line-height:1.08;margin:0 0 12px}
+h2{font-size:1.7rem;font-weight:900;margin:34px 0 10px}
 h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
-.lede{font-size:1.08rem;max-width:760px}
+.lede{font-size:1.25rem;max-width:760px;line-height:1.7}
 .eyebrow{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
-.muted{color:var(--muted);font-size:.92rem}
+.muted{color:var(--muted);font-size:1rem}
 a{color:var(--green)}
 .btn{display:inline-block;background:var(--ink);color:var(--white);text-decoration:none;font-weight:800;letter-spacing:.06em;padding:12px 18px;border:2px solid var(--ink);box-shadow:var(--shadow)}
 .btn.gold{background:var(--gold);color:var(--ink)}
@@ -65,22 +65,19 @@ a{color:var(--green)}
 .card h3{margin:6px 0 8px;font-size:1.15rem;line-height:1.25}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--green)}
-.card p{margin:0 0 12px;flex:1}
+.card p{margin:0 0 12px;flex:1;font-size:1.02rem;line-height:1.6}
 .cat{font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700}
-.meta{font-size:.85rem;color:var(--muted)}
+.meta{font-size:.95rem;color:var(--muted)}
 .pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border:2px solid var(--ink);margin-right:4px}
 .pill.proven{background:var(--green);color:#fff;border-color:var(--green)}
 .pill.alleged{background:var(--gold);color:var(--ink)}
 .pill.unverified{background:var(--white);color:var(--red);border-color:var(--red)}
-.ad-slot{border:2px dashed var(--muted);background:var(--paper2);padding:14px 18px;margin:22px 0;text-align:center}
-.ad-slot span{display:block;font-family:"Roboto Mono",monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.ad-slot p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
 .post-body{max-width:760px}
-.post-body p{margin:0 0 16px;font-size:1.06rem}
-.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
+.post-body p{margin:0 0 22px;font-size:1.3rem;line-height:1.8}
+.post-body .callout{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--red);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.25rem;line-height:1.7}
 .post-body .callout.green{border-left-color:var(--green)}
-.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.12rem}
-.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:.92rem}
+.post-body blockquote{border-left:6px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:1.35rem;line-height:1.7}
+.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:14px;font-size:1.02rem}
 .src b{display:block;margin-bottom:6px}
 .prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0}
 footer{border-top:2px solid var(--ink);margin-top:44px;padding:22px 0 34px;font-size:.92rem;color:var(--ink2)}
@@ -89,9 +86,16 @@ footer a{margin-right:10px}
 
 .hero{margin:18px 0 6px}
 .hero img{width:100%;height:auto;display:block;border:2px solid var(--ink);box-shadow:var(--shadow)}
-.hero figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
-.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0}
-.apply b{display:block;font-size:1.05rem;margin-bottom:6px}
+.hero figcaption{font-size:.95rem;color:var(--muted);margin-top:8px}
+.apply{background:var(--white);border:2px solid var(--ink);border-left:8px solid var(--green);box-shadow:var(--shadow);padding:16px 18px;margin:20px 0;font-size:1.2rem;line-height:1.7}
+.apply b{display:block;font-size:1.2rem;margin-bottom:6px}
+
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 24px}
+.share span{font-family:"Roboto Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:2px}
+.share a,.share button{border:2px solid var(--ink);background:var(--white);color:var(--ink);font-weight:800;font-size:.88rem;text-decoration:none;padding:8px 13px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font-family:inherit}
+.share a:active,.share button:active{transform:translate(2px,2px);box-shadow:none}
+.post-body li{font-size:1.3rem;line-height:1.8;margin-bottom:8px}
+@media(min-width:641px){.post-body p,.post-body li{font-size:1.38rem}}
 </style>
 </head><body>
 <header class="nx-top">
@@ -110,6 +114,8 @@ footer a{margin-right:10px}
 <script>
 function nxToggleMenu(b){var m=document.getElementById('nxMenu');var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
 function nxToggleSearch(){var r=document.getElementById('nxSearchRow');r.hidden=!r.hidden;if(!r.hidden){var q=document.getElementById('nxQ');q.focus();}}
+function nxCopyLink(b,u){var done=function(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1800);};function fb(){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fb();});}else{fb();}}
+
 (function(){var q=document.getElementById('nxQ');if(!q)return;
 q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var list=document.getElementById('postList');if(!list)return;list.querySelectorAll('article.card,article.mini').forEach(function(c){var txt=(c.textContent||'').toLowerCase();c.style.display=(!t||txt.indexOf(t)>-1)?'':'none';});var lead=document.getElementById('leadBlock');if(lead){lead.style.display=(!t||(lead.textContent||'').toLowerCase().indexOf(t)>-1)?'':'none';}});
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
@@ -122,13 +128,13 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 <p class="kicker">News · World</p>
 <h1>US economy unexpectedly shed jobs in November; unemployment falls to 4.0%</h1>
 <p class="meta">4 December 2026 · By the Stelix news desk · <a href="/discover/">All news</a></p>
+<div class="share"><span>Share this story:</span><a href="https://wa.me/?text=US%20economy%20unexpectedly%20shed%20jobs%20in%20November%3B%20unemployment%20falls%20to%204.0%25%20https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fus-economy-shed-jobs-november-unemployment-4-percent%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fus-economy-shed-jobs-november-unemployment-4-percent%2F" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text=US%20economy%20unexpectedly%20shed%20jobs%20in%20November%3B%20unemployment%20falls%20to%204.0%25&amp;url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fus-economy-shed-jobs-november-unemployment-4-percent%2F" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fstelix.com.ng%2Fdiscover%2Fus-economy-shed-jobs-november-unemployment-4-percent%2F&amp;text=US%20economy%20unexpectedly%20shed%20jobs%20in%20November%3B%20unemployment%20falls%20to%204.0%25" target="_blank" rel="noopener">Telegram</a><button type="button" onclick="nxCopyLink(this,'https://stelix.com.ng/discover/us-economy-shed-jobs-november-unemployment-4-percent/')">Copy link</button></div>
 <figure class="hero"><img src="/assets/news/us-economy-shed-jobs-november-unemployment-4-percent.jpg" alt="Job seekers at a hiring fair"><figcaption>Photo: Sgt. 1st Class Joel Quebec / Wikimedia Commons</figcaption></figure>
 <div class="post-body">
 <p>The US economy unexpectedly lost jobs in November, but the unemployment rate fell to 4.0%, suggesting that the labour market was not rapidly deteriorating. Nonfarm payrolls dropped by 6,000 jobs last month after rising by a downwardly revised 144,000 in October, the Labor Department’s Bureau of Labor Statistics said on Friday.</p>
 <p>Economists polled by Reuters had forecast payrolls advancing by 90,000 jobs after a previously reported 165,000 jump in October. Estimates ranged from 50,000 to 210,000 jobs added. The unemployment rate fell from 4.1% in October. It has dropped from 4.5% in November 2025, reflecting a smaller workforce.</p>
 <p>Economists estimate that the economy needs to create anywhere from zero to 40,000 jobs per month to keep up with growth in the working-age population. The so-called breakeven rate has declined from above 150,000 in 2024 as retirements accelerate and the Trump administration cracks down on immigration. November’s employment report, which also showed wages maintained a moderate pace of growth last month, could cast doubts on some economists’ belief that the labour market was tightening, a theme that gained traction after the Labor Department reported on Thursday that first-time applications for unemployment benefits dropped to a 57-and-a-half-year low last week.</p>
 <p>The government also reported this week that job openings increased to a near two-and-a-half-year high of 7.739 million in October, translating to 1.09 jobs for every unemployed person. Economists say a smaller workforce and uncertainty, some of it related to the drawn-out US–Israeli war with Iran, are holding back companies from filling those jobs. Young Americans have virtually been locked out of the labour market. Robust domestic demand, mostly consumer spending and businesses aggressively investing in new technology, is limiting job cuts. Economists expected the Federal Reserve to raise interest rates next Wednesday, at its 8–9 December meeting, with financial markets leaning towards another hike in January.</p>
-<div class="ad-slot"><span>Advertisement</span><p>Ad space — advertisements will appear here once Google AdSense is approved for this site.</p></div>
 <div class="src"><b>Sources &amp; proof.</b><ul><li><a href="https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/" target="_blank" rel="noopener">Reuters, 4 Dec 2026 — US economy unexpectedly shed jobs in November; unemployment rate falls to 4.0%</a></li></ul><p class="muted">Claims on this page carry the site's labels: <span class="pill proven">Proven</span> documented fact, <span class="pill alleged">Alleged</span> a claim, not established, <span class="pill unverified">Unverified</span> not yet confirmed. Where sources conflict, the conflict is printed, not merged.</p></div>
 </div>
 <div class="prevnext"><a href="/discover/bitcoin-slides-towards-50000-encryption-fears/">← Bitcoin slides towards $50,000 as encryption fears rattle crypto markets</a><a href="/discover/john-bolton-sentenced-six-months-prison-classified-documents/">John Bolton sentenced to six months in prison over classified documents →</a></div>
