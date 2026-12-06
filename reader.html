@@ -327,7 +327,10 @@
       footer a{color:var(--accent-ink);font-weight:500}
       footer a:hover{text-decoration:underline}
       .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-    </style>
+    
+/* DESKTOP-FULLWIDTH v2 — reader stretches full width on desktop. Mobile untouched. */
+@media(min-width:1024px){.wrap{max-width:none}}
+</style>
   </head>
   <body>
     <div class="wrap">
