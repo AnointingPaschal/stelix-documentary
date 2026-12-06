@@ -121,14 +121,6 @@ footer a{margin-right:10px}
 .cd-slim{background:var(--gold);border:2px solid var(--ink);box-shadow:var(--shadow);padding:12px 16px;margin:20px 0;display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;font-size:.92rem;text-align:center}
 @media(max-width:760px){.lead-img{height:210px}}
 
-.doc-hero{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);margin:22px 0 6px;overflow:hidden}
-.doc-hero img{width:100%;height:340px;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
-.doc-hero-body{padding:22px 24px}
-.doc-hero .flag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;margin-bottom:12px}
-.doc-hero h2{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.12;margin:0 0 10px}
-.doc-hero h2 a{color:var(--ink);text-decoration:none}
-.doc-hero h2 a:hover{color:var(--green)}
-.doc-hero p{font-size:1.08rem;line-height:1.65}
 .carousel{position:relative;margin:18px 0 6px}
 .car-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
 .car-track::-webkit-scrollbar{display:none}
@@ -163,7 +155,7 @@ footer a{margin-right:10px}
 .shelf a{display:block;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:14px 16px;text-decoration:none;color:var(--ink)}
 .shelf a b{display:block;font-size:1.02rem;line-height:1.3}
 .shelf a span{font-size:.88rem;color:var(--muted)}
-@media(max-width:760px){.doc-hero img{height:210px}.feature-panel{grid-template-columns:1fr}.feature-panel img{min-height:0;max-height:220px}.car-card{flex-basis:262px}.shelf{grid-template-columns:1fr}}
+@media(max-width:760px){.feature-panel{grid-template-columns:1fr}.feature-panel img{min-height:0;max-height:220px}.car-card{flex-basis:262px}.shelf{grid-template-columns:1fr}}
 
 /* DESKTOP-LAYOUT v1 — wide-screen layout. Mobile rules untouched. */
 /* FULL-WIDTH v2 — container caps removed 2026-12-06; content stretches edge to edge. */
@@ -191,11 +183,6 @@ footer a{margin-right:0}
 /* DESKTOP-HOME v1 — homepage wide-screen layout. */
 /* FULL-WIDTH-HOME v2 — grids reflow across the full width. */
 @media(min-width:1024px){
-.doc-hero{display:grid;grid-template-columns:1fr 1fr}
-.doc-hero>a{display:block;min-height:460px}
-.doc-hero img{height:100%;min-height:460px;border-bottom:0;border-right:2px solid var(--ink)}
-.doc-hero-body{padding:32px 34px;display:flex;flex-direction:column;justify-content:center}
-.doc-hero h2{font-size:clamp(2rem,3vw,2.7rem)}
 .car-card{flex:0 0 calc((100% - 42px)/4)}
 .feature-panel img{min-height:320px}
 .feature-panel .fp-body{padding:32px 34px}
@@ -219,7 +206,112 @@ h2{font-size:1.6rem}
 }
 @media(min-width:1440px){
 .news-main .cards{grid-template-columns:repeat(3,1fr)}
-.doc-hero h2{font-size:2.7rem}
+.shelf{grid-template-columns:repeat(4,1fr)}
+.car-card{flex:0 0 calc((100% - 56px)/5)}
+}
+@media(min-width:1800px){
+.news-main .cards{grid-template-columns:repeat(4,1fr)}
+.news-rail-grid{grid-template-columns:minmax(0,1fr) 340px;gap:36px}
+}
+/* /DESKTOP-HOME v1 */
+
+/* HERO SLIDER v1 — featured documentaries. Replaces the old logo-panel hero (2026-12-06). */
+.hero-slider{position:relative;margin:22px 0 6px;border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;background:var(--ink)}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;-webkit-overflow-scrolling:touch}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;min-height:470px;display:flex;align-items:flex-end;color:#fff}
+.hero-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-slide-body{position:relative;z-index:2;width:100%;padding:130px 22px 18px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,.9) 100%)}
+.hero-flag{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;margin-bottom:10px}
+.hero-flag i{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;animation:hero-pulse 1.4s infinite}
+@keyframes hero-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-cat{font-family:"Roboto Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
+.hero-slide h2{font-size:clamp(1.65rem,5.2vw,2.4rem);line-height:1.12;margin:0 0 8px;color:#fff}
+.hero-slide h2 a{color:#fff;text-decoration:none}
+.hero-slide h2 a:hover{color:var(--gold)}
+.hero-slide .hook{font-size:1.02rem;line-height:1.55;margin:0 0 10px;color:#f2ede2}
+.hero-figs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:.92rem}
+.hero-figs b{color:var(--gold);font-size:1.15rem;margin-right:4px}
+.hero-fact{font-size:.95rem;font-weight:700;margin:0 0 12px;color:#ffe9a8}
+.hero-count{font-size:.98rem;font-weight:800;margin:0 0 12px}
+.hero-count b{color:var(--gold);font-size:1.25rem}
+.hero-credit{display:block;margin-top:12px;font-size:.78rem;color:rgba(255,255,255,.72)}
+.hero-nav{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+.hero-dots{display:flex;gap:6px;margin:0 auto}
+.hero-dot{width:10px;height:10px;border:2px solid var(--ink);background:var(--white);border-radius:50%;padding:0;cursor:pointer}
+.hero-dot.on{background:var(--gold)}
+.doc-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 6px}
+.doc-grid .car-card{flex:none}
+.doc-grid .car-card img{height:190px}
+@media(min-width:760px){.doc-grid{grid-template-columns:repeat(2,1fr)}}
+
+.carousel{position:relative;margin:18px 0 6px}
+.car-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-card{flex:0 0 300px;scroll-snap-align:start;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.car-card img{width:100%;height:160px;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+.car-card .car-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.car-card h3{font-size:1.08rem;line-height:1.3;margin:6px 0 8px}
+.car-card h3 a{color:var(--ink);text-decoration:none}
+.car-card h3 a:hover{color:var(--green)}
+.car-card p{margin:0 0 10px;font-size:.98rem;line-height:1.55;flex:1}
+.car-card.soon{background:var(--paper2);border-style:dashed;justify-content:center;text-align:center}
+.car-card.soon .car-body{justify-content:center}
+.car-nav{display:flex;align-items:center;gap:10px;margin:6px 0 0}
+.car-btn{border:2px solid var(--ink);background:var(--white);box-shadow:2px 2px 0 var(--ink);font-weight:900;font-size:1.1rem;line-height:1;width:40px;height:40px;cursor:pointer;flex:0 0 auto}
+.car-btn:active{transform:translate(2px,2px);box-shadow:none}
+.car-dots{display:flex;gap:6px;margin:0 auto}
+.car-dot{width:10px;height:10px;border:2px solid var(--ink);background:var(--white);border-radius:50%;padding:0;cursor:pointer}
+.car-dot.on{background:var(--gold)}
+.feature-panel{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);margin:20px 0;overflow:hidden}
+.feature-panel img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.feature-panel .fp-body{padding:22px 24px}
+.feature-panel h3{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.15;margin:6px 0 10px}
+.feature-panel h3 a{color:var(--ink);text-decoration:none}
+.feature-panel h3 a:hover{color:var(--green)}
+.trend{list-style:none;margin:18px 0;padding:0;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--white)}
+.trend li{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+.trend li:last-child{border-bottom:0}
+.trend .n{font-size:1.6rem;font-weight:900;color:var(--red);flex:0 0 auto}
+.trend a{color:var(--ink);font-weight:800;text-decoration:none;font-size:1.05rem;line-height:1.35}
+.trend a:hover{color:var(--green)}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.shelf a{display:block;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.shelf a b{display:block;font-size:1.02rem;line-height:1.3}
+.shelf a span{font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.hero-slide{min-height:440px}.hero-slide-body{padding:110px 18px 16px}.feature-panel{grid-template-columns:1fr}.feature-panel img{min-height:0;max-height:220px}.car-card{flex-basis:262px}.shelf{grid-template-columns:1fr}}
+/* DESKTOP-HOME v1 — homepage wide-screen layout. */
+@media(min-width:1024px){
+.hero-slide{min-height:540px}
+.hero-slide-body{padding:150px 36px 26px}
+.hero-slide h2{font-size:clamp(2rem,3vw,2.7rem);max-width:820px}
+.hero-slide .hook{max-width:760px;font-size:1.12rem}
+.doc-grid{grid-template-columns:repeat(4,1fr)}
+.doc-grid .car-card img{height:200px}
+.car-card{flex:0 0 calc((100% - 42px)/4)}
+.feature-panel img{min-height:320px}
+.feature-panel .fp-body{padding:32px 34px}
+.shelf{grid-template-columns:repeat(3,1fr)}
+h2{font-size:1.6rem}
+.news-rail-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+.news-rail{position:sticky;top:88px}
+.news-rail .section-head:first-child{margin-top:0}
+.news-main .cards{grid-template-columns:repeat(2,1fr)}
+.rail-panel{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;margin:22px 0}
+.rail-panel h3{margin:0 0 10px;font-size:1.15rem}
+.rail-panel p{margin:0 0 10px;font-size:.98rem;line-height:1.55}
+.rail-docs{list-style:none;margin:0;padding:0}
+.rail-docs li{border-top:1px solid var(--line);padding:10px 0}
+.rail-docs li:first-child{border-top:0;padding-top:2px}
+.rail-docs a{color:var(--ink);text-decoration:none;display:block}
+.rail-docs a:hover{color:var(--green)}
+.rail-docs b{display:block;font-size:1rem;line-height:1.3}
+.rail-docs span{font-size:.85rem;color:var(--muted)}
+.rail-count .cd-big{font-size:2rem;font-weight:900;color:var(--red);line-height:1}
+}
+@media(min-width:1440px){
+.news-main .cards{grid-template-columns:repeat(3,1fr)}
+.doc-grid{grid-template-columns:repeat(5,1fr)}
 .shelf{grid-template-columns:repeat(4,1fr)}
 .car-card{flex:0 0 calc((100% - 56px)/5)}
 }
@@ -256,27 +348,89 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 })();
 </script>
 <main class="wrap">
-<article class="doc-hero">
-<a href="/documentary/inec-2027/"><img src="/assets/og-image.jpg" alt="Stelix Documentary — The Scrutiny Dossier: Nigeria's elections, the evidence, the truth" loading="lazy"></a>
-<div class="doc-hero-body">
-<span class="flag">Featured documentary</span>
-<span class="cat">Documentary · 2023–2027</span>
+<section class="hero-slider" id="heroSlider" aria-label="Featured documentaries">
+<div class="hero-track">
+<article class="hero-slide">
+<img src="/assets/news/inec-downloadable-pvcs-bauchi-stolen-cards.jpg" alt="Voters at a polling unit in Nigeria" loading="eager">
+<div class="hero-slide-body">
+<span class="hero-flag"><i></i>Live · Featured documentary</span>
+<span class="hero-cat">Documentary · 2023–2027</span>
 <h2><a href="/documentary/inec-2027/">The INEC Documentary: the 2023 verdict, and the battle for 2027 already under way</a></h2>
-<p>An independent investigative examination of Nigeria's electoral process — the four men who fought for the presidency in 2023 and what INEC declared; every documented rigging method and loophole; the full confirmed field of 18 presidential tickets for 2027; and the claim that INEC is working for the APC, tested allegation by allegation.</p>
-<div class="stats">
-<span class="stat"><b>0%</b> of presidential results on IReV at 20:00 on election night</span>
-<span class="stat"><b>9,403</b> polling units never uploaded a sheet</span>
-<span class="stat"><b>18</b> presidential tickets for 2027</span>
-<span class="stat"><b>31%</b> of sampled EC8As formally correct (EU)</span>
-</div>
+<p class="hook">An independent investigative examination of Nigeria&#x27;s electoral process — every documented rigging method and loophole, the full confirmed field of 18 presidential tickets for 2027, and the claim that INEC is working for the APC, tested allegation by allegation.</p>
+<div class="hero-figs"><span><b>0%</b> of presidential results on IReV at 20:00 on election night</span><span><b>9,403</b> polling units never uploaded a sheet</span><span><b>18</b> presidential tickets for 2027</span><span><b>31%</b> of sampled EC8As formally correct (EU)</span></div>
+<p class="hero-count">Presidential election in <b><span class="js-cd-pres">…</span> days</b> · Sat 16 Jan 2027</p>
 <p><a class="btn red" href="/documentary/inec-2027/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Ibukun Emiola / Wikimedia Commons</span>
 </div>
 </article>
+<article class="hero-slide">
+<img src="/assets/news/fort-hood-shooting.jpg" alt="The Fort Hood shooting memorial pavilion in Killeen, Texas" loading="lazy">
+<div class="hero-slide-body">
+<span class="hero-flag">Documentary</span>
+<span class="hero-cat">Documentary · 2009–2026</span>
+<h2><a href="/documentary/fort-hood-shooting/">The Fort Hood Shooting and the Firing Squad</a></h2>
+<p class="hook">Thirteen murdered in 2009. Seventeen years of appeals. A firing squad at the same post in 2026.</p>
+<p class="hero-fact">5 Nov 2009 – 5 Dec 2026 · 13 killed, 32 wounded</p>
+<p><a class="btn red" href="/documentary/fort-hood-shooting/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Dsdugan / Wikimedia Commons</span>
+</div>
+</article>
+<article class="hero-slide">
+<img src="/assets/news/biafra-war.jpg" alt="Children scramble before a food distribution at the Swedish Red Cross centre at Udo, Biafra" loading="lazy">
+<div class="hero-slide-body">
+<span class="hero-flag">Documentary</span>
+<span class="hero-cat">Documentary · 1967–1970</span>
+<h2><a href="/documentary/biafra-war/">The Biafra War</a></h2>
+<p class="hook">The blockade, the starvation, the disputed toll — the war Nigeria still argues about.</p>
+<p class="hero-fact">1967–1970 · The toll still disputed</p>
+<p><a class="btn red" href="/documentary/biafra-war/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Peter Williams / Wikimedia Commons</span>
+</div>
+</article>
+<article class="hero-slide">
+<img src="/assets/news/zaria-shiite-massacre.jpg" alt="Sheikh Ibrahim Zakzaky speaking into a microphone at his residence in 2025" loading="lazy">
+<div class="hero-slide-body">
+<span class="hero-flag">Documentary</span>
+<span class="hero-cat">Documentary · 2015</span>
+<h2><a href="/documentary/zaria-shiite-massacre/">The Zaria Shiite Massacre</a></h2>
+<p class="hook">The army crackdown, the disputed toll, the mass graves.</p>
+<p class="hero-fact">12–14 Dec 2015 · 347 dead, army figure — disputed</p>
+<p><a class="btn red" href="/documentary/zaria-shiite-massacre/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Baqeer Gashua / Wikimedia Commons</span>
+</div>
+</article>
+<article class="hero-slide">
+<img src="/assets/news/nnamdi-kanu.jpg" alt="Nnamdi Kanu, leader of the Indigenous People of Biafra" loading="lazy">
+<div class="hero-slide-body">
+<span class="hero-flag">Documentary</span>
+<span class="hero-cat">Documentary · 2015–2026</span>
+<h2><a href="/documentary/nnamdi-kanu/">Nnamdi Kanu</a></h2>
+<p class="hook">A decade of arrests, a rendition from Kenya, a trial that ended in life sentences.</p>
+<p class="hero-fact">2015–2026 · Arrested, renditioned, convicted</p>
+<p><a class="btn red" href="/documentary/nnamdi-kanu/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Ipob Rapture Media / Wikimedia Commons</span>
+</div>
+</article>
+<article class="hero-slide">
+<img src="/assets/news/endsars-lekki-massacre.jpg" alt="Protesters at the EndSARS protest in Lagos" loading="lazy">
+<div class="hero-slide-body">
+<span class="hero-flag">Documentary</span>
+<span class="hero-cat">Documentary · 2020</span>
+<h2><a href="/documentary/endsars-lekki-massacre/">The EndSARS Protests</a></h2>
+<p class="hook">The Lekki Toll Gate shooting — what happened that night, and who has answered for it.</p>
+<p class="hero-fact">20 Oct 2020 · The toll still disputed</p>
+<p><a class="btn red" href="/documentary/endsars-lekki-massacre/">Read the documentary →</a></p>
+<span class="hero-credit">Photo: Kaizenify / Wikimedia Commons</span>
+</div>
+</article>
+</div>
+<div class="hero-nav"><button class="car-btn hero-prev" type="button" aria-label="Previous documentary">‹</button><div class="hero-dots"></div><button class="car-btn hero-next" type="button" aria-label="Next documentary">›</button></div>
+</section>
 
 <div class="section-head"><h2><span class="eyebrow">Documentaries</span><br>Full-length investigations</h2><a href="/discover/?cat=Documentaries">All documentaries →</a></div>
-<p class="lede">The INEC investigation leads the shelf — and now nineteen real events, from the making of Nigeria to the night at Lekki Toll Gate.</p>
-<div class="carousel" id="docCarousel"><div class="car-track">
-<article class="car-card"><a href="/documentary/inec-2027/"><img src="/assets/og-image.jpg" alt="Stelix Documentary — The Scrutiny Dossier" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 2023–2027</span><h3><a href="/documentary/inec-2027/">The INEC Documentary</a></h3><p>The 2023 verdict, and the battle for 2027 already under way.</p><a href="/documentary/inec-2027/">Read the documentary →</a></div></article>
+<p class="lede">The INEC investigation leads them — and now nineteen real events, from the making of Nigeria to the night at Lekki Toll Gate, each a full-length investigation with its own page.</p>
+<div class="doc-grid">
+<article class="car-card"><a href="/documentary/inec-2027/"><img src="/assets/news/inec-downloadable-pvcs-bauchi-stolen-cards.jpg" alt="Voters at a polling unit in Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 2023–2027</span><h3><a href="/documentary/inec-2027/">The INEC Documentary</a></h3><p>The 2023 verdict, and the battle for 2027 already under way.</p><a href="/documentary/inec-2027/">Read the documentary →</a></div></article>
 <article class="car-card"><a href="/documentary/fort-hood-shooting/"><img src="/assets/news/thumbs/fort-hood-shooting.jpg" alt="The Fort Hood shooting memorial pavilion in Killeen, Texas" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 2009–2026</span><h3><a href="/documentary/fort-hood-shooting/">The Fort Hood Shooting and the Firing Squad</a></h3><p>The shooting, the trial, the firing squad</p><a href="/documentary/fort-hood-shooting/">Read the dossier →</a></div></article>
 <article class="car-card"><a href="/documentary/zaria-shiite-massacre/"><img src="/assets/news/thumbs/zaria-shiite-massacre.jpg" alt="Sheikh Ibrahim Zakzaky speaking into a microphone at his residence in 2025" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 2015</span><h3><a href="/documentary/zaria-shiite-massacre/">The Zaria Shiite Massacre</a></h3><p>The army crackdown, the disputed toll, the mass graves</p><a href="/documentary/zaria-shiite-massacre/">Read the dossier →</a></div></article>
 <article class="car-card"><a href="/documentary/biafra-war/"><img src="/assets/news/thumbs/biafra-war.jpg" alt="Children scramble before a food distribution at the Swedish Red Cross centre at Udo, Biafra" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 1967–1970</span><h3><a href="/documentary/biafra-war/">The Biafra War</a></h3><p>The blockade, the starvation, the disputed toll</p><a href="/documentary/biafra-war/">Read the dossier →</a></div></article>
@@ -298,8 +452,9 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 <article class="car-card"><a href="/documentary/icarus/"><img src="/assets/news/thumbs/icarus.jpg" alt="Bryan Fogel, director of Icarus" loading="lazy"></a><div class="car-body"><span class="cat">Documentary · 2014–2024</span><h3><a href="/documentary/icarus/">The Russian State Doping Scandal</a></h3><p>Sochi, Rodchenkov and the McLaren report</p><a href="/documentary/icarus/">Read the dossier →</a></div></article>
 <article class="car-card soon"><div class="car-body"><span class="soon-flag">Coming soon</span><h3>Next documentary</h3><p>In preparation. New full-length investigations will appear here as they are completed.</p></div></article>
 <article class="car-card soon"><div class="car-body"><span class="soon-flag">Coming soon</span><h3>More documentaries</h3><p>The documentary shelf grows with the research desk — one investigation at a time, built from primary records.</p></div></article>
-</div><div class="car-nav"><button class="car-btn car-prev" type="button" aria-label="Previous">‹</button><div class="car-dots"></div><button class="car-btn car-next" type="button" aria-label="Next">›</button></div></div>
+</div>
 <div class="cd-slim"><span><b>Presidential &amp; National Assembly</b> — <b id="cdDaysPres">…</b> days to go · Sat 16 Jan 2027</span><span class="cd-sep">|</span><span><b>Governorship &amp; State Assembly</b> — <b id="cdDaysGov">…</b> days · Sat 6 Feb 2027</span></div>
+
 
 
 
@@ -308,10 +463,10 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 <div class="section-head"><h2><span class="eyebrow">Top stories</span><br>The biggest stories right now</h2><a href="/discover/">All news →</a></div>
 <div class="carousel" id="topCarousel"><div class="car-track">
 <article class="car-card"><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/"><img src="/assets/news/inec-downloadable-pvcs-bauchi-stolen-cards.jpg" alt="Voters at a polling unit in Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Elections · 5 December 2026</span><h3><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">INEC to replace 820 stolen PVCs in Bauchi with downloadable cards</a></h3><p>INEC will activate downloadable Permanent Voter Cards for 820 voters whose PVCs were stolen from one of its offices in Bauchi State, after ordering the stolen cards deactivated.</p><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">Read the story →</a></div></article>
-<article class="car-card"><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/"><img src="/assets/news/obasanjo-letter-backlash-apc-adc-reject-intervention.jpg" alt="Former President Olusegun Obasanjo" loading="lazy"></a><div class="car-body"><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Obasanjo’s letter draws fire: APC and ADC reject his call for Tinubu and Atiku to quit</a></h3><p>Former President Olusegun Obasanjo’s open letter endorsing the Obi-Kwankwaso ticket and asking Tinubu and Atiku to quit the 2027 race has drawn sharp rejection from the APC and the ADC.</p><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Read the story →</a></div></article>
-<article class="car-card"><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/"><img src="/assets/news/court-sacks-ashiru-kaduna-adc-governorship-candidate.jpg" alt="A court building in Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Elections · 5 December 2026</span><h3><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/">Court sacks Ashiru as Kaduna ADC governorship candidate</a></h3><p>The Federal High Court in Kaduna has ordered INEC to withdraw Isa Ashiru’s name as the ADC governorship candidate for the 2027 election in Kaduna State.</p><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/">Read the story →</a></div></article>
-<article class="car-card"><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/"><img src="/assets/news/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries.jpg" alt="An oil refinery plant" loading="lazy"></a><div class="car-body"><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">NNPC, Chinese firms sign deal to revive Warri, Port Harcourt refineries</a></h3><p>NNPC has signed a fresh agreement with a Chinese-backed consortium to advance plans to rehabilitate and commercially restart the Warri and Port Harcourt refineries.</p><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">Read the story →</a></div></article>
-<article class="car-card"><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/"><img src="/assets/news/nestle-n153bn-milo-golden-morn-ogun-factory.jpg" alt="A food production facility" loading="lazy"></a><div class="car-body"><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Nestlé invests over ₦153bn in Nigeria, inaugurates new MILO and Golden Morn facilities</a></h3><p>Nestlé Nigeria has inaugurated new MILO and Golden Morn production facilities and a distribution centre at its Flowergate Factory in Ogun State, following an investment of over ₦153 billion.</p><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Read the story →</a></div></article>
+<article class="car-card"><a href="/discover/election-findings-6-december-2026/"><img src="/assets/news/election-findings-6-december-2026.jpg" alt="Voters at a polling unit in Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Elections · 6 December 2026</span><h3><a href="/discover/election-findings-6-december-2026/">Election findings, 6 December: ADC gives INEC until 13 December as SDP court row deepens</a></h3><p>The ADC has given INEC until 13 December to fix polling records, the SDP is split by a court ruling, and Atiku’s lobbyists have gone to Washington.</p><a href="/discover/election-findings-6-december-2026/">Read the story →</a></div></article>
+<article class="car-card"><a href="/discover/inec-mock-election-readiness-gaps/"><img src="/assets/news/inec-mock-election-readiness-gaps.jpg" alt="A ballot box at a polling unit in Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Elections · 6 December 2026</span><h3><a href="/discover/inec-mock-election-readiness-gaps/">INEC’s mock election exposed late officials, BVAS faults and 453 missing polling units</a></h3><p>INEC’s mock election found late officials, faulty BVAS machines and 453 polling units missing from its results portal, six weeks before voting day.</p><a href="/discover/inec-mock-election-readiness-gaps/">Read the story →</a></div></article>
+<article class="car-card"><a href="/discover/plateau-barkin-ladi-attacks-62-killed/"><img src="/assets/news/plateau-barkin-ladi-attacks-62-killed.jpg" alt="The Plateau State landscape in central Nigeria" loading="lazy"></a><div class="car-body"><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Survivors recount horror as 62 killed in Plateau attacks</a></h3><p>Survivors of renewed attacks on Barkin Ladi, Plateau State, have recounted fleeing into bushes as gunmen burnt homes — 62 people are reported killed.</p><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Read the story →</a></div></article>
+<article class="car-card"><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/"><img src="/assets/news/emmanuella-ogbonnaya-ait-broadcast-job.jpg" alt="A television broadcast studio" loading="lazy"></a><div class="car-body"><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Meet 17-year-old Nigerian offered broadcast job after viral news videos</a></h3><p>Emmanuella Ogbonnaya, 17, has reportedly been offered an AIT job and a fully funded Baze University scholarship after her news videos went viral.</p><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Read the story →</a></div></article>
 </div><div class="car-nav"><button class="car-btn car-prev" type="button" aria-label="Previous">‹</button><div class="car-dots"></div><button class="car-btn car-next" type="button" aria-label="Next">›</button></div></div>
 <div class="section-head"><h2><span class="eyebrow">Featured</span><br>The story of the week</h2></div>
 <article class="feature-panel">
@@ -330,20 +485,21 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 <p class="lede">Nigeria and the world, as it happens — politics, business, elections, schools and scholarships, published as they are verified, with sources attached and contested claims labelled as claims.</p>
 <div class="chips"><a class="chip" href="/discover/?cat=All">All</a><a class="chip" href="/discover/?cat=Nigeria">Nigeria</a><a class="chip" href="/discover/?cat=World">World</a><a class="chip" href="/discover/?cat=Politics">Politics</a><a class="chip" href="/discover/?cat=Business">Business</a><a class="chip" href="/discover/?cat=Elections">Elections</a><a class="chip" href="/discover/?cat=Schools">Schools</a><a class="chip" href="/discover/?cat=Scholarships">Scholarships</a><a class="chip" href="/discover/?cat=Investigations">Investigations</a><a class="chip" href="/discover/?cat=Documentaries">Documentaries</a></div>
 <div class="cards" id="postList">
-<article class="card" data-cat="Elections"><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/"><img class="thumb" src="/assets/news/thumbs/inec-downloadable-pvcs-bauchi-stolen-cards.jpg" alt="Voters at a polling unit in Nigeria" loading="lazy"></a><span class="cat">Elections · 5 December 2026</span><h3><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">INEC to replace 820 stolen PVCs in Bauchi with downloadable cards</a></h3><p>INEC will activate downloadable Permanent Voter Cards for 820 voters whose PVCs were stolen from one of its offices in Bauchi State, after ordering the stolen cards deactivated.</p><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">Read →</a></article>
-<article class="card" data-cat="Politics"><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/"><img class="thumb" src="/assets/news/thumbs/obasanjo-letter-backlash-apc-adc-reject-intervention.jpg" alt="Former President Olusegun Obasanjo" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Obasanjo’s letter draws fire: APC and ADC reject his call for Tinubu and Atiku to quit</a></h3><p>Former President Olusegun Obasanjo’s open letter endorsing the Obi-Kwankwaso ticket and asking Tinubu and Atiku to quit the 2027 race has drawn sharp rejection from the APC and the ADC.</p><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Read →</a></article>
-<article class="card" data-cat="Elections"><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/"><img class="thumb" src="/assets/news/thumbs/court-sacks-ashiru-kaduna-adc-governorship-candidate.jpg" alt="A court building in Nigeria" loading="lazy"></a><span class="cat">Elections · 5 December 2026</span><h3><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/">Court sacks Ashiru as Kaduna ADC governorship candidate</a></h3><p>The Federal High Court in Kaduna has ordered INEC to withdraw Isa Ashiru’s name as the ADC governorship candidate for the 2027 election in Kaduna State.</p><a href="/discover/court-sacks-ashiru-kaduna-adc-governorship-candidate/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/"><img class="thumb" src="/assets/news/thumbs/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries.jpg" alt="An oil refinery plant" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">NNPC, Chinese firms sign deal to revive Warri, Port Harcourt refineries</a></h3><p>NNPC has signed a fresh agreement with a Chinese-backed consortium to advance plans to rehabilitate and commercially restart the Warri and Port Harcourt refineries.</p><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/"><img class="thumb" src="/assets/news/thumbs/nestle-n153bn-milo-golden-morn-ogun-factory.jpg" alt="A food production facility" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Nestlé invests over ₦153bn in Nigeria, inaugurates new MILO and Golden Morn facilities</a></h3><p>Nestlé Nigeria has inaugurated new MILO and Golden Morn production facilities and a distribution centre at its Flowergate Factory in Ogun State, following an investment of over ₦153 billion.</p><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/"><img class="thumb" src="/assets/news/thumbs/dangote-group-targets-egypt-third-mega-refinery.jpg" alt="The Dangote Refinery in Lagos" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/">Dangote Group targets Egypt for third mega-refinery — Report</a></h3><p>Dangote Group has opened preliminary talks with the Egyptian government to build a 700,000-barrels-per-day refinery and petrochemicals complex, which would be its third major refinery.</p><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/renaissance-4-3bn-local-oil-contractors-financing/"><img class="thumb" src="/assets/news/thumbs/renaissance-4-3bn-local-oil-contractors-financing.jpg" alt="An offshore oil platform" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/renaissance-4-3bn-local-oil-contractors-financing/">Renaissance mobilises $4.3bn for local oil contractors</a></h3><p>Renaissance Africa Energy Company has partnered with 15 banks to provide $4.3bn and ₦500bn in financing facilities to indigenous oil and gas contractors.</p><a href="/discover/renaissance-4-3bn-local-oil-contractors-financing/">Read →</a></article>
-<article class="card" data-cat="Nigeria"><a href="/discover/trump-invites-tinubu-g20-summit-miami/"><img class="thumb" src="/assets/news/thumbs/trump-invites-tinubu-g20-summit-miami.jpg" alt="President Bola Tinubu" loading="lazy"></a><span class="cat">Nigeria · 5 December 2026</span><h3><a href="/discover/trump-invites-tinubu-g20-summit-miami/">Trump invites Tinubu to G20 summit in Miami</a></h3><p>US President Donald Trump has invited President Bola Tinubu for the G20 summit in Miami next week, with Kenyan President William Ruto also invited — the first meeting between the two men as presidents.</p><a href="/discover/trump-invites-tinubu-g20-summit-miami/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/dangote-refinery-unveils-10-board-members-full-list/"><img class="thumb" src="/assets/news/thumbs/dangote-refinery-unveils-10-board-members-full-list.jpg" alt="The Dangote Refinery in Lagos" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/dangote-refinery-unveils-10-board-members-full-list/">Dangote Refinery unveils 10 board members: full list</a></h3><p>Dangote Petroleum Refinery and Petrochemicals FZE has announced its 10 board members following its admission to the Main Board of the Nigerian Exchange.</p><a href="/discover/dangote-refinery-unveils-10-board-members-full-list/">Read →</a></article>
-<article class="card" data-cat="Politics"><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/"><img class="thumb" src="/assets/news/thumbs/no-hungry-man-will-vote-apc-2027-edo-adc.jpg" alt="Benin City, Edo State" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">“No hungry man will vote APC in 2027” — Edo ADC</a></h3><p>The Edo State chapter of the ADC has dismissed Governor Monday Okpebholo’s pledge to deliver 2.5 million votes for President Bola Tinubu in the 2027 election.</p><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">Read →</a></article>
-<article class="card" data-cat="Politics"><a href="/discover/atiku-10bn-economic-fund-abeokuta/"><img class="thumb" src="/assets/news/thumbs/atiku-10bn-economic-fund-abeokuta.jpg" alt="Atiku Abubakar at a campaign rally" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/atiku-10bn-economic-fund-abeokuta/">Atiku woos Ogun voters with $10bn economic fund</a></h3><p>ADC presidential candidate Atiku Abubakar has unveiled a proposed US$10bn Revolving Economic Stimulus Fund to finance agriculture, manufacturing and small businesses if elected in 2027.</p><a href="/discover/atiku-10bn-economic-fund-abeokuta/">Read →</a></article>
-<article class="card" data-cat="Nigeria"><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/"><img class="thumb" src="/assets/news/thumbs/sanwo-olu-presents-n4-69tn-lagos-2027-budget.jpg" alt="Lagos State, Nigeria" loading="lazy"></a><span class="cat">Nigeria · 5 December 2026</span><h3><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Sanwo-Olu presents ₦4.69tn Lagos 2027 budget</a></h3><p>Lagos State Governor Babajide Sanwo-Olu has presented a proposed ₦4.69 trillion budget for the 2027 fiscal year to the State House of Assembly, with 53 per cent earmarked for capital projects.</p><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Read →</a></article>
+<article class="card" data-cat="Elections"><a href="/discover/election-findings-6-december-2026/"><img class="thumb" src="/assets/news/thumbs/election-findings-6-december-2026.jpg" alt="Voters at a polling unit in Nigeria" loading="lazy"></a><span class="cat">Elections · 6 December 2026</span><h3><a href="/discover/election-findings-6-december-2026/">Election findings, 6 December: ADC gives INEC until 13 December as SDP court row deepens</a></h3><p>The ADC has given INEC until 13 December to fix polling records, the SDP is split by a court ruling, and Atiku’s lobbyists have gone to Washington.</p><a href="/discover/election-findings-6-december-2026/">Read →</a></article>
+<article class="card" data-cat="Elections"><a href="/discover/inec-mock-election-readiness-gaps/"><img class="thumb" src="/assets/news/thumbs/inec-mock-election-readiness-gaps.jpg" alt="A ballot box at a polling unit in Nigeria" loading="lazy"></a><span class="cat">Elections · 6 December 2026</span><h3><a href="/discover/inec-mock-election-readiness-gaps/">INEC’s mock election exposed late officials, BVAS faults and 453 missing polling units</a></h3><p>INEC’s mock election found late officials, faulty BVAS machines and 453 polling units missing from its results portal, six weeks before voting day.</p><a href="/discover/inec-mock-election-readiness-gaps/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/plateau-barkin-ladi-attacks-62-killed/"><img class="thumb" src="/assets/news/thumbs/plateau-barkin-ladi-attacks-62-killed.jpg" alt="The Plateau State landscape in central Nigeria" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Survivors recount horror as 62 killed in Plateau attacks</a></h3><p>Survivors of renewed attacks on Barkin Ladi, Plateau State, have recounted fleeing into bushes as gunmen burnt homes — 62 people are reported killed.</p><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/"><img class="thumb" src="/assets/news/thumbs/emmanuella-ogbonnaya-ait-broadcast-job.jpg" alt="A television broadcast studio" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Meet 17-year-old Nigerian offered broadcast job after viral news videos</a></h3><p>Emmanuella Ogbonnaya, 17, has reportedly been offered an AIT job and a fully funded Baze University scholarship after her news videos went viral.</p><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/adesanya-fifth-straight-defeat-kopylov/"><img class="thumb" src="/assets/news/thumbs/adesanya-fifth-straight-defeat-kopylov.jpg" alt="A mixed martial arts bout inside the octagon" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/adesanya-fifth-straight-defeat-kopylov/">Kopylov hands Adesanya fifth straight loss in Riyadh</a></h3><p>Roman Kopylov beat former UFC middleweight champion Israel Adesanya by unanimous decision in Riyadh, handing him a fifth straight defeat.</p><a href="/discover/adesanya-fifth-straight-defeat-kopylov/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/"><img class="thumb" src="/assets/news/thumbs/israel-kills-hamas-military-chief-gaza-strike.jpg" alt="Buildings in Gaza City" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/">Israel says it killed Hamas military chief in Gaza strike as ceasefire frays</a></h3><p>Israel says it killed Nafez Sbeih, head of Hamas’ military wing, in a Gaza City strike that killed six, as the year-old ceasefire comes under strain.</p><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/"><img class="thumb" src="/assets/news/thumbs/zaporizhzhia-ninth-ceasefire-power-restored.jpg" alt="A nuclear power plant" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/">Ninth local ceasefire takes effect at Zaporizhzhia nuclear plant as repairs restore power</a></h3><p>A ninth IAEA-brokered ceasefire has taken effect at Europe’s largest nuclear plant, allowing repairs that restored power after an 11-day blackout.</p><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/uk-eu-youth-experience-scheme-details/"><img class="thumb" src="/assets/news/thumbs/uk-eu-youth-experience-scheme-details.jpg" alt="The London skyline" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/uk-eu-youth-experience-scheme-details/">UK sets out youth mobility scheme with EU: 100,000 visas a year from 2030</a></h3><p>Britain has published details of its Youth Experience Scheme with the EU: 100,000 visas a year each way for 18 to 31-year-olds, from January 2030.</p><a href="/discover/uk-eu-youth-experience-scheme-details/">Read →</a></article>
+<article class="card" data-cat="Politics"><a href="/discover/adeleke-rejects-tinubu-apc-overtures/"><img class="thumb" src="/assets/news/thumbs/adeleke-rejects-tinubu-apc-overtures.jpg" alt="Osogbo, the capital of Osun State" loading="lazy"></a><span class="cat">Politics · 6 December 2026</span><h3><a href="/discover/adeleke-rejects-tinubu-apc-overtures/">Adeleke rejects Tinubu’s overtures to join APC</a></h3><p>Osun Governor Ademola Adeleke has reportedly turned down President Tinubu’s efforts to bring him into the APC, pledging support from his own party.</p><a href="/discover/adeleke-rejects-tinubu-apc-overtures/">Read →</a></article>
+<article class="card" data-cat="Politics"><a href="/discover/shettima-opposition-post-election-chaos-plot/"><img class="thumb" src="/assets/news/thumbs/shettima-opposition-post-election-chaos-plot.jpg" alt="A political rally crowd in Nigeria" loading="lazy"></a><span class="cat">Politics · 6 December 2026</span><h3><a href="/discover/shettima-opposition-post-election-chaos-plot/">Shettima alleges opposition plot to foment chaos after 2027 defeat</a></h3><p>Shettima has accused politicians of plotting chaos if they lose the 2027 elections, and said Nigerians will not elect a divisive candidate.</p><a href="/discover/shettima-opposition-post-election-chaos-plot/">Read →</a></article>
+<article class="card" data-cat="Business"><a href="/discover/petrol-depots-hike-prices-crude-96/"><img class="thumb" src="/assets/news/thumbs/petrol-depots-hike-prices-crude-96.jpg" alt="A petrol filling station in Nigeria" loading="lazy"></a><span class="cat">Business · 6 December 2026</span><h3><a href="/discover/petrol-depots-hike-prices-crude-96/">Depots hike petrol prices as crude tops $96</a></h3><p>Petrol prices rose by up to N50 a litre at Lagos depots even as Brent crude eased to $90, leaving motorists paying up to N1,230 at the pump.</p><a href="/discover/petrol-depots-hike-prices-crude-96/">Read →</a></article>
+<article class="card" data-cat="Business"><a href="/discover/cash-outside-banks-n5-12tn-october/"><img class="thumb" src="/assets/news/thumbs/cash-outside-banks-n5-12tn-october.jpg" alt="Nigerian naira banknotes" loading="lazy"></a><span class="cat">Business · 6 December 2026</span><h3><a href="/discover/cash-outside-banks-n5-12tn-october/">Cash outside banks surges by N475bn ahead of 2027 polls</a></h3><p>Cash held outside Nigeria’s banks rose to N5.12 trillion in October, its highest since May, as election-season demand pushed money out of the system.</p><a href="/discover/cash-outside-banks-n5-12tn-october/">Read →</a></article>
 </div>
 <p><a class="btn" href="/discover/">All news →</a></p>
+
 </div>
 <aside class="news-rail" aria-label="Trending and elections">
 <div class="section-head"><h2><span class="eyebrow">Trending now</span><br>What everyone is reading</h2></div>
@@ -370,43 +526,41 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 </aside>
 </div>
 
-
-
-
 <div class="section-head"><h2><span class="eyebrow">Nigeria</span><br>Nigeria</h2><a href="/discover/?cat=Nigeria">More nigeria →</a></div>
 <div class="cards">
-<article class="card" data-cat="Nigeria"><a href="/discover/trump-invites-tinubu-g20-summit-miami/"><img class="thumb" src="/assets/news/thumbs/trump-invites-tinubu-g20-summit-miami.jpg" alt="President Bola Tinubu" loading="lazy"></a><span class="cat">Nigeria · 5 December 2026</span><h3><a href="/discover/trump-invites-tinubu-g20-summit-miami/">Trump invites Tinubu to G20 summit in Miami</a></h3><p>US President Donald Trump has invited President Bola Tinubu for the G20 summit in Miami next week, with Kenyan President William Ruto also invited — the first meeting between the two men as presidents.</p><a href="/discover/trump-invites-tinubu-g20-summit-miami/">Read →</a></article>
-<article class="card" data-cat="Nigeria"><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/"><img class="thumb" src="/assets/news/thumbs/sanwo-olu-presents-n4-69tn-lagos-2027-budget.jpg" alt="Lagos State, Nigeria" loading="lazy"></a><span class="cat">Nigeria · 5 December 2026</span><h3><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Sanwo-Olu presents ₦4.69tn Lagos 2027 budget</a></h3><p>Lagos State Governor Babajide Sanwo-Olu has presented a proposed ₦4.69 trillion budget for the 2027 fiscal year to the State House of Assembly, with 53 per cent earmarked for capital projects.</p><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/plateau-barkin-ladi-attacks-62-killed/"><img class="thumb" src="/assets/news/thumbs/plateau-barkin-ladi-attacks-62-killed.jpg" alt="The Plateau State landscape in central Nigeria" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Survivors recount horror as 62 killed in Plateau attacks</a></h3><p>Survivors of renewed attacks on Barkin Ladi, Plateau State, have recounted fleeing into bushes as gunmen burnt homes — 62 people are reported killed.</p><a href="/discover/plateau-barkin-ladi-attacks-62-killed/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/"><img class="thumb" src="/assets/news/thumbs/emmanuella-ogbonnaya-ait-broadcast-job.jpg" alt="A television broadcast studio" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Meet 17-year-old Nigerian offered broadcast job after viral news videos</a></h3><p>Emmanuella Ogbonnaya, 17, has reportedly been offered an AIT job and a fully funded Baze University scholarship after her news videos went viral.</p><a href="/discover/emmanuella-ogbonnaya-ait-broadcast-job/">Read →</a></article>
+<article class="card" data-cat="Nigeria"><a href="/discover/adesanya-fifth-straight-defeat-kopylov/"><img class="thumb" src="/assets/news/thumbs/adesanya-fifth-straight-defeat-kopylov.jpg" alt="A mixed martial arts bout inside the octagon" loading="lazy"></a><span class="cat">Nigeria · 6 December 2026</span><h3><a href="/discover/adesanya-fifth-straight-defeat-kopylov/">Kopylov hands Adesanya fifth straight loss in Riyadh</a></h3><p>Roman Kopylov beat former UFC middleweight champion Israel Adesanya by unanimous decision in Riyadh, handing him a fifth straight defeat.</p><a href="/discover/adesanya-fifth-straight-defeat-kopylov/">Read →</a></article>
 </div>
 <div class="section-head"><h2><span class="eyebrow">World</span><br>World</h2><a href="/discover/?cat=World">More world →</a></div>
 <div class="cards">
-<article class="card" data-cat="World"><a href="/discover/five-killed-sarov-nuclear-research-centre-blast/"><img class="thumb" src="/assets/news/thumbs/five-killed-sarov-nuclear-research-centre-blast.jpg" alt="An industrial research facility in Russia" loading="lazy"></a><span class="cat">World · 5 December 2026</span><h3><a href="/discover/five-killed-sarov-nuclear-research-centre-blast/">Five killed in blast at Russia’s Sarov nuclear weapons research centre</a></h3><p>Five staff members were killed in a serious incident at Russia’s Sarov nuclear weapons research centre, with officials saying no fissile material was present and radiation levels remained normal.</p><a href="/discover/five-killed-sarov-nuclear-research-centre-blast/">Read →</a></article>
-<article class="card" data-cat="World"><a href="/discover/at-least-62-killed-indonesia-papua-riots/"><img class="thumb" src="/assets/news/thumbs/at-least-62-killed-indonesia-papua-riots.jpg" alt="Papua, Indonesia" loading="lazy"></a><span class="cat">World · 5 December 2026</span><h3><a href="/discover/at-least-62-killed-indonesia-papua-riots/">At least 62 killed in Indonesia’s Papua riots, police say</a></h3><p>At least 62 people have been killed and 69 injured in riots across Indonesia’s Papua region since Tuesday, with more than 11,000 residents evacuated.</p><a href="/discover/at-least-62-killed-indonesia-papua-riots/">Read →</a></article>
-<article class="card" data-cat="World"><a href="/discover/us-f-16-down-strait-of-hormuz-pilot-rescued/"><img class="thumb" src="/assets/news/thumbs/us-f-16-down-strait-of-hormuz-pilot-rescued.jpg" alt="A US F-16 fighter jet in flight" loading="lazy"></a><span class="cat">World · 5 December 2026</span><h3><a href="/discover/us-f-16-down-strait-of-hormuz-pilot-rescued/">US F-16 goes down near Strait of Hormuz; pilot rescued by drone boat</a></h3><p>A US F-16 fighter jet went down near the Strait of Hormuz on Friday and the pilot was rescued by an American drone boat, with the cause still under investigation.</p><a href="/discover/us-f-16-down-strait-of-hormuz-pilot-rescued/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/"><img class="thumb" src="/assets/news/thumbs/israel-kills-hamas-military-chief-gaza-strike.jpg" alt="Buildings in Gaza City" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/">Israel says it killed Hamas military chief in Gaza strike as ceasefire frays</a></h3><p>Israel says it killed Nafez Sbeih, head of Hamas’ military wing, in a Gaza City strike that killed six, as the year-old ceasefire comes under strain.</p><a href="/discover/israel-kills-hamas-military-chief-gaza-strike/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/"><img class="thumb" src="/assets/news/thumbs/zaporizhzhia-ninth-ceasefire-power-restored.jpg" alt="A nuclear power plant" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/">Ninth local ceasefire takes effect at Zaporizhzhia nuclear plant as repairs restore power</a></h3><p>A ninth IAEA-brokered ceasefire has taken effect at Europe’s largest nuclear plant, allowing repairs that restored power after an 11-day blackout.</p><a href="/discover/zaporizhzhia-ninth-ceasefire-power-restored/">Read →</a></article>
+<article class="card" data-cat="World"><a href="/discover/uk-eu-youth-experience-scheme-details/"><img class="thumb" src="/assets/news/thumbs/uk-eu-youth-experience-scheme-details.jpg" alt="The London skyline" loading="lazy"></a><span class="cat">World · 6 December 2026</span><h3><a href="/discover/uk-eu-youth-experience-scheme-details/">UK sets out youth mobility scheme with EU: 100,000 visas a year from 2030</a></h3><p>Britain has published details of its Youth Experience Scheme with the EU: 100,000 visas a year each way for 18 to 31-year-olds, from January 2030.</p><a href="/discover/uk-eu-youth-experience-scheme-details/">Read →</a></article>
 </div>
 <div class="section-head"><h2><span class="eyebrow">Politics</span><br>Politics</h2><a href="/discover/?cat=Politics">More politics →</a></div>
 <div class="cards">
-<article class="card" data-cat="Politics"><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/"><img class="thumb" src="/assets/news/thumbs/obasanjo-letter-backlash-apc-adc-reject-intervention.jpg" alt="Former President Olusegun Obasanjo" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Obasanjo’s letter draws fire: APC and ADC reject his call for Tinubu and Atiku to quit</a></h3><p>Former President Olusegun Obasanjo’s open letter endorsing the Obi-Kwankwaso ticket and asking Tinubu and Atiku to quit the 2027 race has drawn sharp rejection from the APC and the ADC.</p><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Read →</a></article>
-<article class="card" data-cat="Politics"><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/"><img class="thumb" src="/assets/news/thumbs/no-hungry-man-will-vote-apc-2027-edo-adc.jpg" alt="Benin City, Edo State" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">“No hungry man will vote APC in 2027” — Edo ADC</a></h3><p>The Edo State chapter of the ADC has dismissed Governor Monday Okpebholo’s pledge to deliver 2.5 million votes for President Bola Tinubu in the 2027 election.</p><a href="/discover/no-hungry-man-will-vote-apc-2027-edo-adc/">Read →</a></article>
-<article class="card" data-cat="Politics"><a href="/discover/atiku-10bn-economic-fund-abeokuta/"><img class="thumb" src="/assets/news/thumbs/atiku-10bn-economic-fund-abeokuta.jpg" alt="Atiku Abubakar at a campaign rally" loading="lazy"></a><span class="cat">Politics · 5 December 2026</span><h3><a href="/discover/atiku-10bn-economic-fund-abeokuta/">Atiku woos Ogun voters with $10bn economic fund</a></h3><p>ADC presidential candidate Atiku Abubakar has unveiled a proposed US$10bn Revolving Economic Stimulus Fund to finance agriculture, manufacturing and small businesses if elected in 2027.</p><a href="/discover/atiku-10bn-economic-fund-abeokuta/">Read →</a></article>
+<article class="card" data-cat="Politics"><a href="/discover/adeleke-rejects-tinubu-apc-overtures/"><img class="thumb" src="/assets/news/thumbs/adeleke-rejects-tinubu-apc-overtures.jpg" alt="Osogbo, the capital of Osun State" loading="lazy"></a><span class="cat">Politics · 6 December 2026</span><h3><a href="/discover/adeleke-rejects-tinubu-apc-overtures/">Adeleke rejects Tinubu’s overtures to join APC</a></h3><p>Osun Governor Ademola Adeleke has reportedly turned down President Tinubu’s efforts to bring him into the APC, pledging support from his own party.</p><a href="/discover/adeleke-rejects-tinubu-apc-overtures/">Read →</a></article>
+<article class="card" data-cat="Politics"><a href="/discover/shettima-opposition-post-election-chaos-plot/"><img class="thumb" src="/assets/news/thumbs/shettima-opposition-post-election-chaos-plot.jpg" alt="A political rally crowd in Nigeria" loading="lazy"></a><span class="cat">Politics · 6 December 2026</span><h3><a href="/discover/shettima-opposition-post-election-chaos-plot/">Shettima alleges opposition plot to foment chaos after 2027 defeat</a></h3><p>Shettima has accused politicians of plotting chaos if they lose the 2027 elections, and said Nigerians will not elect a divisive candidate.</p><a href="/discover/shettima-opposition-post-election-chaos-plot/">Read →</a></article>
+<article class="card" data-cat="Politics"><a href="/discover/us-lawmaker-riley-moore-questions-tinubu-troops-plateau/"><img class="thumb" src="/assets/news/thumbs/us-lawmaker-riley-moore-questions-tinubu-troops-plateau.jpg" alt="The United States Capitol in Washington, D.C." loading="lazy"></a><span class="cat">Politics · 6 December 2026</span><h3><a href="/discover/us-lawmaker-riley-moore-questions-tinubu-troops-plateau/">US lawmaker questions Tinubu over promised troops after Plateau killings</a></h3><p>US Congressman Riley Moore has asked where the troops promised to protect Middle Belt communities are, and says Nigeria&#x27;s CPC designation must stay.</p><a href="/discover/us-lawmaker-riley-moore-questions-tinubu-troops-plateau/">Read →</a></article>
 </div>
 <div class="section-head"><h2><span class="eyebrow">Business</span><br>Business</h2><a href="/discover/?cat=Business">More business →</a></div>
 <div class="cards">
-<article class="card" data-cat="Business"><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/"><img class="thumb" src="/assets/news/thumbs/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries.jpg" alt="An oil refinery plant" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">NNPC, Chinese firms sign deal to revive Warri, Port Harcourt refineries</a></h3><p>NNPC has signed a fresh agreement with a Chinese-backed consortium to advance plans to rehabilitate and commercially restart the Warri and Port Harcourt refineries.</p><a href="/discover/nnpc-chinese-consortium-revive-warri-port-harcourt-refineries/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/"><img class="thumb" src="/assets/news/thumbs/nestle-n153bn-milo-golden-morn-ogun-factory.jpg" alt="A food production facility" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Nestlé invests over ₦153bn in Nigeria, inaugurates new MILO and Golden Morn facilities</a></h3><p>Nestlé Nigeria has inaugurated new MILO and Golden Morn production facilities and a distribution centre at its Flowergate Factory in Ogun State, following an investment of over ₦153 billion.</p><a href="/discover/nestle-n153bn-milo-golden-morn-ogun-factory/">Read →</a></article>
-<article class="card" data-cat="Business"><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/"><img class="thumb" src="/assets/news/thumbs/dangote-group-targets-egypt-third-mega-refinery.jpg" alt="The Dangote Refinery in Lagos" loading="lazy"></a><span class="cat">Business · 5 December 2026</span><h3><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/">Dangote Group targets Egypt for third mega-refinery — Report</a></h3><p>Dangote Group has opened preliminary talks with the Egyptian government to build a 700,000-barrels-per-day refinery and petrochemicals complex, which would be its third major refinery.</p><a href="/discover/dangote-group-targets-egypt-third-mega-refinery/">Read →</a></article>
+<article class="card" data-cat="Business"><a href="/discover/petrol-depots-hike-prices-crude-96/"><img class="thumb" src="/assets/news/thumbs/petrol-depots-hike-prices-crude-96.jpg" alt="A petrol filling station in Nigeria" loading="lazy"></a><span class="cat">Business · 6 December 2026</span><h3><a href="/discover/petrol-depots-hike-prices-crude-96/">Depots hike petrol prices as crude tops $96</a></h3><p>Petrol prices rose by up to N50 a litre at Lagos depots even as Brent crude eased to $90, leaving motorists paying up to N1,230 at the pump.</p><a href="/discover/petrol-depots-hike-prices-crude-96/">Read →</a></article>
+<article class="card" data-cat="Business"><a href="/discover/cash-outside-banks-n5-12tn-october/"><img class="thumb" src="/assets/news/thumbs/cash-outside-banks-n5-12tn-october.jpg" alt="Nigerian naira banknotes" loading="lazy"></a><span class="cat">Business · 6 December 2026</span><h3><a href="/discover/cash-outside-banks-n5-12tn-october/">Cash outside banks surges by N475bn ahead of 2027 polls</a></h3><p>Cash held outside Nigeria’s banks rose to N5.12 trillion in October, its highest since May, as election-season demand pushed money out of the system.</p><a href="/discover/cash-outside-banks-n5-12tn-october/">Read →</a></article>
+<article class="card" data-cat="Business"><a href="/discover/naira-steady-n1385-official-street-n1470/"><img class="thumb" src="/assets/news/thumbs/naira-steady-n1385-official-street-n1470.jpg" alt="Nigerian naira banknotes" loading="lazy"></a><span class="cat">Business · 6 December 2026</span><h3><a href="/discover/naira-steady-n1385-official-street-n1470/">Naira steady at N1,385 official as street rate holds N1,460–N1,470</a></h3><p>The naira held broadly steady this weekend, with the official rate at N1,385.07 and street dealers in Lagos quoting N1,460 to N1,470.</p><a href="/discover/naira-steady-n1385-official-street-n1470/">Read →</a></article>
 </div>
 <div class="section-head"><h2><span class="eyebrow">Schools</span><br>Schools</h2><a href="/discover/?cat=Schools">More schools →</a></div>
 <div class="cards">
-<article class="card" data-cat="Schools"><a href="/discover/jamb-2027-utme-registration-dates-fees/"><img class="thumb" src="/assets/news/thumbs/jamb-2027-utme-registration-dates-fees.jpg" alt="Candidates at a computer-based test centre" loading="lazy"></a><span class="cat">Schools · 5 December 2026</span><h3><a href="/discover/jamb-2027-utme-registration-dates-fees/">JAMB 2027 UTME: ePIN sales begin 3 December, registration opens 7 December</a></h3><p>JAMB has opened sales of application documents for the 2027 UTME, with registration at CBT centres running from 7 December 2026 and a new home pre-registration option to cut queues.</p><a href="/discover/jamb-2027-utme-registration-dates-fees/">Read →</a></article>
-<article class="card" data-cat="Schools"><a href="/discover/asuu-14-day-ultimatum-fg-fresh-strike/"><img class="thumb" src="/assets/news/thumbs/asuu-14-day-ultimatum-fg-fresh-strike.jpg" alt="A university lecture hall in Nigeria" loading="lazy"></a><span class="cat">Schools · 5 December 2026</span><h3><a href="/discover/asuu-14-day-ultimatum-fg-fresh-strike/">ASUU gives Federal Government 14-day ultimatum, threatens fresh nationwide strike</a></h3><p>ASUU has given the Federal Government 14 days to pay three-and-a-half months of withheld salaries and implement the 2025 agreement, or face another nationwide university strike.</p><a href="/discover/asuu-14-day-ultimatum-fg-fresh-strike/">Read →</a></article>
-<article class="card" data-cat="Schools"><a href="/discover/nelfund-extends-student-loan-deadline-january-2027/"><img class="thumb" src="/assets/news/thumbs/nelfund-extends-student-loan-deadline-january-2027.jpg" alt="Nigerian university students on campus" loading="lazy"></a><span class="cat">Schools · 5 December 2026</span><h3><a href="/discover/nelfund-extends-student-loan-deadline-january-2027/">NELFUND extends 2026/2027 student loan deadline to 31 January 2027</a></h3><p>NELFUND has extended its 2026/2027 student loan application deadline from 1 December 2026 to 31 January 2027, after disbursing about ₦400 billion to roughly 1.8 million students.</p><a href="/discover/nelfund-extends-student-loan-deadline-january-2027/">Read →</a></article>
+<article class="card" data-cat="Schools"><a href="/discover/borno-schoolchildren-200-days-captivity/"><img class="thumb" src="/assets/news/thumbs/borno-schoolchildren-200-days-captivity.jpg" alt="A school classroom in Nigeria" loading="lazy"></a><span class="cat">Schools · 6 December 2026</span><h3><a href="/discover/borno-schoolchildren-200-days-captivity/">200 days on, 78 Borno schoolchildren still held as parents plead for rescue</a></h3><p>200 days on, 78 schoolchildren taken from schools are still held. Their parents have pleaded in Abuja; the President has promised rescue.</p><a href="/discover/borno-schoolchildren-200-days-captivity/">Read →</a></article>
+<article class="card" data-cat="Schools"><a href="/discover/trcn-licensed-teachers-deadline-december-11/"><img class="thumb" src="/assets/news/thumbs/trcn-licensed-teachers-deadline-december-11.jpg" alt="A teacher in a classroom in Nigeria" loading="lazy"></a><span class="cat">Schools · 6 December 2026</span><h3><a href="/discover/trcn-licensed-teachers-deadline-december-11/">Schools face December 11 deadline to license 75% of teachers or lose exam centre status</a></h3><p>Schools have until 11 December to ensure at least 75% of their teachers are TRCN-licensed, or lose their status as approved exam centres.</p><a href="/discover/trcn-licensed-teachers-deadline-december-11/">Read →</a></article>
+<article class="card" data-cat="Schools"><a href="/discover/nysc-corps-member-drowns-bayelsa-river/"><img class="thumb" src="/assets/news/thumbs/nysc-corps-member-drowns-bayelsa-river.jpg" alt="A riverine community in the Niger Delta" loading="lazy"></a><span class="cat">Schools · 6 December 2026</span><h3><a href="/discover/nysc-corps-member-drowns-bayelsa-river/">NYSC member drowns in Bayelsa river after football match</a></h3><p>An NYSC member has drowned in a river at Ondewari in Bayelsa State after a football match, raising questions about safety in riverine postings.</p><a href="/discover/nysc-corps-member-drowns-bayelsa-river/">Read →</a></article>
 </div>
 <div class="section-head"><h2><span class="eyebrow">Scholarships</span><br>Scholarships</h2><a href="/discover/?cat=Scholarships">More scholarships →</a></div>
 <div class="cards">
-<article class="card" data-cat="Scholarships"><a href="/discover/commonwealth-shared-scholarships-2027/"><img class="thumb" src="/assets/news/thumbs/commonwealth-shared-scholarships-2027.jpg" alt="Graduation caps at a university ceremony" loading="lazy"></a><span class="cat">Scholarships · 5 December 2026</span><h3><a href="/discover/commonwealth-shared-scholarships-2027/">Commonwealth Shared Scholarships 2027: fully funded UK master’s, closes 8 December</a></h3><p>The Commonwealth Shared Scholarships are open now for Nigerians to study a one-year master’s in the UK, covering full tuition, flights and a £1,712 monthly stipend — but applications close on 8 December 2026.</p><a href="/discover/commonwealth-shared-scholarships-2027/">Read →</a></article>
-<article class="card" data-cat="Scholarships"><a href="/discover/nlng-undergraduate-scholarship-2026/"><img class="thumb" src="/assets/news/thumbs/nlng-undergraduate-scholarship-2026.jpg" alt="University students in Nigeria" loading="lazy"></a><span class="cat">Scholarships · 5 December 2026</span><h3><a href="/discover/nlng-undergraduate-scholarship-2026/">NLNG Undergraduate Scholarship 2026/2027: applications close 31 December</a></h3><p>Nigeria LNG Limited has opened its 2026 Undergraduate Scholarship Scheme for first-year students at federal and state universities, with applications closing on 31 December 2026.</p><a href="/discover/nlng-undergraduate-scholarship-2026/">Read →</a></article>
-<article class="card" data-cat="Scholarships"><a href="/discover/mastercard-foundation-sciences-po-2027/"><img class="thumb" src="/assets/news/thumbs/mastercard-foundation-sciences-po-2027.jpg" alt="Sciences Po in Paris" loading="lazy"></a><span class="cat">Scholarships · 5 December 2026</span><h3><a href="/discover/mastercard-foundation-sciences-po-2027/">Mastercard Foundation Scholars at Sciences Po 2027: fully funded Paris master’s, closes 14 December</a></h3><p>Nigerians who graduated from 12 named universities can apply for a fully funded two-year master’s at Sciences Po in Paris under the Mastercard Foundation Scholars Programme, with the final 2027 deadline on 14 December 2026.</p><a href="/discover/mastercard-foundation-sciences-po-2027/">Read →</a></article>
+<article class="card" data-cat="Scholarships"><a href="/discover/stipendium-hungaricum-2027-28/"><img class="thumb" src="/assets/news/thumbs/stipendium-hungaricum-2027-28.jpg" alt="Budapest, the capital of Hungary" loading="lazy"></a><span class="cat">Scholarships · 6 December 2026</span><h3><a href="/discover/stipendium-hungaricum-2027-28/">Stipendium Hungaricum 2027-28 opens: fully funded study in Hungary, deadline 15 January</a></h3><p>Hungary’s Stipendium Hungaricum scholarship is open for 2027-28: full tuition, a monthly stipend and housing support. Deadline: 15 January 2027.</p><a href="/discover/stipendium-hungaricum-2027-28/">Read →</a></article>
+<article class="card" data-cat="Scholarships"><a href="/discover/gates-cambridge-scholarship-2027/"><img class="thumb" src="/assets/news/thumbs/gates-cambridge-scholarship-2027.jpg" alt="The University of Cambridge" loading="lazy"></a><span class="cat">Scholarships · 6 December 2026</span><h3><a href="/discover/gates-cambridge-scholarship-2027/">Gates Cambridge Scholarship 2027: full funding at Cambridge, deadline days away</a></h3><p>The Gates Cambridge Scholarship is open for 2027 entry, paying fees and living costs, with deadlines on 8 December or 6 January by course.</p><a href="/discover/gates-cambridge-scholarship-2027/">Read →</a></article>
+<article class="card" data-cat="Scholarships"><a href="/discover/clarendon-scholarship-oxford-2027-28/"><img class="thumb" src="/assets/news/thumbs/clarendon-scholarship-oxford-2027-28.jpg" alt="The University of Oxford" loading="lazy"></a><span class="cat">Scholarships · 6 December 2026</span><h3><a href="/discover/clarendon-scholarship-oxford-2027-28/">Clarendon Scholarship 2027-28: Oxford’s fully funded award, no separate form</a></h3><p>Oxford&#x27;s Clarendon Fund awards over 200 fully funded scholarships a year for master&#x27;s and DPhil study — apply by your course deadline.</p><a href="/discover/clarendon-scholarship-oxford-2027-28/">Read →</a></article>
 </div>
 
 <div class="section-head"><h2><span class="eyebrow">Elections 2027</span><br>The road to 16 January</h2><a href="/elections/">Elections hub →</a></div>
@@ -415,12 +569,14 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 
 
 
+
 <div class="section-head"><h2><span class="eyebrow">Documentaries</span><br>The documentary shelf</h2><a href="/discover/?cat=Documentaries">All documentaries →</a></div>
 <p class="lede">Full-length investigations into the real events that explain Nigeria and the world — each with its own page on the site.</p>
 <div class="shelf">
 <a href="/documentary/inec-2027/"><b>The INEC Documentary</b><span>2023–2027 · The 2023 verdict and the 2027 investigation</span></a>
-<a href="/documentary/biafra-war/"><b>The Biafra War</b><span>1967–1970 · The blockade, the starvation, the disputed toll</span></a>
+<a href="/documentary/fort-hood-shooting/"><b>The Fort Hood Shooting and the Firing Squad</b><span>2009–2026 · The shooting, the trial, the firing squad</span></a>
 <a href="/documentary/zaria-shiite-massacre/"><b>The Zaria Shiite Massacre</b><span>2015 · The army crackdown, the disputed toll, the mass graves</span></a>
+<a href="/documentary/biafra-war/"><b>The Biafra War</b><span>1967–1970 · The blockade, the starvation, the disputed toll</span></a>
 <a href="/documentary/christian-genocide-in-nigeria/"><b>The Killings of Christians in Nigeria</b><span>2009–2026 · The claim, the figures, the dispute</span></a>
 <a href="/documentary/nnamdi-kanu/"><b>Nnamdi Kanu</b><span>2015–2026 · The IPOB leader</span></a>
 <a href="/documentary/deborah-samuel/"><b>Deborah Samuel</b><span>2022 · The Sokoto killing</span></a>
@@ -511,4 +667,29 @@ document.querySelectorAll('.carousel').forEach(function(c){setup(c.id);});
    slow, or returns nothing, the built-in logo and name above stay. */
 (function(){try{var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);fetch('https://scrutiny-api.ozoemenapaschal09.workers.dev/api/settings',{signal:c.signal}).then(function(r){clearTimeout(t);return r.ok?r.json():null;}).then(function(d){var s=d&&d.settings;if(!s)return;if(typeof s.logo_url==='string'&&s.logo_url){document.querySelectorAll('img[data-brand-mark]').forEach(function(im){im.src=s.logo_url;});var fv=document.querySelector('link[rel~="icon"]');if(fv)fv.href=s.logo_url;}if(typeof s.site_name==='string'&&s.site_name){document.querySelectorAll('[data-brand-name]').forEach(function(el){el.textContent=s.site_name;});}}).catch(function(){});}catch(e){}})();
 </script>
+
+<script>
+/* Hero slider: featured documentaries. Auto-advance ~7s, pause on hover/touch, arrows + dots, swipe via native scroll. */
+(function(){
+var s=document.getElementById('heroSlider');if(!s)return;
+var t=s.querySelector('.hero-track');if(!t)return;
+var n=t.children.length;if(!n)return;
+var dotsBox=s.querySelector('.hero-dots');var dots=[];
+function cur(){return Math.min(n-1,Math.round(t.scrollLeft/Math.max(1,t.clientWidth)));}
+function paint(){dots.forEach(function(d,i){d.classList.toggle('on',i===cur());});}
+function go(i){var j=((i%n)+n)%n;t.scrollTo({left:j*t.clientWidth,behavior:'smooth'});}
+var timer=null;
+function start(){stop();timer=setInterval(function(){go(cur()+1);},7000);}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+if(dotsBox){for(var k=0;k<n;k++){var d=document.createElement('button');d.type='button';d.className='hero-dot'+(k===0?' on':'');d.setAttribute('aria-label','Go to documentary '+(k+1));(function(k){d.onclick=function(){stop();go(k);start();};})(k);dotsBox.appendChild(d);dots.push(d);}}
+var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(paint,120);},{passive:true});
+s.addEventListener('mouseenter',stop);s.addEventListener('mouseleave',start);
+s.addEventListener('touchstart',stop,{passive:true});s.addEventListener('touchend',start,{passive:true});
+var prev=s.querySelector('.hero-prev'),next=s.querySelector('.hero-next');
+if(prev)prev.onclick=function(){stop();go(cur()-1);start();};
+if(next)next.onclick=function(){stop();go(cur()+1);start();};
+start();
+})();
+</script>
+
 </body></html>
