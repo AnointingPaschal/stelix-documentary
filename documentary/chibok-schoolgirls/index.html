@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2283,7 +2289,7 @@ body.float-btns{padding-bottom:140px}
 <div class="panel"><h3>The negotiator&rsquo;s lesson</h3><p>Force did not bring the girls home. Surveillance aircraft did not find them. The army did not rescue them in a raid. What brought them home, in the largest numbers, was negotiation: a teacher who was trusted by both sides, a Swiss government willing to mediate, and a Red Cross willing to carry the messages. It is a lesson the Nigerian government has not always remembered, in Chibok or in the abductions that followed.</p></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> National Geographic, March 2020; Thomson Reuters Foundation, 12 April 2019; Premium Times, &ldquo;Chibok Girls: 10 years after abduction&rdquo;; The Punch, &ldquo;Rescue remaining kidnapped Chibok girls, CAN begs FG&rdquo;.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img5.jpg" alt="US Senator Mazie Hirono holding a Bring Back Our Girls sign" loading="lazy"><figcaption><span class="ev-cap">US Senator Mazie Hirono holding a #BringBackOurGirls sign.</span> <span class="ev-credit">Photo: United States Senate - The Office of Mazie Hirono / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img5.jpg" alt="US Senator Mazie Hirono holding a Bring Back Our Girls sign" loading="lazy"><figcaption><span class="ev-cap">US Senator Mazie Hirono holding a #BringBackOurGirls sign — a campaign reaction in Washington, not a photograph of the abduction.</span> <span class="ev-credit">Photo: United States Senate - The Office of Mazie Hirono / Wikimedia Commons</span></figcaption></figure>
 <section id="legacy" style="--a:#0B6B3A;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 8 &middot; Legacy</div>
@@ -2598,10 +2604,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
