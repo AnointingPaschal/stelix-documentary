@@ -164,12 +164,71 @@ footer a{margin-right:10px}
 .shelf a b{display:block;font-size:1.02rem;line-height:1.3}
 .shelf a span{font-size:.88rem;color:var(--muted)}
 @media(max-width:760px){.doc-hero img{height:210px}.feature-panel{grid-template-columns:1fr}.feature-panel img{min-height:0;max-height:220px}.car-card{flex-basis:262px}.shelf{grid-template-columns:1fr}}
+
+/* DESKTOP-LAYOUT v1 — wide-screen layout. Mobile rules untouched. */
+.nx-desk{display:none}
+@media(min-width:1024px){
+.wrap{max-width:1240px;padding:0 28px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+footer .wrap .muted{flex-basis:100%;margin-top:4px}
+footer a{margin-right:0}
+}
+@media(min-width:1280px){
+.wrap{max-width:1340px}
+.nx-bar{height:64px;gap:14px}
+.nx-logo img{height:36px}
+.nx-burger{display:none}
+.nx-spacer{display:none}
+.nx-desk{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;white-space:nowrap;overflow:hidden}
+.nx-desk a{font-family:"Roboto Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:10px 11px}
+.nx-desk a:hover{color:var(--green)}
+.nx-desk a.on{color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+.nx-cats{display:none}
+.nx-search-btn{width:42px;height:42px}
+}
+@media(min-width:1440px){.wrap{max-width:1400px}}
+/* /DESKTOP-LAYOUT v1 */
+
+/* DESKTOP-HOME v1 — homepage wide-screen layout. */
+@media(min-width:1024px){
+.doc-hero{display:grid;grid-template-columns:1fr 1fr}
+.doc-hero>a{display:block;min-height:460px}
+.doc-hero img{height:100%;min-height:460px;border-bottom:0;border-right:2px solid var(--ink)}
+.doc-hero-body{padding:32px 34px;display:flex;flex-direction:column;justify-content:center}
+.doc-hero h2{font-size:clamp(2rem,3vw,2.7rem)}
+.car-card{flex:0 0 calc((100% - 42px)/4)}
+.feature-panel img{min-height:320px}
+.feature-panel .fp-body{padding:32px 34px}
+.shelf{grid-template-columns:repeat(3,1fr)}
+h2{font-size:1.6rem}
+.news-rail-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+.news-rail{position:sticky;top:88px}
+.news-rail .section-head:first-child{margin-top:0}
+.news-main .cards{grid-template-columns:repeat(2,1fr)}
+.rail-panel{background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;margin:22px 0}
+.rail-panel h3{margin:0 0 10px;font-size:1.15rem}
+.rail-panel p{margin:0 0 10px;font-size:.98rem;line-height:1.55}
+.rail-docs{list-style:none;margin:0;padding:0}
+.rail-docs li{border-top:1px solid var(--line);padding:10px 0}
+.rail-docs li:first-child{border-top:0;padding-top:2px}
+.rail-docs a{color:var(--ink);text-decoration:none;display:block}
+.rail-docs a:hover{color:var(--green)}
+.rail-docs b{display:block;font-size:1rem;line-height:1.3}
+.rail-docs span{font-size:.85rem;color:var(--muted)}
+.rail-count .cd-big{font-size:2rem;font-weight:900;color:var(--red);line-height:1}
+}
+@media(min-width:1440px){
+.news-main .cards{grid-template-columns:repeat(3,1fr)}
+.doc-hero h2{font-size:2.7rem}
+}
+/* /DESKTOP-HOME v1 */
 </style>
 </head><body>
 <header class="nx-top">
   <div class="wrap nx-bar">
     <button class="nx-burger" type="button" aria-label="Open menu" aria-expanded="false" onclick="nxToggleMenu(this)">&#9776;</button>
     <a class="nx-logo" href="/" aria-label="Stelix — home"><img data-brand-mark src="/assets/logo-mark.svg" alt="STELIX" height="30"><span data-brand-name>STELIX</span></a>
+<nav class="nx-desk" aria-label="Sections"><a href="/" class="on" data-cat="All">Home</a><a href="/discover/?cat=Nigeria" data-cat="Nigeria">News</a><a href="/discover/?cat=Politics" data-cat="Politics">Politics</a><a href="/discover/?cat=Elections" data-cat="Elections">Elections 2027</a><a href="/discover/?cat=World" data-cat="World">World</a><a href="/discover/?cat=Business" data-cat="Business">Business</a><a href="/discover/?cat=Schools" data-cat="Schools">Schools</a><a href="/discover/?cat=Scholarships" data-cat="Scholarships">Scholarships</a><a href="/discover/" data-cat="All">Discoveries</a><a href="/documentary/inec-2027/">Documentary</a></nav>
     <span class="nx-spacer"></span>
     <button class="nx-search-btn" type="button" aria-label="Search" onclick="nxToggleSearch()">&#8981;</button>
   </div>
@@ -187,7 +246,7 @@ q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var lis
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
 })();
 (function(){ /* category strip filters the feed on pages that have one */
-document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){var list=document.getElementById('postList');if(!list)return;e.preventDefault();var cat=a.getAttribute('data-cat');var show=function(el){var c=el.getAttribute('data-cat');el.style.display=(cat==='All'||!c||c===cat)?'':'none';};list.querySelectorAll('article.card').forEach(show);document.querySelectorAll('#leadBlock,article.mini').forEach(show);document.querySelectorAll('.nx-cats a').forEach(function(x){x.classList.toggle('on',x===a);});var chips=document.getElementById('chips');if(chips){chips.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',ch.getAttribute('data-f')===cat);});}});});
+document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){var list=document.getElementById('postList');if(!list)return;e.preventDefault();var cat=a.getAttribute('data-cat');var show=function(el){var c=el.getAttribute('data-cat');el.style.display=(cat==='All'||!c||c===cat)?'':'none';};list.querySelectorAll('article.card').forEach(show);document.querySelectorAll('#leadBlock,article.mini').forEach(show);document.querySelectorAll('.nx-cats a,.nx-desk a').forEach(function(x){x.classList.toggle('on',x===a);});var chips=document.getElementById('chips');if(chips){chips.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',ch.getAttribute('data-f')===cat);});}});});
 })();
 </script>
 <main class="wrap">
@@ -256,6 +315,8 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 </div>
 </article>
 
+<div class="news-rail-grid">
+<div class="news-main">
 <div class="section-head"><h2><span class="eyebrow">Latest news</span><br>From the news desk</h2><a href="/discover/">All news →</a></div>
 <p class="lede">Nigeria and the world, as it happens — politics, business, elections, schools and scholarships, published as they are verified, with sources attached and contested claims labelled as claims.</p>
 <div class="chips"><a class="chip" href="/discover/?cat=All">All</a><a class="chip" href="/discover/?cat=Nigeria">Nigeria</a><a class="chip" href="/discover/?cat=World">World</a><a class="chip" href="/discover/?cat=Politics">Politics</a><a class="chip" href="/discover/?cat=Business">Business</a><a class="chip" href="/discover/?cat=Elections">Elections</a><a class="chip" href="/discover/?cat=Schools">Schools</a><a class="chip" href="/discover/?cat=Scholarships">Scholarships</a><a class="chip" href="/discover/?cat=Investigations">Investigations</a><a class="chip" href="/discover/?cat=Documentaries">Documentaries</a></div>
@@ -274,11 +335,34 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 <article class="card" data-cat="Nigeria"><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/"><img class="thumb" src="/assets/news/thumbs/sanwo-olu-presents-n4-69tn-lagos-2027-budget.jpg" alt="Lagos State, Nigeria" loading="lazy"></a><span class="cat">Nigeria · 5 December 2026</span><h3><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Sanwo-Olu presents ₦4.69tn Lagos 2027 budget</a></h3><p>Lagos State Governor Babajide Sanwo-Olu has presented a proposed ₦4.69 trillion budget for the 2027 fiscal year to the State House of Assembly, with 53 per cent earmarked for capital projects.</p><a href="/discover/sanwo-olu-presents-n4-69tn-lagos-2027-budget/">Read →</a></article>
 </div>
 <p><a class="btn" href="/discover/">All news →</a></p>
-
+</div>
+<aside class="news-rail" aria-label="Trending and elections">
 <div class="section-head"><h2><span class="eyebrow">Trending now</span><br>What everyone is reading</h2></div>
 <ol class="trend">
 <li><span class="n">1</span><a href="/discover/inec-downloadable-pvcs-bauchi-stolen-cards/">INEC to replace 820 stolen PVCs in Bauchi with downloadable cards</a></li><li><span class="n">2</span><a href="/discover/obasanjo-letter-backlash-apc-adc-reject-intervention/">Obasanjo’s letter draws fire: APC and ADC reject his call for Tinubu and Atiku to quit</a></li><li><span class="n">3</span><a href="/discover/trump-invites-tinubu-g20-summit-miami/">Trump invites Tinubu to G20 summit in Miami</a></li><li><span class="n">4</span><a href="/discover/jamb-2027-utme-registration-dates-fees/">JAMB 2027 UTME: ePIN sales begin 3 December, registration opens 7 December</a></li><li><span class="n">5</span><a href="/discover/dangote-refinery-unveils-10-board-members-full-list/">Dangote Refinery unveils 10 board members: full list</a></li>
 </ol>
+<div class="rail-panel rail-count">
+<h3>Elections 2027</h3>
+<p><b>Presidential &amp; National Assembly</b><br><span class="cd-big js-cd-pres">…</span> days to go · Sat 16 Jan 2027</p>
+<p><b>Governorship &amp; State Assembly</b><br><span class="cd-big js-cd-gov">…</span> days · Sat 6 Feb 2027</p>
+<p><a class="btn gold" href="/elections/">Elections hub →</a></p>
+</div>
+<div class="rail-panel">
+<h3>Documentaries</h3>
+<ul class="rail-docs">
+<li><a href="/documentary/inec-2027/"><b>The INEC Documentary</b><span>2023–2027 · The 2023 verdict</span></a></li>
+<li><a href="/documentary/christian-genocide-in-nigeria/"><b>The Killings of Christians in Nigeria</b><span>2009–2026 · The claim, the figures, the dispute</span></a></li>
+<li><a href="/documentary/nnamdi-kanu/"><b>Nnamdi Kanu</b><span>2015–2026 · The IPOB leader</span></a></li>
+<li><a href="/documentary/endsars-lekki-massacre/"><b>The EndSARS Protests</b><span>2020 · The Lekki Toll Gate shooting</span></a></li>
+<li><a href="/documentary/chibok-schoolgirls/"><b>The Chibok Schoolgirls</b><span>2014–2026 · The abduction and the wait</span></a></li>
+</ul>
+<p><a href="/discover/?cat=Documentaries">All documentaries →</a></p>
+</div>
+</aside>
+</div>
+
+
+
 
 <div class="section-head"><h2><span class="eyebrow">Nigeria</span><br>Nigeria</h2><a href="/discover/?cat=Nigeria">More nigeria →</a></div>
 <div class="cards">
@@ -363,7 +447,7 @@ document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEvent
 </script>
 <script>
 (function(){function days(iso){return Math.max(0,Math.ceil((new Date(iso).getTime()-Date.now())/864e5));}
-function tick(){var a=document.getElementById('cdDaysPres'),b=document.getElementById('cdDaysGov');if(a)a.textContent=days('2027-01-16T08:00:00+01:00');if(b)b.textContent=days('2027-02-06T08:00:00+01:00');}
+function tick(){var a=document.getElementById('cdDaysPres'),b=document.getElementById('cdDaysGov');var dp=days('2027-01-16T08:00:00+01:00'),dg=days('2027-02-06T08:00:00+01:00');if(a)a.textContent=dp;if(b)b.textContent=dg;document.querySelectorAll('.js-cd-pres').forEach(function(e){e.textContent=dp;});document.querySelectorAll('.js-cd-gov').forEach(function(e){e.textContent=dg;});}
 tick();setInterval(tick,60000);})();
 </script>
 <script>
