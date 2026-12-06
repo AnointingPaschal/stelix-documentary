@@ -80,15 +80,15 @@ footer{border-top:2px solid var(--ink);margin-top:40px;padding:22px 0 34px;font-
 @media(max-width:640px){.cd{grid-template-columns:1fr}.cd-num{font-size:1.6rem}.topbar nav{justify-content:flex-start}}
 
 /* DESKTOP-LAYOUT v1 — wide-screen layout. Mobile rules untouched. */
+/* FULL-WIDTH v2 — container caps removed 2026-12-06; content stretches edge to edge. */
 .nx-desk{display:none}
 @media(min-width:1024px){
-.wrap{max-width:1240px;padding:0 28px}
+.wrap{max-width:none;padding:0 20px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
 footer .wrap .muted{flex-basis:100%;margin-top:4px}
 footer a{margin-right:0}
 }
 @media(min-width:1280px){
-.wrap{max-width:1340px}
 .nx-bar{height:64px;gap:14px}
 .nx-logo img{height:36px}
 .nx-burger{display:none}
@@ -100,7 +100,6 @@ footer a{margin-right:0}
 .nx-cats{display:none}
 .nx-search-btn{width:42px;height:42px}
 }
-@media(min-width:1440px){.wrap{max-width:1400px}}
 /* /DESKTOP-LAYOUT v1 */
 </style></head>
 <body>
