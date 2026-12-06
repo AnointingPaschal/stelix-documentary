@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2239,7 +2245,7 @@ body.float-btns{padding-bottom:140px}
   <div class="def-card"><h3>The incarcerated themselves</h3><p>The 2.3 million people at the peak, and the 1.9 million still held, are not a statistic. They are the people who work the prison farms for cents an hour, who are separated from their children, who lose the right to vote, to housing, to work — and who, on release, face more than 40,000 restrictions that make it harder to stay out than to go back. Their names are mostly not in this dossier, because the system does not publish them. Their numbers are.</p></div>
   <div class="src-note"><b>Sources &amp; proof — this chapter</b> Michelle Alexander, The New Jim Crow: Mass Incarceration in the Age of Colorblindness (2010); Bryan Stevenson, Just Mercy (2014); Douglas Blackmon, Slavery by Another Name (2008); Angela Davis, Are Prisons Obsolete? (2003); Dan Baum, Harper’s Magazine, 2016, “Legalize It All”.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/13th-ava-duvernay-img4.jpg" alt="Civil rights marchers on the road from Selma to Montgomery, 1965" loading="lazy"><figcaption><span class="ev-cap">Marchers, some carrying American flags, on the Selma to Montgomery march for voting rights in Alabama, March 1965.</span> <span class="ev-credit">Photo: Peter Pettus / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/13th-ava-duvernay-img4.jpg" alt="Armed state police retaking Attica prison after the 1971 uprising, prisoners on the ground" loading="lazy"><figcaption><span class="ev-cap">State police in riot gear retake the yard at Attica Correctional Facility, New York, in September 1971, after a four-day uprising by prisoners that left 43 people dead — the bloodiest prison revolt in American history.</span> <span class="ev-credit">Photo: Unknown author / Wikimedia Commons</span></figcaption></figure>
 <section id="turning" style="--a:#0B6B3A;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 5 · The turning point</div>
@@ -2298,7 +2304,7 @@ body.float-btns{padding-bottom:140px}
   <div class="callout"><b>The verdict:</b> America built the largest prison system in human history, on a clause in its Constitution, and it is now, slowly and incompletely, trying to take it apart. The numbers have begun to fall. The work is not done — and it will not be done until the clause is gone, the disparity is closed, and the people the system took are given back what was taken from them.</div>
   <div class="src-note"><b>Sources &amp; proof — this chapter</b> University of Miami Law Review, “First Step (Act) in the Right Direction” by Benjamin Longnecker; Congressman Bobby Scott, “The EQUAL Act would finally close the cocaine sentencing disparity”; AltReform, “America’s Mass Incarceration Crisis”; Democracy for America, “No Slavery, No Exceptions” by Tre Graves; The Sentencing Project, “Criminal Justice Facts”.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/13th-ava-duvernay-img5.jpg" alt="San Quentin State Prison in California" loading="lazy"><figcaption><span class="ev-cap">San Quentin State Prison in Marin County, California, one of the oldest prisons in the United States.</span> <span class="ev-credit">Photo: Frank Schulenburg / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/13th-ava-duvernay-img5.jpg" alt="President Trump congratulating Alice Johnson at the First Step Act celebration in 2019" loading="lazy"><figcaption><span class="ev-cap">President Donald Trump congratulates Alice Johnson at the White House on 1 April 2019, at the Prison Reform Summit and First Step Act celebration; Johnson&#x27;s life sentence for a non-violent drug offence had been commuted in June 2018.</span> <span class="ev-credit">Photo: The White House from Washington, DC / Wikimedia Commons</span></figcaption></figure>
 <section id="timeline" style="--a:#0B6B3A;--t:#F6F1E6">
   <div class="sec-head">
     <div class="eyebrow">Chapter 9 · Timeline</div>
@@ -2607,10 +2613,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
