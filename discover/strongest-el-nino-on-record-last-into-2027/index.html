@@ -107,49 +107,12 @@ footer a{margin-right:10px}
 .rel-card h3 a{color:var(--ink);text-decoration:none}
 .rel-card h3 a:hover{color:var(--green)}
 .rel-card .meta{padding:2px 14px 0}
-
-/* DESKTOP-LAYOUT v1 — wide-screen layout. Mobile rules untouched. */
-.nx-desk{display:none}
-@media(min-width:1024px){
-.wrap{max-width:1240px;padding:0 28px}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
-footer .wrap .muted{flex-basis:100%;margin-top:4px}
-footer a{margin-right:0}
-}
-@media(min-width:1280px){
-.wrap{max-width:1340px}
-.nx-bar{height:64px;gap:14px}
-.nx-logo img{height:36px}
-.nx-burger{display:none}
-.nx-spacer{display:none}
-.nx-desk{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;white-space:nowrap;overflow:hidden}
-.nx-desk a{font-family:"Roboto Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:10px 11px}
-.nx-desk a:hover{color:var(--green)}
-.nx-desk a.on{color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
-.nx-cats{display:none}
-.nx-search-btn{width:42px;height:42px}
-}
-@media(min-width:1440px){.wrap{max-width:1400px}}
-/* /DESKTOP-LAYOUT v1 */
-
-/* DESKTOP-POST v1 — article column + right rail on wide screens. */
-@media(min-width:1024px){
-main.post-page{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:48px;align-items:start}
-main.post-page>h1,main.post-page>.kicker,main.post-page>.meta,main.post-page>.share,main.post-page>.hero,main.post-page>.post-body,main.post-page>.src,main.post-page>.prevnext,main.post-page>p:last-of-type{grid-column:1;min-width:0}
-main.post-page>.related{grid-column:2;grid-row:1/span 9;margin:0;border-top:0;padding-top:0;position:sticky;top:88px}
-main.post-page>.related .rel-grid{grid-template-columns:1fr}
-main.post-page>.related h2{font-size:1.25rem}
-.post-body{max-width:760px}
-h1{font-size:clamp(2.4rem,4vw,3.2rem)}
-}
-/* /DESKTOP-POST v1 */
 </style>
 </head><body>
 <header class="nx-top">
   <div class="wrap nx-bar">
     <button class="nx-burger" type="button" aria-label="Open menu" aria-expanded="false" onclick="nxToggleMenu(this)">&#9776;</button>
-    <a class="nx-logo" href="/" aria-label="Stelix — home"><img src="/assets/logo.svg" alt="STELIX" height="30"></a>
-    <nav class="nx-desk" aria-label="Sections"><a href="/" data-cat="All">Home</a><a href="/discover/?cat=Nigeria" data-cat="Nigeria">News</a><a href="/discover/?cat=Politics" data-cat="Politics">Politics</a><a href="/discover/?cat=Elections" data-cat="Elections">Elections 2027</a><a href="/discover/?cat=World" data-cat="World">World</a><a href="/discover/?cat=Business" data-cat="Business">Business</a><a href="/discover/?cat=Schools" data-cat="Schools">Schools</a><a href="/discover/?cat=Scholarships" data-cat="Scholarships">Scholarships</a><a href="/discover/" class="on" data-cat="All">Discoveries</a><a href="/documentary/inec-2027/">Documentary</a></nav>
+    <a class="nx-logo" href="/" aria-label="Stelix — home"><img data-brand-mark src="/assets/logo-mark.svg" alt="STELIX" height="30"><span data-brand-name>STELIX</span></a>
     <span class="nx-spacer"></span>
     <button class="nx-search-btn" type="button" aria-label="Search" onclick="nxToggleSearch()">&#8981;</button>
   </div>
@@ -169,10 +132,10 @@ q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var lis
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=q.value.trim();if(!document.getElementById('postList')&&t){location.href='/discover/?q='+encodeURIComponent(t);}}});
 })();
 (function(){ /* category strip filters the feed on pages that have one */
-document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){var list=document.getElementById('postList');if(!list)return;e.preventDefault();var cat=a.getAttribute('data-cat');var show=function(el){var c=el.getAttribute('data-cat');el.style.display=(cat==='All'||!c||c===cat)?'':'none';};list.querySelectorAll('article.card').forEach(show);document.querySelectorAll('#leadBlock,article.mini').forEach(show);document.querySelectorAll('.nx-cats a,.nx-desk a').forEach(function(x){x.classList.toggle('on',x===a);});var chips=document.getElementById('chips');if(chips){chips.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',ch.getAttribute('data-f')===cat);});}});});
+document.querySelectorAll('.nx-cats a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){var list=document.getElementById('postList');if(!list)return;e.preventDefault();var cat=a.getAttribute('data-cat');var show=function(el){var c=el.getAttribute('data-cat');el.style.display=(cat==='All'||!c||c===cat)?'':'none';};list.querySelectorAll('article.card').forEach(show);document.querySelectorAll('#leadBlock,article.mini').forEach(show);document.querySelectorAll('.nx-cats a').forEach(function(x){x.classList.toggle('on',x===a);});var chips=document.getElementById('chips');if(chips){chips.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',ch.getAttribute('data-f')===cat);});}});});
 })();
 </script>
-<main class="wrap post-page">
+<main class="wrap">
 <p class="kicker">News · World</p>
 <h1>Strongest El Niño on record set to last into 2027, UN warns</h1>
 <p class="meta">5 December 2026 · By the Stelix news desk · <a href="/discover/">All news</a></p>
@@ -222,4 +185,11 @@ document.querySelectorAll('.nx-cats a[data-cat],.nx-desk a[data-cat]').forEach(f
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0675213674064dde805fbff8b8ce077d","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>
+/* Site branding from the database (D1 settings via the site API).
+   The header logo and site name are fetched live so the owner can change
+   them from admin at any time. Fails silently: if the service is down,
+   slow, or returns nothing, the built-in logo and name above stay. */
+(function(){try{var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);fetch('https://scrutiny-api.ozoemenapaschal09.workers.dev/api/settings',{signal:c.signal}).then(function(r){clearTimeout(t);return r.ok?r.json():null;}).then(function(d){var s=d&&d.settings;if(!s)return;if(typeof s.logo_url==='string'&&s.logo_url){document.querySelectorAll('img[data-brand-mark]').forEach(function(im){im.src=s.logo_url;});var fv=document.querySelector('link[rel~="icon"]');if(fv)fv.href=s.logo_url;}if(typeof s.site_name==='string'&&s.site_name){document.querySelectorAll('[data-brand-name]').forEach(function(el){el.textContent=s.site_name;});}}).catch(function(){});}catch(e){}})();
+</script>
 </body></html>
