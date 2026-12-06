@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-label="STELIX">
+  <rect x="4" y="4" width="52" height="52" rx="11" fill="#10264C"/>
+  <line x1="16" y1="16" x2="44" y2="44" stroke="#F0B429" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="44" y1="16" x2="16" y2="44" stroke="#F0B429" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="30" cy="30" r="4" fill="#FFFDF8"/>
+</svg>
