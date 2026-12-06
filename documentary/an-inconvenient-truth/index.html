@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2252,8 +2258,8 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Indicator</th><th>What the measurements show</th><th>Source</th></tr><tr><td><strong>Temperature</strong></td><td>About 1.1&deg;C of warming since 1850&ndash;1900; 2024 the warmest year on record.</td><td>IPCC AR6; Copernicus.</td></tr><tr><td><strong>Carbon dioxide</strong></td><td>421 ppm in 2024, up from 280 ppm pre-industrial and 315 ppm in 1958.</td><td>Mauna Loa; NOAA.</td></tr><tr><td><strong>Sea level</strong></td><td>Up 8&ndash;9 inches since 1880; rate now 3.7 mm per year and rising.</td><td>IPCC AR6; NASA.</td></tr><tr><td><strong>Arctic sea ice</strong></td><td>September extent declining about 13% per decade since 1979.</td><td>NASA; IPCC AR6.</td></tr><tr><td><strong>Ocean acidity</strong></td><td>About 30% more acidic since the pre-industrial era.</td><td>IPCC AR6.</td></tr><tr><td><strong>Extreme weather</strong></td><td>Hot extremes and heavy rainfall increasing in most regions; attribution now routine.</td><td>IPCC AR6.</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Intergovernmental Panel on Climate Change, Sixth Assessment Report, 2021&ndash;2023; Copernicus Climate Change Service, on 2024 as the warmest year; National Oceanic and Atmospheric Administration, on sea level and carbon dioxide; NASA, on Arctic sea ice.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/an-inconvenient-truth-img5.jpg" alt="Cracked dry earth during a drought" loading="lazy"><figcaption><span class="ev-cap">Parched, cracked earth during a drought.</span> <span class="ev-credit">Photo: Al Jazeera English / Wikimedia Commons</span></figcaption></figure>
-<figure class="ev-fig"><img src="/assets/news/an-inconvenient-truth-img2.jpg" alt="An iceberg in the Arctic with its underside exposed" loading="lazy"><figcaption><span class="ev-cap">An iceberg in the Arctic, its underside visible through clear polar water.</span> <span class="ev-credit">Photo: AWeith / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/an-inconvenient-truth-img5.jpg" alt="A burnt-out house foundation in Paradise, California, after the 2018 Camp Fire" loading="lazy"><figcaption><span class="ev-cap">The burnt-out foundation of a house in Paradise, California, in July 2019, eight months after the Camp Fire of November 2018 — the deadliest wildfire in the state&#x27;s history, which destroyed most of the town.</span> <span class="ev-credit">Photo: Frank Schulenburg / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/an-inconvenient-truth-img2.jpg" alt="Charles David Keeling and John Chin at the Mauna Loa Observatory in 1997" loading="lazy"><figcaption><span class="ev-cap">Charles David Keeling (left) with John Chin at the Mauna Loa Observatory in Hawaii in 1997, beside the plaque for the Keeling Building; Keeling began the continuous carbon dioxide measurements there in 1958, producing the Keeling Curve shown on the plaque.</span> <span class="ev-credit">Photo: John Miller (NOAA) / Wikimedia Commons</span></figcaption></figure>
 <section id="disputes" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; The evidence and the disputes</div>
@@ -2612,10 +2618,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
