@@ -1393,6 +1393,469 @@ footer a{color:var(--ink);text-decoration-color:#C23A22}
 }
 
 </style>
+<style id="variant-css">/* =====================================================================
+   STELIX DOCUMENTARY — dossier design variants
+   One scoped rule set per variant key. Every rule is scoped under
+   `.variant-<key> section ...` (chapters only — the hero is a <div>,
+   so it is never touched) or `.variant-<key> .ev-fig` (the figure the
+   assembler inserts between sections). NEVER target .hero, .hero-bg,
+   .hero-in, .topbar/header, the hero .stats strip, the TOC drawer or
+   the footer here — the hero stays identical on every page.
+   Shared family: paper #F6F1E6 base, Roboto only, 2px ink borders,
+   hard offset shadows. Each variant must visibly change: chapter h2,
+   eyebrow, odd/even section tints, stat cards, callouts, timeline,
+   tables, and a drop-cap on the overview's first body paragraph.
+   ===================================================================== */
+
+/* ---------- Shared event-figure block (neutral; variants tint it) ---------- */
+.ev-fig{margin:36px 0 10px;background:var(--white);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.ev-fig img{display:block;width:100%;height:auto}
+.ev-fig figcaption{padding:14px 18px 16px;border-top:2px solid var(--ink);font-size:.92rem;line-height:1.6;color:var(--ink2)}
+.ev-fig .ev-cap{font-weight:700;color:var(--ink)}
+.ev-fig .ev-credit{display:block;margin-top:4px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Shared drop-cap skeleton (colour per variant) ---------- */
+.variant-archive section#overview>p:first-of-type::first-letter,
+.variant-june12 section#overview>p:first-of-type::first-letter,
+.variant-afrobeat section#overview>p:first-of-type::first-letter,
+.variant-reel section#overview>p:first-of-type::first-letter,
+.variant-lekki section#overview>p:first-of-type::first-letter,
+.variant-bars section#overview>p:first-of-type::first-letter,
+.variant-terminal section#overview>p:first-of-type::first-letter,
+.variant-feed section#overview>p:first-of-type::first-letter,
+.variant-climate section#overview>p:first-of-type::first-letter,
+.variant-orca section#overview>p:first-of-type::first-letter,
+.variant-lab section#overview>p:first-of-type::first-letter,
+.variant-candle section#overview>p:first-of-type::first-letter,
+.variant-sun section#overview>p:first-of-type::first-letter,
+.variant-sokoto section#overview>p:first-of-type::first-letter,
+.variant-chibok section#overview>p:first-of-type::first-letter,
+.variant-memorial section#overview>p:first-of-type::first-letter{
+  float:left;font-size:3.6em;font-weight:900;line-height:.82;padding:8px 14px 0 0}
+
+/* =====================================================================
+   ARCHIVE — journey-of-an-african-colony
+   Sepia / archival: dark umber ink, aged-paper tints, dashed rules.
+   ===================================================================== */
+.variant-archive{--vx:#3B2F1E;--vx2:#8A6D3B}
+.variant-archive section:nth-of-type(odd)::before{background:#EFE6CF}
+.variant-archive section:nth-of-type(even)::before{background:#E6D9B8}
+.variant-archive section::after{background:var(--vx)}
+.variant-archive section .sec-head h2{letter-spacing:-.02em}
+.variant-archive section .sec-head h2::after{width:120px;height:4px;background:var(--vx);box-shadow:0 9px 0 var(--vx2)}
+.variant-archive section .eyebrow{color:#6B4F1D;letter-spacing:.3em}
+.variant-archive section .eyebrow::before{width:11px;height:11px;flex-basis:11px;background:var(--vx2);transform:rotate(45deg)}
+.variant-archive section .stats{grid-template-columns:repeat(4,1fr);gap:12px}
+.variant-archive section .stat{background:#F7F0DC;border:2px solid var(--vx);box-shadow:4px 4px 0 var(--vx2)}
+.variant-archive section .stat b{color:var(--vx);font-size:1.55rem}
+.variant-archive section .stat span{color:#5C4A28}
+.variant-archive section .callout{background:#F1E4C0;border:2px solid var(--vx);border-left:8px solid var(--vx2)}
+.variant-archive section .callout-red{background:#F3E3CE;border:2px solid var(--vx);border-left:8px solid #9C3B1E}
+.variant-archive section .tl-item{background:#F7F0DC;border:2px solid var(--vx);border-left:5px solid var(--vx2)}
+.variant-archive section .tl-item time{color:#6B4F1D}
+.variant-archive section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-archive section .table-wrap{border:2px solid var(--vx)}
+.variant-archive section .table-wrap th{background:var(--vx);color:#F3EAD3}
+.variant-archive section .table-wrap tbody tr:nth-child(even) td{background:#F3EAD3}
+.variant-archive section#overview>p:first-of-type::first-letter{color:var(--vx);background:#E6D9B8;padding:8px 14px 4px}
+.variant-archive .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   JUNE12 — the-supreme-price
+   Bold Nigerian green/white: ballot-box energy, green chips, red sun dot.
+   ===================================================================== */
+.variant-june12{--vx:#008751;--vx2:#C8102E}
+.variant-june12 section:nth-of-type(odd)::before{background:#E7F2E9}
+.variant-june12 section:nth-of-type(even)::before{background:#FFFDF8}
+.variant-june12 section::after{background:var(--vx)}
+.variant-june12 section .sec-head h2::after{width:96px;height:9px;background:var(--vx)}
+.variant-june12 section .eyebrow{color:#fff;background:var(--vx);padding:5px 12px;letter-spacing:.22em}
+.variant-june12 section .eyebrow::before{display:none}
+.variant-june12 section .stats{grid-template-columns:repeat(4,1fr);gap:16px}
+.variant-june12 section .stat{border:2px solid var(--vx);border-top:7px solid var(--vx);box-shadow:5px 5px 0 var(--vx)}
+.variant-june12 section .stat b{color:var(--vx);font-size:1.8rem}
+.variant-june12 section .callout{background:#E4F2E8;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-june12 section .callout-red{background:#FBE5E1;border:2px solid var(--vx2);border-left:9px solid var(--vx2)}
+.variant-june12 section .tl-item{border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-june12 section .tl-item time{color:var(--vx)}
+.variant-june12 section .tl-item::before{background:var(--vx);border-color:var(--vx);transform:none;border-radius:0}
+.variant-june12 section .table-wrap{border:2px solid var(--vx)}
+.variant-june12 section .table-wrap th{background:var(--vx);color:#fff}
+.variant-june12 section .table-wrap tbody tr:nth-child(even) td{background:#E7F2E9}
+.variant-june12 section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-june12 .ev-fig{box-shadow:6px 6px 0 var(--vx)}
+
+/* =====================================================================
+   AFROBEAT — finding-fela
+   Warm orange/mustard, rhythmic: striped bars, dancing underline.
+   ===================================================================== */
+.variant-afrobeat{--vx:#D96C00;--vx2:#B8860B}
+.variant-afrobeat section:nth-of-type(odd)::before{background:#FDF0DC}
+.variant-afrobeat section:nth-of-type(even)::before{background:#FBE3B8}
+.variant-afrobeat section::after{background:repeating-linear-gradient(90deg,var(--vx) 0 26px,var(--vx2) 26px 52px)}
+.variant-afrobeat section .sec-head h2::after{width:130px;height:7px;background:repeating-linear-gradient(90deg,var(--vx) 0 14px,var(--vx2) 14px 28px)}
+.variant-afrobeat section .eyebrow{color:#9A4D00;letter-spacing:.28em}
+.variant-afrobeat section .eyebrow::before{width:34px;height:7px;background:repeating-linear-gradient(90deg,var(--vx) 0 8px,var(--vx2) 8px 16px)}
+.variant-afrobeat section .stats{grid-template-columns:repeat(2,1fr);gap:14px}
+.variant-afrobeat section .stat{background:#FFF8E6;border:2px solid var(--vx);border-left:8px solid var(--vx2);box-shadow:5px 5px 0 var(--vx)}
+.variant-afrobeat section .stat b{color:var(--vx);font-size:1.9rem}
+.variant-afrobeat section .callout{background:#FDEBCB;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-afrobeat section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-afrobeat section .tl-item{background:#FFF8E6;border:2px solid var(--vx)}
+.variant-afrobeat section .tl-item time{color:var(--vx)}
+.variant-afrobeat section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-afrobeat section .table-wrap{border:2px solid var(--vx)}
+.variant-afrobeat section .table-wrap th{background:#B45309;color:#FFF8E6}
+.variant-afrobeat section .table-wrap tbody tr:nth-child(even) td{background:#FDEBCB}
+.variant-afrobeat section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-afrobeat .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   REEL — nollywood-babylon
+   Vivid magenta/gold cinema: gold hard shadows, magenta rules.
+   ===================================================================== */
+.variant-reel{--vx:#B3125F;--vx2:#F0B429}
+.variant-reel section:nth-of-type(odd)::before{background:#FBE9F2}
+.variant-reel section:nth-of-type(even)::before{background:#FFFDF8}
+.variant-reel section::after{background:var(--vx)}
+.variant-reel section .sec-head h2::after{width:110px;height:7px;background:var(--vx);box-shadow:0 4px 0 var(--vx2)}
+.variant-reel section .eyebrow{color:var(--vx);letter-spacing:.26em}
+.variant-reel section .eyebrow::before{background:var(--vx2)}
+.variant-reel section .stats{grid-template-columns:repeat(2,1fr);gap:16px}
+.variant-reel section .stat{border:2px solid var(--vx);box-shadow:6px 6px 0 var(--vx2)}
+.variant-reel section .stat b{color:var(--vx);font-size:1.85rem}
+.variant-reel section .callout{background:#FBE3EE;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-reel section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-reel section .tl-item{border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-reel section .tl-item time{color:var(--vx)}
+.variant-reel section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-reel section .table-wrap{border:2px solid var(--vx)}
+.variant-reel section .table-wrap th{background:var(--vx);color:#FFF3F8}
+.variant-reel section .table-wrap tbody tr:nth-child(even) td{background:#FBE3EE}
+.variant-reel section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-reel .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   LEKKI — endsars-lekki-massacre
+   Bold red/black: inverted stat cards, heavy red rules.
+   ===================================================================== */
+.variant-lekki{--vx:#B3201A;--vx2:#16130F}
+.variant-lekki section:nth-of-type(odd)::before{background:#FBE7E3}
+.variant-lekki section:nth-of-type(even)::before{background:#F6F1E6}
+.variant-lekki section::after{background:var(--vx)}
+.variant-lekki section .sec-head h2::after{width:88px;height:10px;background:var(--vx)}
+.variant-lekki section .eyebrow{color:var(--vx);letter-spacing:.3em}
+.variant-lekki section .eyebrow::before{width:11px;height:11px;flex-basis:11px;background:var(--vx2)}
+.variant-lekki section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-lekki section .stat{background:var(--vx2);border:2px solid var(--vx2);box-shadow:5px 5px 0 var(--vx)}
+.variant-lekki section .stat b{color:#fff;font-size:1.8rem}
+.variant-lekki section .stat span{color:#E8E0D0}
+.variant-lekki section .callout{background:#FBE5E1;border:2px solid var(--vx2);border-left:10px solid var(--vx)}
+.variant-lekki section .callout-red{background:#FBD9D4;border:2px solid var(--vx2);border-left:10px solid var(--vx)}
+.variant-lekki section .tl-item{border:2px solid var(--vx2);border-left:6px solid var(--vx)}
+.variant-lekki section .tl-item time{color:var(--vx)}
+.variant-lekki section .tl-item::before{background:var(--vx);border-color:var(--vx2)}
+.variant-lekki section .table-wrap{border:2px solid var(--vx2)}
+.variant-lekki section .table-wrap th{background:var(--vx2);color:#F6F1E6}
+.variant-lekki section .table-wrap tbody tr:nth-child(even) td{background:#FBE7E3}
+.variant-lekki section#overview>p:first-of-type::first-letter{color:var(--vx);font-size:4.2em}
+.variant-lekki .ev-fig{box-shadow:6px 6px 0 var(--vx)}
+
+/* =====================================================================
+   BARS — 13th-ava-duvernay
+   Dark slate, prison-bar motif: striped underlines and bar markers.
+   ===================================================================== */
+.variant-bars{--vx:#2E3440;--vx2:#5B6B7F}
+.variant-bars section:nth-of-type(odd)::before{background:#E8EAEF}
+.variant-bars section:nth-of-type(even)::before{background:#DDE1E8}
+.variant-bars section::after{background:var(--vx)}
+.variant-bars section .sec-head h2::after{width:150px;height:8px;background:repeating-linear-gradient(90deg,var(--vx) 0 6px,transparent 6px 13px)}
+.variant-bars section .eyebrow{color:var(--vx);letter-spacing:.3em}
+.variant-bars section .eyebrow::before{width:24px;height:13px;background:repeating-linear-gradient(90deg,var(--vx) 0 3px,transparent 3px 7px)}
+.variant-bars section .stats{grid-template-columns:repeat(4,1fr);gap:12px}
+.variant-bars section .stat{background:#F2F3F6;border:2px solid var(--vx);border-left:7px solid var(--vx);box-shadow:4px 4px 0 var(--vx2)}
+.variant-bars section .stat b{color:var(--vx);font-size:1.6rem}
+.variant-bars section .callout{background:#E4E7EC;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-bars section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-bars section .tl-item{background:#F2F3F6;border:2px solid var(--vx);border-left:7px solid var(--vx)}
+.variant-bars section .tl-item time{color:var(--vx)}
+.variant-bars section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-bars section .table-wrap{border:2px solid var(--vx)}
+.variant-bars section .table-wrap th{background:var(--vx);color:#E8EAEF}
+.variant-bars section .table-wrap tbody tr:nth-child(even) td{background:#E4E7EC}
+.variant-bars section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-bars .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   TERMINAL — citizenfour
+   Dark, monospace green tech: dark bands, green prompt eyebrow, dark cards.
+   ===================================================================== */
+.variant-terminal{--vx:#22C55E;--vx2:#4ADE80}
+.variant-terminal section:nth-of-type(odd)::before{background:#0F1F16}
+.variant-terminal section:nth-of-type(even)::before{background:#0B1710}
+.variant-terminal section::after{background:var(--vx)}
+.variant-terminal section{color:#D8E6DC}
+.variant-terminal section a{color:var(--vx2)}
+.variant-terminal section .sec-head h2{color:#F0F7F1}
+.variant-terminal section .sec-head h2::after{width:90px;height:7px;background:var(--vx)}
+.variant-terminal section .sec-head p{color:#C4D6C9}
+.variant-terminal section h3{color:#F0F7F1}
+.variant-terminal section .panel,.variant-terminal section .def-card,.variant-terminal section .table-wrap,.variant-terminal section .bigquote{color:var(--ink)}
+.variant-terminal section .panel h3,.variant-terminal section .def-card h3,.variant-terminal section .bigquote blockquote{color:var(--ink)}
+.variant-terminal section .eyebrow{color:var(--vx2);letter-spacing:.3em}
+.variant-terminal section .eyebrow::before{content:">_";width:auto;height:auto;flex:none;background:none;color:var(--vx2);font-weight:900;font-size:.85rem}
+.variant-terminal section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-terminal section .stat{background:#12261A;border:1.5px solid var(--vx);box-shadow:5px 5px 0 #052E16}
+.variant-terminal section .stat b{color:var(--vx2);font-size:1.7rem}
+.variant-terminal section .stat span{color:#B7D4C0}
+.variant-terminal section .callout{background:#10241A;border:1.5px solid var(--vx);border-left:9px solid var(--vx);color:#D8E6DC}
+.variant-terminal section .callout b{color:var(--vx2)}
+.variant-terminal section .callout-red{background:#2A1210;border:1.5px solid #EF4444;border-left:9px solid #EF4444;color:#F3D9D5}
+.variant-terminal section .callout-red b{color:#FCA5A5}
+.variant-terminal section .tl-item{background:#12261A;border:1.5px solid var(--vx)}
+.variant-terminal section .tl-item time{color:var(--vx2)}
+.variant-terminal section .tl-item h3{color:#F0F7F1}
+.variant-terminal section .tl-item p{color:#C4D6C9}
+.variant-terminal section .tl-item::before{background:var(--vx);border-color:var(--vx2)}
+.variant-terminal section .table-wrap{background:#0F1F16;border:1.5px solid var(--vx)}
+.variant-terminal section .table-wrap th{background:#14532D;color:#BBF7D0}
+.variant-terminal section .table-wrap td{color:#D8E6DC}
+.variant-terminal section .table-wrap tbody tr:nth-child(even) td{background:#12261A}
+.variant-terminal section .src-note{color:#A9C2B2;border-top-color:var(--vx)}
+.variant-terminal section#overview>p:first-of-type::first-letter{color:var(--vx2);background:#12261A;padding:8px 14px 4px}
+.variant-terminal .ev-fig{box-shadow:6px 6px 0 var(--vx)}
+
+/* =====================================================================
+   FEED — the-social-dilemma
+   Blue/violet, notification-card style: gradient rules, violet chips.
+   ===================================================================== */
+.variant-feed{--vx:#3B4FD8;--vx2:#7C3AED}
+.variant-feed section:nth-of-type(odd)::before{background:#E9EDFB}
+.variant-feed section:nth-of-type(even)::before{background:#F1EAFD}
+.variant-feed section::after{background:linear-gradient(90deg,var(--vx),var(--vx2))}
+.variant-feed section .sec-head h2::after{width:120px;height:7px;background:linear-gradient(90deg,var(--vx),var(--vx2))}
+.variant-feed section .eyebrow{color:#fff;background:var(--vx2);padding:5px 12px;letter-spacing:.22em}
+.variant-feed section .eyebrow::before{display:none}
+.variant-feed section .stats{grid-template-columns:repeat(2,1fr);gap:16px}
+.variant-feed section .stat{border:2px solid var(--vx);border-left:8px solid var(--vx2);box-shadow:5px 5px 0 #C7D2FE}
+.variant-feed section .stat b{color:var(--vx);font-size:1.85rem}
+.variant-feed section .callout{background:#E9EDFB;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-feed section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-feed section .tl-item{border:2px solid var(--vx);box-shadow:4px 4px 0 #DDD6FE}
+.variant-feed section .tl-item time{color:var(--vx2)}
+.variant-feed section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-feed section .table-wrap{border:2px solid var(--vx)}
+.variant-feed section .table-wrap th{background:var(--vx);color:#E9EDFB}
+.variant-feed section .table-wrap tbody tr:nth-child(even) td{background:#E9EDFB}
+.variant-feed section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-feed .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   CLIMATE — an-inconvenient-truth
+   Green/blue, cool: teal-to-steel gradient rules, icy tints.
+   ===================================================================== */
+.variant-climate{--vx:#0E7C66;--vx2:#2D5B87}
+.variant-climate section:nth-of-type(odd)::before{background:#E4F2EE}
+.variant-climate section:nth-of-type(even)::before{background:#E6EEF4}
+.variant-climate section::after{background:linear-gradient(90deg,var(--vx),var(--vx2))}
+.variant-climate section .sec-head h2::after{width:110px;height:7px;background:linear-gradient(90deg,var(--vx),var(--vx2))}
+.variant-climate section .eyebrow{color:var(--vx);letter-spacing:.26em}
+.variant-climate section .eyebrow::before{background:var(--vx2)}
+.variant-climate section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-climate section .stat{background:#F2F8F6;border:2px solid var(--vx);border-top:7px solid var(--vx2);box-shadow:5px 5px 0 var(--vx)}
+.variant-climate section .stat b{color:var(--vx);font-size:1.75rem}
+.variant-climate section .callout{background:#E4F2EE;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-climate section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-climate section .tl-item{background:#F2F8F6;border:2px solid var(--vx);border-left:6px solid var(--vx2)}
+.variant-climate section .tl-item time{color:var(--vx)}
+.variant-climate section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-climate section .table-wrap{border:2px solid var(--vx)}
+.variant-climate section .table-wrap th{background:var(--vx);color:#E4F2EE}
+.variant-climate section .table-wrap tbody tr:nth-child(even) td{background:#E4F2EE}
+.variant-climate section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-climate .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   ORCA — blackfish
+   Deep navy, black/white: inverted navy stat cards, heavy navy rules.
+   ===================================================================== */
+.variant-orca{--vx:#0A2540;--vx2:#5B7A99}
+.variant-orca section:nth-of-type(odd)::before{background:#E3EAF2}
+.variant-orca section:nth-of-type(even)::before{background:#D3DEE9}
+.variant-orca section::after{background:var(--vx)}
+.variant-orca section .sec-head h2::after{width:96px;height:9px;background:var(--vx)}
+.variant-orca section .eyebrow{color:var(--vx);letter-spacing:.3em}
+.variant-orca section .eyebrow::before{width:34px;height:3px;background:var(--vx)}
+.variant-orca section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-orca section .stat{background:var(--vx);border:2px solid var(--vx);box-shadow:5px 5px 0 var(--vx2)}
+.variant-orca section .stat b{color:#fff;font-size:1.8rem}
+.variant-orca section .stat span{color:#C9D8E8}
+.variant-orca section .callout{background:#E3EAF2;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-orca section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-orca section .tl-item{border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-orca section .tl-item time{color:var(--vx)}
+.variant-orca section .tl-item::before{background:var(--vx);border-color:var(--vx2)}
+.variant-orca section .table-wrap{border:2px solid var(--vx)}
+.variant-orca section .table-wrap th{background:var(--vx);color:#E3EAF2}
+.variant-orca section .table-wrap tbody tr:nth-child(even) td{background:#E3EAF2}
+.variant-orca section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-orca .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   LAB — icarus
+   Red/white, clinical: thin red rules, plus-sign eyebrow, white cards.
+   ===================================================================== */
+.variant-lab{--vx:#C8102E;--vx2:#E8E8E8}
+.variant-lab section:nth-of-type(odd)::before{background:#FFFDF8}
+.variant-lab section:nth-of-type(even)::before{background:#FDECEC}
+.variant-lab section::after{background:var(--vx)}
+.variant-lab section .sec-head h2{letter-spacing:-.01em}
+.variant-lab section .sec-head h2::after{width:200px;height:3px;background:var(--vx)}
+.variant-lab section .eyebrow{color:var(--vx);letter-spacing:.32em}
+.variant-lab section .eyebrow::before{content:"+";width:auto;height:auto;flex:none;background:none;color:var(--vx);font-weight:900;font-size:1rem;line-height:1}
+.variant-lab section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-lab section .stat{border:1.5px solid var(--vx);border-top:5px solid var(--vx);box-shadow:4px 4px 0 #E8C8CC}
+.variant-lab section .stat b{color:var(--vx);font-size:1.7rem}
+.variant-lab section .callout{background:#fff;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-lab section .callout-red{background:#FFF5F5;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-lab section .tl-item{border:1.5px solid var(--ink);border-left:6px solid var(--vx)}
+.variant-lab section .tl-item time{color:var(--vx)}
+.variant-lab section .tl-item::before{background:var(--vx);border-color:var(--ink);transform:none}
+.variant-lab section .table-wrap{border:1.5px solid var(--vx)}
+.variant-lab section .table-wrap th{background:var(--vx);color:#FFF5F5}
+.variant-lab section .table-wrap tbody tr:nth-child(even) td{background:#FDECEC}
+.variant-lab section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-lab .ev-fig{box-shadow:6px 6px 0 var(--vx)}
+
+/* =====================================================================
+   CANDLE — christian-genocide-in-nigeria
+   Solemn violet/gold: violet rules, gold shadow, quiet tints.
+   ===================================================================== */
+.variant-candle{--vx:#5B2A86;--vx2:#F0B429}
+.variant-candle section:nth-of-type(odd)::before{background:#EFE7F7}
+.variant-candle section:nth-of-type(even)::before{background:#F6F1E6}
+.variant-candle section::after{background:var(--vx)}
+.variant-candle section .sec-head h2::after{width:110px;height:7px;background:linear-gradient(90deg,var(--vx) 0 62%,var(--vx2) 62%)}
+.variant-candle section .eyebrow{color:var(--vx);letter-spacing:.28em}
+.variant-candle section .eyebrow::before{background:var(--vx2)}
+.variant-candle section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-candle section .stat{background:#F7F2FC;border:2px solid var(--vx);box-shadow:6px 6px 0 var(--vx2)}
+.variant-candle section .stat b{color:var(--vx);font-size:1.75rem}
+.variant-candle section .callout{background:#EFE7F7;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-candle section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-candle section .tl-item{background:#F7F2FC;border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-candle section .tl-item time{color:#8A5A00}
+.variant-candle section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-candle section .table-wrap{border:2px solid var(--vx)}
+.variant-candle section .table-wrap th{background:var(--vx);color:#EFE7F7}
+.variant-candle section .table-wrap tbody tr:nth-child(even) td{background:#EFE7F7}
+.variant-candle section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-candle .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   SUN — nnamdi-kanu
+   Green/white with red sun accent: red sun dot before each h2.
+   ===================================================================== */
+.variant-sun{--vx:#008751;--vx2:#C8102E}
+.variant-sun section:nth-of-type(odd)::before{background:#E7F2E9}
+.variant-sun section:nth-of-type(even)::before{background:#FFFDF8}
+.variant-sun section::after{background:var(--vx)}
+.variant-sun section .sec-head h2::before{content:"";display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--vx2);margin-right:14px;vertical-align:2px}
+.variant-sun section .sec-head h2::after{width:96px;height:8px;background:var(--vx)}
+.variant-sun section .eyebrow{color:var(--vx);letter-spacing:.26em}
+.variant-sun section .eyebrow::before{width:11px;height:11px;flex-basis:11px;background:var(--vx2)}
+.variant-sun section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-sun section .stat{border:2px solid var(--vx);border-top:7px solid var(--vx2);box-shadow:5px 5px 0 var(--vx)}
+.variant-sun section .stat b{color:var(--vx);font-size:1.8rem}
+.variant-sun section .callout{background:#E7F2E9;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-sun section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid var(--vx2)}
+.variant-sun section .tl-item{border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-sun section .tl-item time{color:var(--vx2)}
+.variant-sun section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-sun section .table-wrap{border:2px solid var(--vx)}
+.variant-sun section .table-wrap th{background:var(--vx);color:#fff}
+.variant-sun section .table-wrap tbody tr:nth-child(even) td{background:#E7F2E9}
+.variant-sun section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-sun .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   SOKOTO — deborah-samuel
+   Sand/terracotta, solemn: warm sand tints, terracotta rules.
+   ===================================================================== */
+.variant-sokoto{--vx:#9C5A2E;--vx2:#C9A876}
+.variant-sokoto section:nth-of-type(odd)::before{background:#F3EAD8}
+.variant-sokoto section:nth-of-type(even)::before{background:#EBDCC0}
+.variant-sokoto section::after{background:var(--vx)}
+.variant-sokoto section .sec-head h2{letter-spacing:-.02em}
+.variant-sokoto section .sec-head h2::after{width:100px;height:6px;background:var(--vx)}
+.variant-sokoto section .eyebrow{color:#7A4218;letter-spacing:.3em}
+.variant-sokoto section .eyebrow::before{background:var(--vx)}
+.variant-sokoto section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-sokoto section .stat{background:#FBF6EA;border:2px solid var(--vx);box-shadow:5px 5px 0 var(--vx2)}
+.variant-sokoto section .stat b{color:var(--vx);font-size:1.7rem}
+.variant-sokoto section .stat span{color:#6B4A2E}
+.variant-sokoto section .callout{background:#F3EAD8;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-sokoto section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-sokoto section .tl-item{background:#FBF6EA;border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-sokoto section .tl-item time{color:var(--vx)}
+.variant-sokoto section .tl-item::before{background:var(--vx);border-color:#7A4218}
+.variant-sokoto section .table-wrap{border:2px solid var(--vx)}
+.variant-sokoto section .table-wrap th{background:var(--vx);color:#F3EAD8}
+.variant-sokoto section .table-wrap tbody tr:nth-child(even) td{background:#F3EAD8}
+.variant-sokoto section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-sokoto .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   CHIBOK — chibok-schoolgirls
+   Deep purple/amber: purple rules, amber shadow, hopeful amber tints.
+   ===================================================================== */
+.variant-chibok{--vx:#4A1D6B;--vx2:#F0B429}
+.variant-chibok section:nth-of-type(odd)::before{background:#EFE6F7}
+.variant-chibok section:nth-of-type(even)::before{background:#F9EFD2}
+.variant-chibok section::after{background:var(--vx)}
+.variant-chibok section .sec-head h2::after{width:110px;height:7px;background:linear-gradient(90deg,var(--vx) 0 70%,var(--vx2) 70%)}
+.variant-chibok section .eyebrow{color:var(--vx);letter-spacing:.28em}
+.variant-chibok section .eyebrow::before{background:var(--vx2)}
+.variant-chibok section .stats{grid-template-columns:repeat(2,1fr);gap:16px}
+.variant-chibok section .stat{background:#F7F1FC;border:2px solid var(--vx);box-shadow:6px 6px 0 var(--vx2)}
+.variant-chibok section .stat b{color:var(--vx);font-size:1.85rem}
+.variant-chibok section .callout{background:#EFE6F7;border:2px solid var(--vx);border-left:9px solid var(--vx)}
+.variant-chibok section .callout-red{background:#FBE5E1;border:2px solid var(--vx);border-left:9px solid #B3201A}
+.variant-chibok section .tl-item{background:#F7F1FC;border:2px solid var(--vx);border-left:6px solid var(--vx)}
+.variant-chibok section .tl-item time{color:#8A5A00}
+.variant-chibok section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-chibok section .table-wrap{border:2px solid var(--vx)}
+.variant-chibok section .table-wrap th{background:var(--vx);color:#EFE6F7}
+.variant-chibok section .table-wrap tbody tr:nth-child(even) td{background:#EFE6F7}
+.variant-chibok section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-chibok .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+
+/* =====================================================================
+   MEMORIAL — rwandan-genocide
+   Muted grey/green, solemn: quiet tints, restrained thin rules.
+   ===================================================================== */
+.variant-memorial{--vx:#4A5D4E;--vx2:#8A9A8B}
+.variant-memorial section:nth-of-type(odd)::before{background:#ECEDE8}
+.variant-memorial section:nth-of-type(even)::before{background:#E2E5DF}
+.variant-memorial section::after{background:var(--vx)}
+.variant-memorial section .sec-head h2{letter-spacing:-.015em}
+.variant-memorial section .sec-head h2::after{width:90px;height:4px;background:var(--vx)}
+.variant-memorial section .eyebrow{color:#3A4A3E;letter-spacing:.3em}
+.variant-memorial section .eyebrow::before{width:34px;height:2px;background:var(--vx2)}
+.variant-memorial section .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+.variant-memorial section .stat{background:#F4F5F2;border:1.5px solid var(--vx);box-shadow:4px 4px 0 var(--vx2)}
+.variant-memorial section .stat b{color:#3A4A3E;font-size:1.6rem}
+.variant-memorial section .callout{background:#ECEDE8;border:1.5px solid var(--vx);border-left:8px solid var(--vx)}
+.variant-memorial section .callout-red{background:#F3E9E6;border:1.5px solid var(--vx);border-left:8px solid #8A3B32}
+.variant-memorial section .tl-item{background:#F4F5F2;border:1.5px solid var(--vx);border-left:5px solid var(--vx)}
+.variant-memorial section .tl-item time{color:var(--vx)}
+.variant-memorial section .tl-item::before{background:var(--vx2);border-color:var(--vx)}
+.variant-memorial section .table-wrap{border:1.5px solid var(--vx)}
+.variant-memorial section .table-wrap th{background:var(--vx);color:#ECEDE8}
+.variant-memorial section .table-wrap tbody tr:nth-child(even) td{background:#ECEDE8}
+.variant-memorial section#overview>p:first-of-type::first-letter{color:var(--vx)}
+.variant-memorial .ev-fig{box-shadow:6px 6px 0 var(--vx2)}
+</style>
 <style id="stelix-polish">
 /* =====================================================================
    STELIX DOCUMENTARY — polish layer (added 2 Dec 2026)
@@ -1684,7 +2147,7 @@ body.float-btns{padding-bottom:140px}
   <div class="search-res" id="searchRes"></div>
 </div>
 
-<div class="wrap">
+<div class="wrap variant-chibok">
 <div class="hero" id="top">
     <img class="hero-bg" src="/assets/news/chibok-schoolgirls.jpg" alt="Parents of some of the victims of the 2014 Chibok kidnapping mourn their losses" aria-hidden="true">
     <div class="hero-in">
@@ -1742,6 +2205,7 @@ body.float-btns{padding-bottom:140px}
 <div class="stats"><div class="stat"><b>14 APR 2014</b><span>276 girls taken from their dormitories in Chibok, Borno State.</span></div><div class="stat"><b>57</b><span>Girls who escaped by jumping from the trucks on the night of the abduction.</span></div><div class="stat amber"><b>219</b><span>Girls carried into the Sambisa forest.</span></div><div class="stat red"><b>5 MAY 2014</b><span>Abubakar Shekau claims the abduction in a video and says the girls will be married off.</span></div></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> National Geographic, March 2020; Thomson Reuters Foundation, 12 April 2019; Premium Times, &ldquo;Chibok Girls: 10 years after abduction&rdquo;; The Punch, &ldquo;Chibok Girls: Parents Lament Fading Global Attention&rdquo;.</div>
 </section>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img3.jpg" alt="Destruction photographed after the Chibok abduction in April 2014" loading="lazy"><figcaption><span class="ev-cap">Destruction photographed after the Chibok abduction in April 2014.</span> <span class="ev-credit">Photo: Yaroh Dauda / Wikimedia Commons</span></figcaption></figure>
 <section id="campaign" style="--a:#0B6B3A;--t:#F6F1E6">
   <div class="sec-head">
     <div class="eyebrow">Chapter 4 &middot; The campaign</div>
@@ -1757,6 +2221,7 @@ body.float-btns{padding-bottom:140px}
 <div class="panel"><h3>Why the hashtag mattered</h3><p>It did not find the girls. No hashtag could have. What it did was to make it impossible for the Nigerian government, or the world, to pretend the girls did not exist. Every release that followed &mdash; the twenty-one in 2016, the eighty-two in 2017, the ones and twos since &mdash; happened in a world that knew the girls&rsquo; names, because a lawyer tweeted four words and a former minister refused to stop saying them.</p></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Thomson Reuters Foundation, 12 April 2019; National Geographic, March 2020; Premium Times, &ldquo;Chibok Girls: 10 years after abduction&rdquo;; The Punch, &ldquo;Chibok Girls: Parents Lament Fading Global Attention&rdquo;.</div>
 </section>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img1.jpg" alt="A Bring Back Our Girls protest in Spain" loading="lazy"><figcaption><span class="ev-cap">A #BringBackOurGirls protest in Spain, one of the demonstrations the campaign inspired around the world.</span> <span class="ev-credit">Photo: HazteOir.org from España / Wikimedia Commons</span></figcaption></figure>
 <section id="escapes" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 5 &middot; Escapes and releases</div>
@@ -1772,6 +2237,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Date</th><th>How they came home</th><th>Number</th></tr><tr><td><strong>14 Apr 2014</strong></td><td>Escaped by jumping from the trucks</td><td>57</td></tr><tr><td><strong>May 2016</strong></td><td>Amina Ali found in the Sambisa forest with her baby</td><td>1</td></tr><tr><td><strong>Oct 2016</strong></td><td>Released in a negotiated swap, brokered by Switzerland and the Red Cross</td><td>21</td></tr><tr><td><strong>Nov 2016 &ndash; Jan 2017</strong></td><td>Maryam Ali-Maiyanga found; Rakiya Abubakar Gali rescued</td><td>2</td></tr><tr><td><strong>May 2017</strong></td><td>Released in a second negotiated swap</td><td>82</td></tr><tr><td><strong>2018</strong></td><td>Salomi Pogu rescued</td><td>1</td></tr><tr><td><strong>2021 &ndash; 2023</strong></td><td>Escaped or rescued, one by one</td><td>19</td></tr><tr><td><strong>Total freed</strong></td><td>By April 2024, by the Borno State government&rsquo;s count</td><td>187 of 276</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> National Geographic, March 2020; Premium Times, &ldquo;Chibok Girls: 10 years after abduction&rdquo;; Thomson Reuters Foundation, 12 April 2019; The Punch, &ldquo;Rescue remaining kidnapped Chibok girls, CAN begs FG&rdquo;.</div>
 </section>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img4.jpg" alt="A soldier on guard at the school after the Chibok abduction" loading="lazy"><figcaption><span class="ev-cap">A soldier on guard at the school after the Chibok abduction.</span> <span class="ev-credit">Photo: Yaroh Dauda / Wikimedia Commons</span></figcaption></figure>
 <section id="missing" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; Those still missing</div>
@@ -1805,6 +2271,7 @@ body.float-btns{padding-bottom:140px}
 <div class="panel"><h3>The negotiator&rsquo;s lesson</h3><p>Force did not bring the girls home. Surveillance aircraft did not find them. The army did not rescue them in a raid. What brought them home, in the largest numbers, was negotiation: a teacher who was trusted by both sides, a Swiss government willing to mediate, and a Red Cross willing to carry the messages. It is a lesson the Nigerian government has not always remembered, in Chibok or in the abductions that followed.</p></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> National Geographic, March 2020; Thomson Reuters Foundation, 12 April 2019; Premium Times, &ldquo;Chibok Girls: 10 years after abduction&rdquo;; The Punch, &ldquo;Rescue remaining kidnapped Chibok girls, CAN begs FG&rdquo;.</div>
 </section>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img5.jpg" alt="US Senator Mazie Hirono holding a Bring Back Our Girls sign" loading="lazy"><figcaption><span class="ev-cap">US Senator Mazie Hirono holding a #BringBackOurGirls sign.</span> <span class="ev-credit">Photo: United States Senate - The Office of Mazie Hirono / Wikimedia Commons</span></figcaption></figure>
 <section id="legacy" style="--a:#0B6B3A;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 8 &middot; Legacy</div>
@@ -1819,6 +2286,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>Chibok is a warning, not a victory.</b> The campaign freed a hundred girls, and that is a victory. But the abductions did not stop, the schools were not made safe, and ninety girls are still missing. A victory that leaves ninety girls in the forest is not a victory. It is a reminder that attention is not protection, and that a hashtag is not a rescue.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> The Authority, 14 April 2026; The Punch, &ldquo;Chibok Girls: Parents Lament Fading Global Attention&rdquo;; The Punch, &ldquo;Rescue remaining kidnapped Chibok girls, CAN begs FG&rdquo;; National Geographic, March 2020; Thomson Reuters Foundation, 12 April 2019.</div>
 </section>
+<figure class="ev-fig"><img src="/assets/news/chibok-schoolgirls-img2.jpg" alt="Betty Abah at an event marking the first anniversary of the Chibok abduction" loading="lazy"><figcaption><span class="ev-cap">Betty Abah at an event marking the first anniversary of the abduction of more than 200 schoolgirls in north-east Nigeria.</span> <span class="ev-credit">Photo: CEE-HOPE NIGERIA / Wikimedia Commons</span></figcaption></figure>
 <section id="timeline" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 9 &middot; Timeline</div>
