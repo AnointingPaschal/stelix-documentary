@@ -744,7 +744,7 @@ section{padding:92px 0 28px}
 }
 
 /* ============ SITE LOGO + NAVY HERO POLISH + ADMIN VISITORS ============ */
-.wm-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 40px;box-shadow:0 0 0 1px rgba(201,164,92,.45)}
+.wm-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex:0 0 40px;box-shadow:0 0 0 1px rgba(201,164,92,.45)}
 @media(max-width:760px){.wm-logo{width:34px;height:34px;flex-basis:34px;border-radius:8px}}
 /* Gold call-to-action inside the navy hero, in both themes */
 .hero .btn-gold{background:#C9A45C;border-color:#C9A45C;color:#0B0D12 !important}
@@ -2113,27 +2113,11 @@ body.float-btns{padding-bottom:140px}
 .hero .btn-ghost{background:rgba(7,13,33,.88) !important;color:#F5F3EF !important;border:2px solid #F5F3EF !important}
 .hero .btn-ghost:hover{background:var(--sun) !important;color:var(--ink) !important;border-color:var(--sun) !important}
 </style>
-<style id="desktop-css">
-/* DESKTOP-LAYOUT v1 — dossier wide-screen layout. Mobile rules untouched. */
-@media(min-width:1024px){
-.wrap{max-width:1240px;padding:0 28px}
-.hero-in{max-width:920px}
-}
-@media(min-width:1280px){
-.wrap{max-width:1340px}
-.hero-in{max-width:980px}
-}
-@media(min-width:1440px){
-.wrap{max-width:1400px}
-}
-/* /DESKTOP-LAYOUT v1 */
-</style>
-
 </head>
 <body>
 <div id="progress"></div>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="wordmark" href="#top" aria-label="Stelix Documentary — home"><img class="wm-logo" src="/assets/logo.svg" alt="Stelix" width="40" height="40"><span class="wm-text" id="siteTitle">STELIX DOCUMENTARY<small>THE SCRUTINY DOSSIER</small></span></a>
+  <a class="wordmark" href="#top" aria-label="Stelix Documentary — home"><img class="wm-logo" data-brand-mark src="/assets/logo-mark.svg" alt="Stelix" width="40" height="40"><span class="wm-text" id="siteTitle"><span data-brand-name>STELIX</span> DOCUMENTARY<small>THE SCRUTINY DOSSIER</small></span></a>
   <nav aria-label="Primary">
     <a href="/">Home</a><a href="/documentary/inec-2027/">INEC Documentary</a><a href="/discover/?cat=Documentaries">Documentaries</a><a href="/discover/">Discoveries</a><a href="/elections/">Elections 2027</a>
   </nav>
@@ -2167,7 +2151,7 @@ body.float-btns{padding-bottom:140px}
 <div class="hero" id="top">
     <img class="hero-bg" src="/assets/news/nollywood-babylon.jpg" alt="The Lagos skyline" aria-hidden="true">
     <div class="hero-in">
-      <img class="hero-logo" src="/assets/logo.svg" alt="Stelix Documentary logo — a gold bar chart and rising line graph under a magnifying glass on a navy square" width="512" height="512">
+      <img class="hero-logo" data-brand-mark src="/assets/logo-mark.svg" alt="STELIX logo" width="512" height="512">
       <p class="hero-brand">STELIX DOCUMENTARY</p>
       <p class="hero-brand-tag">An industry built in market stalls, not studios.</p>
       <p class="hero-meta" id="heroMeta">DOCUMENTARY · NIGERIA · 1992–</p>
@@ -2711,6 +2695,13 @@ if('IntersectionObserver' in window){
 /* Reading times */
 document.querySelectorAll('.rt').forEach(function(el){var sec=$(el.getAttribute('data-for'));if(!sec)return;var words=(sec.textContent||'').trim().split(/\s+/).length;el.textContent=Math.max(1,Math.round(words/200))+' min read';});
 })();
+</script>
+<script>
+/* Site branding from the database (D1 settings via the site API).
+   The header logo and site name are fetched live so the owner can change
+   them from admin at any time. Fails silently: if the service is down,
+   slow, or returns nothing, the built-in logo and name above stay. */
+(function(){try{var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);fetch('https://scrutiny-api.ozoemenapaschal09.workers.dev/api/settings',{signal:c.signal}).then(function(r){clearTimeout(t);return r.ok?r.json():null;}).then(function(d){var s=d&&d.settings;if(!s)return;if(typeof s.logo_url==='string'&&s.logo_url){document.querySelectorAll('img[data-brand-mark]').forEach(function(im){im.src=s.logo_url;});var fv=document.querySelector('link[rel~="icon"]');if(fv)fv.href=s.logo_url;}if(typeof s.site_name==='string'&&s.site_name){document.querySelectorAll('[data-brand-name]').forEach(function(el){el.textContent=s.site_name;});}}).catch(function(){});}catch(e){}})();
 </script>
 </body>
 </html>
