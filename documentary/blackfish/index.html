@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2266,7 +2272,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout-red"><b>The honest summary.</b> The deaths are proven. The capture, the small pool, the bullying, the breeding and the isolation are proven. Whether the captivity caused the deaths is contested, and the contest is genuine &mdash; but the pattern, three deaths in one animal and none in the wild, is the fact the reader should carry out of this chapter.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Wikipedia, &ldquo;Tilikum (orca)&rdquo;; World Animal Protection, on Tilikum&rsquo;s life; The Whale Sanctuary Project, on orca lifespans and sanctuaries; SeaWorld, on its response to Blackfish.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/blackfish-img5.jpg" alt="The dorsal fin of a wild killer whale off British Columbia" loading="lazy"><figcaption><span class="ev-cap">The dorsal fin of a wild killer whale off the Sooke coast, British Columbia.</span> <span class="ev-credit">Photo: Buiobuione / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/blackfish-img5.jpg" alt="SeaWorld&#x27;s float at the 2014 Rose Parade under police guard" loading="lazy"><figcaption><span class="ev-cap">SeaWorld&#x27;s &#x27;Sea of Surprises&#x27; float at the 2014 Rose Parade in Pasadena, flanked by a heavy police guard — the float travelled under guard because of continuing protests against orca captivity after Blackfish.</span> <span class="ev-credit">Photo: Prayitno / Wikimedia Commons</span></figcaption></figure>
 <section id="impact" style="--a:#0B6B3A;--t:#F6F1E6">
   <div class="sec-head">
     <div class="eyebrow">Chapter 7 &middot; Courts, laws and the box office</div>
@@ -2611,10 +2617,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
