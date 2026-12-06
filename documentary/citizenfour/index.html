@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2219,7 +2225,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>The question the history asks.</b> The programmes were built after a genuine catastrophe &mdash; nearly 3,000 people were killed on 11 September 2001 &mdash; by people who believed the old rules had failed and that more information meant more safety. The question Snowden&rsquo;s leak forced the public to answer was whether that belief was right, and whether a system built in secret could ever be legitimate in a democracy.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> The New York Times, 16 December 2005, James Risen and Eric Lichtblau, on Stellar Wind; The New York Times, on Mark Klein and Room 641A; The New Yorker, on Thomas Drake and William Binney; the United States Senate, Church Committee reports, 1975&ndash;1976.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/citizenfour-img4.jpg" alt="Hong Kong harbour and skyline at night" loading="lazy"><figcaption><span class="ev-cap">Hong Kong&#x27;s Victoria Harbour and skyline at night. Snowden met the journalists in Hong Kong in June 2013.</span> <span class="ev-credit">Photo: Benh LIEU SONG ( Flickr ) / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/citizenfour-img4.jpg" alt="Protesters rallying in Hong Kong in support of Edward Snowden in June 2013" loading="lazy"><figcaption><span class="ev-cap">Hundreds rally in Chater Garden, Hong Kong, outside the US Consulate in support of Edward Snowden on 15 June 2013, six days after he revealed his identity as the source of the leaks.</span> <span class="ev-credit">Photo: VOA / Wikimedia Commons</span></figcaption></figure>
 <section id="people" style="--a:#0B6B3A;--t:#F6F1E6">
   <div class="sec-head">
     <div class="eyebrow">Chapter 4 &middot; The key people</div>
@@ -2257,7 +2263,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Programme</th><th>Revealed</th><th>What the documents showed</th></tr><tr><td><strong>Verizon bulk order</strong></td><td>5 June 2013</td><td>Secret court order requiring Verizon to hand over the phone records of millions of Americans, every day, under Section 215.</td></tr><tr><td><strong>PRISM</strong></td><td>6 June 2013</td><td>Collection from major internet companies under Section 702, including Microsoft, Yahoo, Google, Facebook and Apple.</td></tr><tr><td><strong>Boundless Informant</strong></td><td>8 June 2013</td><td>A tool showing, on maps, the volume of data collected from each country.</td></tr><tr><td><strong>Tempora</strong></td><td>21 June 2013</td><td>GCHQ programme tapping fibre-optic cables landing in Britain and storing the traffic for days.</td></tr><tr><td><strong>XKeyscore</strong></td><td>31 July 2013</td><td>An NSA system for searching internet data at scale by email or internet address.</td></tr><tr><td><strong>Bullrun</strong></td><td>September 2013</td><td>Efforts to defeat or bypass the encryption protecting communications.</td></tr><tr><td><strong>MUSCULAR</strong></td><td>30 October 2013</td><td>Tapping into the data centres of Google and Yahoo.</td></tr><tr><td><strong>Gemalto</strong></td><td>February 2015</td><td>Theft of SIM card encryption keys from the world&rsquo;s largest SIM maker.</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> The Guardian, 5 June 2013, Glenn Greenwald, &ldquo;NSA collecting phone records of millions of Verizon customers daily&rdquo;; The Guardian and The Washington Post, 6 June 2013, on PRISM; The Guardian, 21 June and 31 July 2013, on Tempora and XKeyscore; The Washington Post, 30 October 2013, on MUSCULAR; Der Spiegel, October 2013, on Chancellor Merkel; The Intercept, February 2015, on Gemalto.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/citizenfour-img3.jpg" alt="Aerial view of a Google data centre in Council Bluffs, Iowa" loading="lazy"><figcaption><span class="ev-cap">An aerial view of a Google data centre in Council Bluffs, Iowa — the kind of facility whose links the MUSCULAR programme tapped.</span> <span class="ev-credit">Photo: Chad Davis / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/citizenfour-img3.jpg" alt="A leaked NSA slide showing the PRISM programme&#x27;s collection details" loading="lazy"><figcaption><span class="ev-cap">A slide from the NSA&#x27;s own PRISM presentation, disclosed by Edward Snowden, listing the companies whose data the programme collected — Microsoft, Google, Yahoo, Facebook, PalTalk, YouTube, Skype, AOL and Apple — and the kinds of communications it took.</span> <span class="ev-credit">Photo: National Security Agency / Wikimedia Commons</span></figcaption></figure>
 <section id="disputes" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; The evidence and the disputes</div>
@@ -2304,7 +2310,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>The question that has never gone away.</b> Every time you unlock your phone, you are living in the world Snowden described: a world in which the devices we carry collect more about us than any government in history could have dreamed of collecting, and in which the question of who gets to see that information, and under what authority, is still being argued in courts, in parliaments, and in the companies that build the devices.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> United States Congress, USA Freedom Act, June 2015; United States Court of Appeals for the Ninth Circuit, September 2020; United States Congress, Reforming Intelligence and Securing America Act, April 2024; Court of Justice of the European Union, October 2015, Schrems judgment.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/citizenfour-img5.jpg" alt="CCTV cameras on a street in Mumbai" loading="lazy"><figcaption><span class="ev-cap">CCTV cameras mounted on a pole in Mumbai, part of a city-wide surveillance network.</span> <span class="ev-credit">Photo: Punit Rajpal / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/citizenfour-img5.jpg" alt="Restore the Fourth protesters marching in New York in July 2013" loading="lazy"><figcaption><span class="ev-cap">The Restore the Fourth march in New York in July 2013, weeks after the first Snowden revelations, protesting the NSA&#x27;s mass collection of Americans&#x27; communications.</span> <span class="ev-credit">Photo: King of Hearts / Wikimedia Commons</span></figcaption></figure>
 <section id="timeline" style="--a:#0B6B3A;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 9 &middot; Timeline</div>
@@ -2637,10 +2643,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
