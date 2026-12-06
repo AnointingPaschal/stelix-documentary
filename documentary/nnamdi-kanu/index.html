@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2202,7 +2208,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>The war is the key to Kanu.</b> Nothing about him makes sense without Biafra: not the broadcasts, not the following, not the refusal to compromise, and not the fear his movement inspires in Abuja. He is not the first Biafran separatist, and he is unlikely to be the last. He is the one who turned the memory of the war into a daily broadcast, and the broadcast into a movement.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Premium Times, &ldquo;Timeline: Inside Nnamdi Kanu&rsquo;s journey&rdquo;; Vanguard, &ldquo;Nnamdi Kanu: A decade of arrests&rdquo;; Al Jazeera, 20 November 2025, &ldquo;Nigeria jails separatist leader Nnamdi Kanu for life on &lsquo;terrorism&rsquo; charges&rdquo;.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img4.jpg" alt="The city of Enugu seen from a hill" loading="lazy"><figcaption><span class="ev-cap">The city of Enugu, seen from a hill.</span> <span class="ev-credit">Photo: DeStrangeImages / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img4.jpg" alt="Children crowding for food at a Red Cross distribution centre during the Nigerian civil war" loading="lazy"><figcaption><span class="ev-cap">Children crowding for food at a Swedish Red Cross distribution centre at Udo during the Nigerian civil war — the starvation of Biafra is the memory Kanu&#x27;s movement still carries, and the war is the background to his cause.</span> <span class="ev-credit">Photo: Peter Williams / Wikimedia Commons</span></figcaption></figure>
 <section id="broadcasts" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 3 &middot; The voice</div>
@@ -2233,7 +2239,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>The raid is the hinge of the story.</b> Everything before it is a legal case about a broadcaster. Everything after it is a story about a fugitive, a rendition, and a trial that took four more years. If the soldiers came to kill Kanu, then his flight was survival and the bail was broken by the state. If they came on a routine operation and Kanu fled to avoid trial, then the flight was a choice. The evidence available to the public cannot settle which account is true, and the courts have never tried the soldiers for what happened that night.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Vanguard, &ldquo;Nnamdi Kanu: A decade of arrests&rdquo;; ThisDay, 18 October 2022, &ldquo;Mr President Sir, Please, Release Nnamdi Kanu&rdquo;; Premium Times, &ldquo;Timeline: Inside Nnamdi Kanu&rsquo;s journey&rdquo;; Channels Television, &ldquo;FG Vs Nnamdi Kanu: A Timeline&rdquo;.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img3.jpg" alt="Federal High Court headquarters in Abuja" loading="lazy"><figcaption><span class="ev-cap">The Federal High Court headquarters in Abuja.</span> <span class="ev-credit">Photo: Jummy001 / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img3.jpg" alt="Biafra supporters protesting in London in November 2015, demanding the release of Nnamdi Kanu" loading="lazy"><figcaption><span class="ev-cap">Biafra supporters in London on 13 November 2015, a month after Kanu&#x27;s arrest, waving the Biafran flag and holding placards — one reading &#x27;Free Nnamdi Kanu&#x27; — demanding his release.</span> <span class="ev-credit">Photo: Martin Addison / Wikimedia Commons</span></figcaption></figure>
 <section id="rendition" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 5 &middot; The rendition and the courts</div>
@@ -2248,7 +2254,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Date</th><th>What happened</th><th>Effect</th></tr><tr><td><strong>19 Jun 2021</strong></td><td>Kanu seized in Nairobi, Kenya, according to his lawyers&rsquo; account</td><td>Returned to Nigeria without an extradition hearing</td></tr><tr><td><strong>29 Jun 2021</strong></td><td>Arraigned in Abuja and remanded in DSS custody</td><td>Detained ever since</td></tr><tr><td><strong>8 Apr 2022</strong></td><td>Federal High Court strikes out 8 of 15 counts</td><td>7 counts remain</td></tr><tr><td><strong>13 Oct 2022</strong></td><td>Court of Appeal discharges Kanu and orders his release</td><td>He is not released</td></tr><tr><td><strong>28 Oct 2022</strong></td><td>Government obtains a stay of execution</td><td>Kanu stays in custody</td></tr><tr><td><strong>15 Dec 2023</strong></td><td>Supreme Court reverses the discharge</td><td>Trial on 7 counts restored</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Vanguard, &ldquo;Nnamdi Kanu: A decade of arrests&rdquo;; Premium Times, &ldquo;Timeline: Inside Nnamdi Kanu&rsquo;s journey&rdquo;; ThisDay, 18 October 2022; Stelix Documentary, &ldquo;INEC 2027&rdquo;, Chapter 5C, Kanu case study; Channels Television, &ldquo;FG Vs Nnamdi Kanu: A Timeline&rdquo;.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img5.jpg" alt="The Nigerian flag at the Abuja City Gate" loading="lazy"><figcaption><span class="ev-cap">The Nigerian flag at the Abuja City Gate.</span> <span class="ev-credit">Photo: Mr Trinity001 / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img5.jpg" alt="Supporters carrying Biafra flags at a march in Barcelona in September 2023" loading="lazy"><figcaption><span class="ev-cap">Supporters carrying Biafra flags in the Catalan National Day march in Barcelona in September 2023 — two years after Kanu was seized in Kenya, the movement was still marching for his release abroad.</span> <span class="ev-credit">Photo: Pere López Brosa / Wikimedia Commons</span></figcaption></figure>
 <section id="trial" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; The trial and the conviction</div>
@@ -2264,7 +2270,7 @@ body.float-btns{padding-bottom:140px}
 <div class="callout"><b>The trial that was not defended.</b> The most striking fact about the 2025 trial is that the defendant did not defend himself. He fired his lawyers, reviewed the prosecution&rsquo;s case, found no valid charge in it, and declined to call a witness or open a defence. The court treated that as a waiver and convicted on the prosecution&rsquo;s evidence alone. His supporters say he was denied a fair hearing. The court said he was given every opportunity and refused them. The appeal will have to decide which account the law supports.</div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Al Jazeera, 20 November 2025; The Punch, 20 November 2025, &ldquo;Nnamdi Kanu sentenced to life in prison for terrorism&rdquo;; Channels Television, 20 November 2025; Vanguard, 20 November 2025; Premium Times, &ldquo;Nnamdi Kanu appeals against terrorism conviction, seeks acquittal from all charges&rdquo;; Premium Times, &ldquo;Timeline: Inside Nnamdi Kanu&rsquo;s journey&rdquo;.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img2.jpg" alt="Federal High Court complex in Abuja" loading="lazy"><figcaption><span class="ev-cap">The Federal High Court complex in Abuja.</span> <span class="ev-credit">Photo: Ovinuchi Prince Ejiohuo / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/nnamdi-kanu-img2.jpg" alt="The Federal High Court complex in Abuja, where Nnamdi Kanu&#x27;s trial sat" loading="lazy"><figcaption><span class="ev-cap">The Federal High Court complex in Abuja — the building, not the trial: this is where Kanu&#x27;s case sat, including the trial that convicted him in November 2025.</span> <span class="ev-credit">Photo: Ovinuchi Prince Ejiohuo / Wikimedia Commons</span></figcaption></figure>
 <section id="sitathome" style="--a:#0B6B3A;--t:#F6F1E6">
   <div class="sec-head">
     <div class="eyebrow">Chapter 7 &middot; The sit-at-home and its human cost</div>
@@ -2605,10 +2611,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
