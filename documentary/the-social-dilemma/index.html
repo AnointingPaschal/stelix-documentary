@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2205,7 +2211,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Technique</th><th>Who built it</th><th>What it does</th></tr><tr><td><strong>Infinite scroll</strong></td><td>Aza Raskin, 2006</td><td>Removes the stopping point; the feed never ends.</td></tr><tr><td><strong>Pull-to-refresh</strong></td><td>Loren Brichter, 2009</td><td>Turns checking the feed into a small gamble.</td></tr><tr><td><strong>Like button</strong></td><td>Facebook, 2009</td><td>Turns approval into a countable, comparable number.</td></tr><tr><td><strong>Variable rewards</strong></td><td>Notifications, likes, comments</td><td>Unpredictable rewards, the most compulsive schedule known to psychology.</td></tr><tr><td><strong>Autoplay</strong></td><td>YouTube and others</td><td>The next video starts before the viewer decides to watch it.</td></tr><tr><td><strong>Ranking</strong></td><td>All platforms</td><td>Selects what each person sees, optimised for engagement.</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Meta Platforms, 2024 annual results; The Wall Street Journal, September 2021, The Facebook Files; The Guardian, March 2018, on Cambridge Analytica; Nir Eyal, Hooked (2014).</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/the-social-dilemma-img2.jpg" alt="Commuters reading smartphones at a Brisbane railway station" loading="lazy"><figcaption><span class="ev-cap">Commuters reading their smartphones while waiting on Platform 9 at Roma Street station, Brisbane.</span> <span class="ev-credit">Photo: John Robert McPherson / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/the-social-dilemma-img2.jpg" alt="Mark Zuckerberg presenting at Facebook&#x27;s F8 conference in May 2018" loading="lazy"><figcaption><span class="ev-cap">Mark Zuckerberg presenting at Facebook&#x27;s F8 developer conference on 1 May 2018, three weeks after his testimony to the US Congress over Cambridge Analytica — the platform whose design for harvesting attention this dossier examines.</span> <span class="ev-credit">Photo: Anthony Quintano from Honolulu, HI, United States / Wikimedia Commons</span></figcaption></figure>
 <section id="origins" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 3 &middot; How it was built</div>
@@ -2255,7 +2261,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Harm</th><th>Who bears it</th><th>Strongest evidence</th></tr><tr><td><strong>Compulsive use</strong></td><td>Everyone, especially the young</td><td>Design documents; user surveys; 68% of youth report difficulty focusing (NTU, 2025).</td></tr><tr><td><strong>Mental health</strong></td><td>Adolescents, especially girls</td><td>Surgeon General advisory 2023; Facebook&rsquo;s own research on Instagram and body image.</td></tr><tr><td><strong>Children</strong></td><td>Under-18s</td><td>Molly Russell inquest 2022; 41-state lawsuit against Meta, 2023.</td></tr><tr><td><strong>Misinformation</strong></td><td>The public</td><td>False stories outrun true ones; WhatsApp lynchings in India, 2018.</td></tr><tr><td><strong>Polarisation</strong></td><td>Democracies</td><td>Internet Research Agency, 2016; Myanmar, 2018.</td></tr><tr><td><strong>Privacy</strong></td><td>Every user</td><td>Cambridge Analytica, 87 million profiles, 2018.</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> Office of the US Surgeon General, 23 May 2023, advisory; Nanyang Technological University, 2025, study of 583 young people; The Wall Street Journal, September 2021, The Facebook Files; North London Coroner&rsquo;s Court, September 2022, Molly Russell inquest; The Guardian, on the WhatsApp lynchings in India, 2018.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/the-social-dilemma-img4.jpg" alt="Servers in a data centre" loading="lazy"><figcaption><span class="ev-cap">A server room in a data centre — the physical machinery behind the feed.</span> <span class="ev-credit">Photo: BalticServers.com / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/the-social-dilemma-img4.jpg" alt="Frances Haugen testifying before the US Senate in October 2021" loading="lazy"><figcaption><span class="ev-cap">Frances Haugen testifies before the US Senate Commerce Committee on 5 October 2021, presenting the internal Facebook documents she leaked — the Facebook Files — on the platform&#x27;s own research into harm to teenage girls.</span> <span class="ev-credit">Photo: U.S. Senate Committee on Commerce, Science, and Transportation / Wikimedia Commons</span></figcaption></figure>
 <section id="disputes" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; The evidence and the disputes</div>
@@ -2626,10 +2632,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
