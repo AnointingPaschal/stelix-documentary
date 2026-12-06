@@ -2076,6 +2076,12 @@ h3{letter-spacing:-.02em;line-height:1.15}
 #backTopBtn{bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFDF8;padding:11px 14px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #returnBtn{bottom:calc(74px + env(safe-area-inset-bottom));background:#F0B429;color:var(--ink);padding:11px 14px;font-size:.85rem;line-height:1.35;max-width:min(78vw,340px);text-align:left}
 #backTopBtn.show,#returnBtn.show{display:flex}
+#backTopBtn,#returnBtn{transition:opacity .25s ease}
+body.scrolling #backTopBtn.show,body.scrolling #returnBtn.show{opacity:0;pointer-events:none}
+@media(max-width:767px){
+#backTopBtn{padding:8px 10px;font-size:.72rem;letter-spacing:.05em;bottom:calc(12px + env(safe-area-inset-bottom))}
+#returnBtn{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 10px;font-size:.78rem}
+}
 .claim-link-wrap{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
 .claim-link{display:inline-block;font-weight:800;color:var(--green);text-decoration:none;font-size:.95rem}
 .claim-link:hover{text-decoration:underline}
@@ -2253,7 +2259,7 @@ body.float-btns{padding-bottom:140px}
 <div class="table-wrap"><table><tr><th>Report</th><th>Date</th><th>What it found</th></tr><tr><td><strong>Independent Commission (Pound)</strong></td><td>9 November 2015</td><td>State-sponsored doping in Russian athletics; 1,417 samples destroyed; Russia suspended.</td></tr><tr><td><strong>McLaren, Part 1</strong></td><td>18 July 2016</td><td>State-dictated failsafe system; the FSB opened the bottles; the swap at Sochi.</td></tr><tr><td><strong>McLaren, Part 2</strong></td><td>9 December 2016</td><td>More than 1,000 athletes across 30 sports; 643 positives disappeared; the blame plan.</td></tr><tr><td><strong>Oswald Commission</strong></td><td>November&ndash;December 2017</td><td>43 Russian athletes disqualified from Sochi; medals stripped.</td></tr><tr><td><strong>Court of Arbitration for Sport</strong></td><td>1 February 2018</td><td>28 lifetime bans overturned; 11 upheld, on insufficient individual evidence.</td></tr></table></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> World Anti-Doping Agency, McLaren Report, July and December 2016; World Anti-Doping Agency, Independent Commission report, November 2015; Sports Integrity Initiative, on the McLaren Report; EBSCO, on the Russian sports doping scandal.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/icarus-img4.jpg" alt="Men&#x27;s biathlon sprint podium at Sochi 2014" loading="lazy"><figcaption><span class="ev-cap">The men&#x27;s biathlon sprint podium at Sochi 2014: Jaroslav Soukup of the Czech Republic (bronze, left), Ole Einar Bjørndalen of Norway (gold, centre) and Dominik Landertinger of Austria (silver, right).</span> <span class="ev-credit">Photo: Sergei Kazantsev / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/icarus-img4.jpg" alt="The Court of Arbitration for Sport headquarters in Lausanne" loading="lazy"><figcaption><span class="ev-cap">The Château de Béthusy in Lausanne, Switzerland, headquarters of the Court of Arbitration for Sport — the court that ruled on the Russian athletes&#x27; appeals against the bans imposed after the McLaren Report&#x27;s findings.</span> <span class="ev-credit">Photo: Fanny Schertzer / Wikimedia Commons</span></figcaption></figure>
 <section id="disputes" style="--a:#C23A22;--t:#FFFDF8">
   <div class="sec-head">
     <div class="eyebrow">Chapter 6 &middot; The evidence and the disputes</div>
@@ -2284,7 +2290,7 @@ body.float-btns{padding-bottom:140px}
 <div class="stats"><div class="stat"><b>271</b><span>Russian athletes who competed at Rio 2016, with the track and field and weightlifting teams banned.</span></div><div class="stat"><b>168</b><span>Russian athletes who competed as neutrals at PyeongChang 2018, without flag or anthem.</span></div><div class="stat"><b>2020</b><span>The Rodchenkov Act becomes law in the United States, criminalising international doping conspiracies.</span></div><div class="stat"><b>2 yrs</b><span>The ban imposed by the Court of Arbitration for Sport in December 2020, reduced from four years.</span></div></div>
   <div class="src-note"><b>Sources &amp; proof &mdash; this chapter</b> World Anti-Doping Agency, McLaren Report, July and December 2016; International Olympic Committee, December 2017, decision on Russia; Court of Arbitration for Sport, December 2020, decision on the WADA ban; EBSCO, on the Russian sports doping scandal.</div>
 </section>
-<figure class="ev-fig"><img src="/assets/news/icarus-img5.jpg" alt="Ladies&#x27; figure skating medal ceremony at Sochi 2014" loading="lazy"><figcaption><span class="ev-cap">The ladies&#x27; figure skating medal ceremony at Medal Plaza, Sochi, on 21 February 2014: Carolina Kostner of Italy (bronze), Adelina Sotnikova of Russia (gold) and Kim Yuna of South Korea (silver).</span> <span class="ev-credit">Photo: Korea.net / Korean Culture and Information Service (Korean Olympic Committee) / Wikimedia Commons</span></figcaption></figure>
+<figure class="ev-fig"><img src="/assets/news/icarus-img5.jpg" alt="Kamila Valieva in March 2022, a month after the Beijing Winter Olympics" loading="lazy"><figcaption><span class="ev-cap">Kamila Valieva in March 2022, a month after the Beijing Winter Olympics, at a meeting with Rustam Minnikhanov, president of Tatarstan; in January 2024 she was banned for four years and Russia lost the Beijing team figure skating gold.</span> <span class="ev-credit">Photo: Rustem Kadyrov / Wikimedia Commons</span></figcaption></figure>
 <section id="legacy" style="--a:#0B6B3A;--t:#ECE4D1">
   <div class="sec-head">
     <div class="eyebrow">Chapter 8 &middot; Impact and legacy</div>
@@ -2614,10 +2620,14 @@ retBtn.addEventListener('click',function(){
   window.scrollTo({top:y,behavior:'smooth'});
 });
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+var scrollT=null;
 window.addEventListener('scroll',function(){
   var y=window.scrollY||window.pageYOffset||0;
   topBtn.classList.toggle('show', y>600);
   syncFloatPad();
+  document.body.classList.add('scrolling');
+  if(scrollT) clearTimeout(scrollT);
+  scrollT=setTimeout(function(){ document.body.classList.remove('scrolling'); },500);
 },{passive:true});
 showReturn();
 
