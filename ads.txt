@@ -1,6 +1,4 @@
 # ads.txt for stelix.com.ng
-# PLACEHOLDER — replace pub-0000000000000000 below with your real Google AdSense
-# publisher ID (pub-XXXXXXXXXXXXXXXX) after your AdSense account is approved.
-# The site currently shows no third-party ads; the ad spaces on the blog are
-# labelled placeholders until then.
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# No third-party advertising is currently authorised to sell inventory
+# for this site. The owner's authorised seller line will be added here
+# once the advertising account is approved.
